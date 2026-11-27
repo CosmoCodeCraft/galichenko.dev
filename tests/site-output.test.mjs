@@ -222,8 +222,9 @@ test("detail pages emit project and publication structured data", async () => {
     article["@id"],
     `${siteUrl}/research/uralcon-aeroponic-nozzle-monitoring/#article`,
   );
-  assert.equal(article.creativeWorkStatus, "Accepted for publication");
-  assert.ok(!("datePublished" in article));
+  assert.equal(article.creativeWorkStatus, "Published");
+  assert.equal(article.datePublished, "2026");
+  assert.equal(article.publisher.name, "IEEE");
   assert.ok(
     article.author.some(
       (author) =>

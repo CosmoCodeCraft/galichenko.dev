@@ -82,17 +82,19 @@ test("formats a journal article", async () => {
   );
 });
 
-test("keeps UralCon accepted and does not invent missing fields", async () => {
+test("formats the published UralCon paper with its proceedings metadata", async () => {
   const citations = formatCitations(
     await publication("uralcon-aeroponic-nozzle-monitoring"),
     assets,
   );
   assertComplete(citations, "inproceedings");
   assert.match(citations.gost, /Galichenko S\. A\., Pikalov E\. V\./);
-  assert.match(citations.ieee, /Accepted for publication/);
-  assert.match(citations.apa, /Accepted for publication/);
-  assert.match(citations.bibtex, /note = \{Accepted for publication\}/);
-  assert.doesNotMatch(citations.bibtex, /pages|publisher|doi/i);
+  assert.match(citations.ieee, /10\.1109\/UralCon71028\.2026\.11734852/i);
+  assert.match(citations.apa, /https:\/\/doi\.org\/10\.1109\/UralCon71028\.2026\.11734852/i);
+  assert.match(citations.bibtex, /pages = \{637--642\}/);
+  assert.match(citations.bibtex, /publisher = \{IEEE\}/);
+  assert.match(citations.bibtex, /doi = \{10\.1109\/UralCon71028\.2026\.11734852\}/);
+  assert.doesNotMatch(citations.bibtex, /Accepted for publication/);
 });
 
 test("formats INFO-2026 as accepted without invented proceedings data", async () => {

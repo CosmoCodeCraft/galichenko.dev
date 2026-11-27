@@ -50,7 +50,7 @@ docs/deployment.md       GitHub Pages deployment guide
 
 ## Content boundaries
 
-English public content is enabled; Russian UI remains disabled until translations are supplied. The CV is a production route with a downloadable resume, and the Home Hero includes a bounded client-side interaction model. The first standalone galichenko.dev version is complete, while project, publication and Notes archives will continue to grow. SIRD technologies and unknown dates or venues are not invented, and the UralCon paper remains accepted rather than published. Remaining media placeholders belong only to case studies that still lack supplied evidence.
+English public content is enabled; Russian UI remains disabled until translations are supplied. The CV is a production route with a downloadable resume, and the Home Hero includes a bounded client-side interaction model. The first standalone galichenko.dev version is complete, while project, publication and Notes archives will continue to grow. SIRD technologies and unknown dates or venues are not invented. Remaining media placeholders belong only to case studies that still lack supplied evidence.
 
 In this Codex workspace, Node/pnpm are bundled rather than on the shell PATH. To use the existing installation:
 
