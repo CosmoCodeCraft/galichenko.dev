@@ -2232,6 +2232,11 @@ footer a {
   text-decoration: underline;
   text-underline-offset: 5px;
 }
+.publication-access-note {
+  margin-top: 12px;
+  color: var(--secondary);
+  font-size: 13px;
+}
 .citation-tool {
   margin-top: 24px;
 }

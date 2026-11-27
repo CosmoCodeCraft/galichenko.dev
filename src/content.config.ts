@@ -162,6 +162,7 @@ const publications = defineCollection({
     featuredOrder: z.number().optional(),
     doi: z.string().optional(),
     localPdf: z.string().startsWith("/publications/pdfs/").optional(),
+    acceptedManuscriptUrl: z.url().optional(),
     pdfKind: z.enum(["publication-extract"]).optional(),
     externalFullTextUrl: z.url().optional(),
     publisherUrl: z.url().optional(),

@@ -18,6 +18,7 @@ const relatedProjectPath = p.relatedProject
   : undefined;
 const hasResources = Boolean(
   p.localPdf ||
+  p.acceptedManuscriptUrl ||
   p.externalFullTextUrl ||
   p.elibraryUrl ||
   p.ednUrl ||
@@ -85,6 +86,16 @@ const hasIdentifiers = Boolean(
             <section aria-labelledby="publication-resources">
               <h2 id="publication-resources">Resources</h2>
               <ul class="publication-links">
+                {p.acceptedManuscriptUrl && (
+                  <li>
+                    <a
+                      href={p.acceptedManuscriptUrl}
+                      aria-describedby="accepted-manuscript-note"
+                    >
+                      Download accepted manuscript
+                    </a>
+                  </li>
+                )}
                 {p.localPdf && (
                   <li>
                     <a href={p.localPdf} download>
@@ -132,6 +143,12 @@ const hasIdentifiers = Boolean(
                   </li>
                 )}
               </ul>
+              {p.acceptedManuscriptUrl && (
+                <p id="accepted-manuscript-note" class="publication-access-note">
+                  Accepted author manuscript made available in accordance with
+                  IEEE's author posting policy.
+                </p>
+              )}
             </section>
           )
         }
