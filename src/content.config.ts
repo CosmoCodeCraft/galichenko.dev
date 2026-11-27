@@ -166,6 +166,7 @@ const publications = defineCollection({
     externalFullTextUrl: z.url().optional(),
     publisherUrl: z.url().optional(),
     publisherLinkLabel: z.string().min(1).optional(),
+    researchGateRequestUrl: z.url().optional(),
     elibraryUrl: z.url().optional(),
     ednUrl: z.url().optional(),
     relatedProject: z.string().optional(),

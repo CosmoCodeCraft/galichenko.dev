@@ -39,6 +39,7 @@
   "doi": "10.1109/UralCon71028.2026.11734852",
   "publisherUrl": "https://ieeexplore.ieee.org/document/11734852/",
   "publisherLinkLabel": "View on IEEE Xplore",
+  "researchGateRequestUrl": "https://www.researchgate.net/publication/416425411_A_Computer_Vision_Approach_to_Automated_Monitoring_of_Aeroponic_Nozzle_Operation",
   "relatedProject": "vision",
 }
 ---

@@ -22,6 +22,7 @@ const hasResources = Boolean(
   p.elibraryUrl ||
   p.ednUrl ||
   p.publisherUrl ||
+  p.researchGateRequestUrl ||
   p.conferenceUrl ||
   relatedProjectPath,
 );
@@ -110,6 +111,13 @@ const hasIdentifiers = Boolean(
                   <li>
                     <a href={p.publisherUrl}>
                       {p.publisherLinkLabel ?? "Publisher page"}
+                    </a>
+                  </li>
+                )}
+                {p.researchGateRequestUrl && (
+                  <li>
+                    <a href={p.researchGateRequestUrl}>
+                      Request full-text on ResearchGate
                     </a>
                   </li>
                 )}
