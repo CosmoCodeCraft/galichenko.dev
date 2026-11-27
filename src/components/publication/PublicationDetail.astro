@@ -108,7 +108,9 @@ const hasIdentifiers = Boolean(
                 )}
                 {p.publisherUrl && (
                   <li>
-                    <a href={p.publisherUrl}>Publisher page</a>
+                    <a href={p.publisherUrl}>
+                      {p.publisherLinkLabel ?? "Publisher page"}
+                    </a>
                   </li>
                 )}
                 {p.conferenceUrl && (

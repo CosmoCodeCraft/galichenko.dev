@@ -38,6 +38,7 @@
   "featuredOrder": 1,
   "doi": "10.1109/UralCon71028.2026.11734852",
   "publisherUrl": "https://ieeexplore.ieee.org/document/11734852/",
+  "publisherLinkLabel": "View on IEEE Xplore",
   "relatedProject": "vision",
 }
 ---

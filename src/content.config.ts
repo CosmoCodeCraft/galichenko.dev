@@ -165,6 +165,7 @@ const publications = defineCollection({
     pdfKind: z.enum(["publication-extract"]).optional(),
     externalFullTextUrl: z.url().optional(),
     publisherUrl: z.url().optional(),
+    publisherLinkLabel: z.string().min(1).optional(),
     elibraryUrl: z.url().optional(),
     ednUrl: z.url().optional(),
     relatedProject: z.string().optional(),
