@@ -13,10 +13,30 @@ export function isSergey(author: PublicationAuthor) {
   return ["галиченко", "galichenko"].includes(author.family.toLowerCase());
 }
 
-export function publicationChronological(a: Publication, b: Publication) {
+// Within a year, preserve editorial placement independently of conference dates.
+const archiveOrder = new Map(
+  [
+    "uralcon-aeroponic-nozzle-monitoring",
+    "aeroponic-irrigation-system-architecture",
+    "generative-ai-physical-education",
+    "economic-environmental-vertical-farms",
+    "automated-mushroom-growing",
+    "vertical-aeroponic-farms",
+    "unmanned-airships",
+    "vertical-farms",
+    "excursions-patriotic-education",
+    "patriotism-physical-culture",
+    "growing-plants-on-mars",
+    "mars-greenery-apparatus",
+    "triboluminescence",
+  ].map((slug, index) => [slug, index]),
+);
+
+export function comparePublicationArchiveOrder(a: Publication, b: Publication) {
   return (
     b.data.year - a.data.year ||
-    (b.data.conferenceDate ?? "").localeCompare(a.data.conferenceDate ?? "") ||
+    (archiveOrder.get(a.data.slug) ?? Infinity) -
+      (archiveOrder.get(b.data.slug) ?? Infinity) ||
     a.data.slug.localeCompare(b.data.slug)
   );
 }

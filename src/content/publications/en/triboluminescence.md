@@ -9,7 +9,11 @@
   "titleOriginal": "Явление триболюминесценции. Что заставляет кристаллы светиться",
   "titleEnglish": "Triboluminescence: What Makes Crystals Glow?",
   "languageOriginal": "ru",
-  "authorsOriginal": [{ "family": "Галиченко", "given": "С. А." }],
+  "authorsOriginal":
+    [
+      { "family": "Галиченко", "given": "С. А." },
+      { "family": "Кичиханова", "given": "Э. И." },
+    ],
   "year": 2021,
   "status": "published",
   "featured": false,

@@ -11,13 +11,13 @@
   "titleEnglish": "Hardware and software architecture of an aeroponic irrigation monitoring system using computer vision",
   "authorsOriginal":
     [
-      { "family": "Галиченко", "given": "С. А." },
       { "family": "Пикалов", "given": "Е. В." },
+      { "family": "Галиченко", "given": "С. А." },
     ],
   "authorsEnglish":
     [
-      { "family": "Galichenko", "given": "S. A." },
       { "family": "Pikalov", "given": "E. V." },
+      { "family": "Galichenko", "given": "S. A." },
     ],
   "year": 2026,
   "conferenceTitle": "ИНФО-2026",

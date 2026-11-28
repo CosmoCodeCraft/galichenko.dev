@@ -5,9 +5,9 @@ import { t, type Locale } from "../../i18n";
 import { entryPath } from "../../utils/content";
 import {
   authorName,
+  comparePublicationArchiveOrder,
   groupPublicationsByYear,
   isSergey,
-  publicationChronological,
 } from "../../utils/publications";
 import CollectionHeader from "./CollectionHeader.astro";
 interface Props {
@@ -20,7 +20,7 @@ const publications = (await getCollection("publications"))
     (publication) =>
       !publication.data.draft && publication.data.locale === locale,
   )
-  .sort(publicationChronological);
+  .sort(comparePublicationArchiveOrder);
 const groups = groupPublicationsByYear(publications);
 ---
 

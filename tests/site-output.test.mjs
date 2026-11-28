@@ -345,6 +345,62 @@ test("UralCon is published wherever its status is displayed and preserves both v
   );
 });
 
+test("Research archive retains its editorial order from 49ca442", async () => {
+  const research = await page("/research/");
+  assert.deepEqual(
+    research(".research-archive-entry")
+      .map((_, entry) => research(entry).attr("href").split("/").at(-1))
+      .get(),
+    [
+      "uralcon-aeroponic-nozzle-monitoring",
+      "aeroponic-irrigation-system-architecture",
+      "generative-ai-physical-education",
+      "economic-environmental-vertical-farms",
+      "automated-mushroom-growing",
+      "vertical-aeroponic-farms",
+      "unmanned-airships",
+      "vertical-farms",
+      "excursions-patriotic-education",
+      "patriotism-physical-culture",
+      "growing-plants-on-mars",
+      "mars-greenery-apparatus",
+      "triboluminescence",
+    ],
+  );
+});
+
+test("the archive, detail pages and structured data use the corrected author order", async () => {
+  const research = await page("/research/");
+  const authors = {
+    triboluminescence: ["Галиченко С. А.", "Кичиханова Э. И."],
+    "aeroponic-irrigation-system-architecture": [
+      "Пикалов Е. В.",
+      "Галиченко С. А.",
+    ],
+  };
+  for (const [slug, names] of Object.entries(authors)) {
+    const path = `/research/${slug}`;
+    const detail = await page(path);
+    const article = jsonLd(detail).find(
+      (entity) => entity["@type"] === "ScholarlyArticle",
+    );
+    assert.equal(
+      research(`.research-archive-entry[href="${path}"] .authors`)
+        .text()
+        .trim(),
+      names.join(", "),
+    );
+    assert.equal(
+      detail(".publication-detail-authors").text().trim(),
+      names.join(", "),
+    );
+    assert.deepEqual(
+      article.author.map((author) => author.name),
+      names,
+    );
+  }
+});
+
 test("translated titles appear below the original titles in the archive and details", async () => {
   const research = await page("/research/");
   for (const slug of [

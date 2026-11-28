@@ -78,7 +78,13 @@ test("formats a journal article", async () => {
   assertComplete(citations, "article");
   assert.equal(
     citations.gost,
-    "1. Галиченко С. А. Явление триболюминесценции. Что заставляет кристаллы светиться // Юный ученый. 2021. № 11 (52). С. 43–46.",
+    "1. Галиченко С. А., Кичиханова Э. И. Явление триболюминесценции. Что заставляет кристаллы светиться // Юный ученый. 2021. № 11 (52). С. 43–46.",
+  );
+  assert.match(citations.ieee, /С\. А\. Галиченко and Э\. И\. Кичиханова/);
+  assert.match(citations.apa, /Галиченко, С\. А\., & Кичиханова, Э\. И\./);
+  assert.match(
+    citations.bibtex,
+    /author = \{Галиченко, С\. А\. and Кичиханова, Э\. И\.\}/,
   );
 });
 
@@ -108,15 +114,21 @@ test("formats INFO-2026 as accepted without invented proceedings data", async ()
   const paper = await publication("aeroponic-irrigation-system-architecture");
   const citations = formatCitations(paper, assets);
   assertComplete(citations, "unpublished");
-  assert.match(citations.gost, /Галиченко С\. А\., Пикалов Е\. В\./);
+  assert.match(citations.gost, /Пикалов Е\. В\., Галиченко С\. А\./);
   assert.match(citations.gost, /ИНФО-2026\. Принято к публикации/);
   assert.match(citations.ieee, /ИНФО-2026, 2026, Accepted for publication/);
+  assert.match(citations.ieee, /E\. V\. Pikalov and S\. A\. Galichenko/);
   assert.doesNotMatch(citations.ieee, /presented at|in ИНФО/i);
   assert.match(citations.apa, /Accepted for publication/);
+  assert.match(citations.apa, /Pikalov, E\. V\., & Galichenko, S\. A\./);
   assert.match(citations.apa, /ИНФО-2026, October 1–10, 2026/);
   assert.match(
     citations.bibtex,
     /note = \{ИНФО-2026\. Accepted for publication\}/,
+  );
+  assert.match(
+    citations.bibtex,
+    /author = \{Pikalov, E\. V\. and Galichenko, S\. A\.\}/,
   );
   assert.doesNotMatch(
     citations.bibtex,
