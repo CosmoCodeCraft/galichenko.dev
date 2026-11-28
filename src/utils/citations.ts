@@ -1,4 +1,5 @@
 import CSL from "citeproc";
+import { romanizeRussian } from "./romanize-russian.ts";
 
 export interface CitationAuthor {
   family: string;
@@ -11,6 +12,7 @@ export interface CitationPublication {
   publicationType:
     "conference-paper" | "conference-abstract" | "journal-article";
   titleOriginal: string;
+  languageOriginal: "en" | "ru";
   titleEnglish?: string;
   authorsOriginal: CitationAuthor[];
   authorsEnglish?: CitationAuthor[];
@@ -47,19 +49,40 @@ function cslType(type: CitationPublication["publicationType"]) {
   return type === "journal-article" ? "article-journal" : "paper-conference";
 }
 
-function toCslItem(publication: CitationPublication, international: boolean) {
-  const authors =
-    international && publication.authorsEnglish?.length
-      ? publication.authorsEnglish
-      : publication.authorsOriginal;
-  const title =
-    international && publication.titleEnglish
-      ? `${publication.titleOriginal} [${publication.titleEnglish}]`
-      : publication.titleOriginal;
+type CslFormat = "gost" | "ieee" | "apa";
+
+function toCslItem(publication: CitationPublication, format: CslFormat) {
+  const international = format !== "gost";
+  const romanize = international && publication.languageOriginal === "ru";
+  const bibliographicText = (value?: string) =>
+    romanize && value ? romanizeRussian(value) : value;
+  const authors = romanize
+    ? publication.authorsOriginal.map(
+        (author, index) =>
+          publication.authorsEnglish?.[index] ?? {
+            family:
+              author.family === "Галиченко"
+                ? "Galichenko"
+                : romanizeRussian(author.family),
+            given: bibliographicText(author.given),
+          },
+      )
+    : publication.authorsOriginal;
+  const translation = publication.titleEnglish;
+  const subtitle =
+    romanize && translation
+      ? format === "apa"
+        ? ` [${translation}]`
+        : ` (${translation})`
+      : romanize && format === "ieee"
+        ? " (in Russian)"
+        : "";
+  const title = bibliographicText(publication.titleOriginal) + subtitle;
   const source =
-    international && publication.sourceTitleEnglish
+    format === "ieee" && publication.sourceTitleEnglish
       ? publication.sourceTitleEnglish
-      : publication.sourceTitle;
+      : bibliographicText(publication.sourceTitle);
+  const event = bibliographicText(publication.conferenceTitle);
   const eventDates = [publication.conferenceDate, publication.conferenceEndDate]
     .filter((date): date is string => Boolean(date))
     .map((date) => date.split("-").map(Number));
@@ -70,13 +93,10 @@ function toCslItem(publication: CitationPublication, international: boolean) {
     author: authors,
     issued: { "date-parts": [[publication.year]] },
     "container-title": source,
-    "event-title":
-      publication.conferenceTitle && publication.conferenceTitle !== source
-        ? publication.conferenceTitle
-        : undefined,
+    "event-title": event && event !== source ? event : undefined,
     "event-date": eventDates.length ? { "date-parts": eventDates } : undefined,
-    "publisher-place": publication.publicationPlace,
-    publisher: publication.publisher,
+    "publisher-place": bibliographicText(publication.publicationPlace),
+    publisher: bibliographicText(publication.publisher),
     page: publication.pages?.replace("–", "-"),
     issue: publication.issue,
     DOI: publication.doi,
@@ -97,9 +117,9 @@ function renderCsl(
   publication: CitationPublication,
   style: string,
   locale: string,
-  international: boolean,
+  format: CslFormat,
 ) {
-  const item = toCslItem(publication, international);
+  const item = toCslItem(publication, format);
   const system = {
     retrieveLocale: () => locale,
     retrieveItem: () => item,
@@ -107,7 +127,7 @@ function renderCsl(
   const engine = new CSL.Engine(
     system,
     style,
-    international ? "en-US" : "ru-RU",
+    format === "gost" ? "ru-RU" : "en-US",
     true,
   );
   engine.setOutputFormat("text");
@@ -125,12 +145,8 @@ function bibtexValue(value: string) {
 }
 
 function renderBibtex(publication: CitationPublication) {
-  const international = Boolean(publication.titleEnglish);
-  const authors =
-    international && publication.authorsEnglish?.length
-      ? publication.authorsEnglish
-      : publication.authorsOriginal;
-  const source = publication.sourceTitleEnglish ?? publication.sourceTitle;
+  const authors = publication.authorsOriginal;
+  const source = publication.sourceTitle;
   const isJournalArticle = publication.publicationType === "journal-article";
   const isAccepted = publication.status === "accepted";
   const isUnpublishedConferencePaper =
@@ -191,9 +207,9 @@ export function formatCitations(
   assets: CitationAssets,
 ): CitationSet {
   return {
-    gost: renderCsl(publication, assets.styles.gost, assets.locales.ru, false),
-    ieee: renderCsl(publication, assets.styles.ieee, assets.locales.en, true),
-    apa: renderCsl(publication, assets.styles.apa, assets.locales.en, true),
+    gost: renderCsl(publication, assets.styles.gost, assets.locales.ru, "gost"),
+    ieee: renderCsl(publication, assets.styles.ieee, assets.locales.en, "ieee"),
+    apa: renderCsl(publication, assets.styles.apa, assets.locales.en, "apa"),
     bibtex: renderBibtex(publication),
   };
 }

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { formatCitations } from "../src/utils/citations.ts";
+import { romanizeRussian } from "../src/utils/romanize-russian.ts";
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 const assets = {
@@ -80,8 +81,9 @@ test("formats a journal article", async () => {
     citations.gost,
     "1. Галиченко С. А., Кичиханова Э. И. Явление триболюминесценции. Что заставляет кристаллы светиться // Юный ученый. 2021. № 11 (52). С. 43–46.",
   );
-  assert.match(citations.ieee, /С\. А\. Галиченко and Э\. И\. Кичиханова/);
-  assert.match(citations.apa, /Галиченко, С\. А\., & Кичиханова, Э\. И\./);
+  assert.match(citations.ieee, /S\. A\. Galichenko and Ė\. I\. Kichikhanova/);
+  assert.match(citations.apa, /Galichenko, S\. A\., & Kichikhanova, Ė\. I\./);
+  assert.doesNotMatch(citations.ieee + citations.apa, /\p{Script=Cyrillic}/u);
   assert.match(
     citations.bibtex,
     /author = \{Галиченко, С\. А\. and Кичиханова, Э\. И\.\}/,
@@ -116,19 +118,19 @@ test("formats INFO-2026 as accepted without invented proceedings data", async ()
   assertComplete(citations, "unpublished");
   assert.match(citations.gost, /Пикалов Е\. В\., Галиченко С\. А\./);
   assert.match(citations.gost, /ИНФО-2026\. Принято к публикации/);
-  assert.match(citations.ieee, /ИНФО-2026, 2026, Accepted for publication/);
+  assert.match(citations.ieee, /INFO-2026, 2026, Accepted for publication/);
   assert.match(citations.ieee, /E\. V\. Pikalov and S\. A\. Galichenko/);
-  assert.doesNotMatch(citations.ieee, /presented at|in ИНФО/i);
+  assert.doesNotMatch(citations.ieee, /presented at|in INFO/i);
   assert.match(citations.apa, /Accepted for publication/);
   assert.match(citations.apa, /Pikalov, E\. V\., & Galichenko, S\. A\./);
-  assert.match(citations.apa, /ИНФО-2026, October 1–10, 2026/);
+  assert.match(citations.apa, /INFO-2026, October 1–10, 2026/);
   assert.match(
     citations.bibtex,
     /note = \{ИНФО-2026\. Accepted for publication\}/,
   );
   assert.match(
     citations.bibtex,
-    /author = \{Pikalov, E\. V\. and Galichenko, S\. A\.\}/,
+    /author = \{Пикалов, Е\. В\. and Галиченко, С\. А\.\}/,
   );
   assert.doesNotMatch(
     citations.bibtex,
@@ -144,11 +146,50 @@ test("keeps translated display titles distinct from original bibliographic title
   ]) {
     const paper = await publication(slug);
     const citations = formatCitations(paper, assets);
-    const bilingualTitle = `${paper.titleOriginal} [${paper.titleEnglish}]`;
+    const romanizedTitle = romanizeRussian(paper.titleOriginal);
     assert.ok(citations.gost.includes(paper.titleOriginal));
     assert.ok(!citations.gost.includes(paper.titleEnglish));
-    assert.ok(citations.ieee.includes(bilingualTitle));
-    assert.ok(citations.apa.includes(bilingualTitle));
+    assert.ok(
+      citations.ieee.includes(`${romanizedTitle} (${paper.titleEnglish})`),
+    );
+    assert.ok(
+      citations.apa.includes(`${romanizedTitle} [${paper.titleEnglish}]`),
+    );
     assert.ok(citations.bibtex.includes(`title = {${paper.titleOriginal}}`));
   }
+});
+
+test("romanizes names, hard signs and uppercase abbreviations", () => {
+  assert.equal(
+    romanizeRussian("Явление, Щука, ИНФО, съёмка"),
+    "I͡avlenie, Shchuka, INFO, sʺëmka",
+  );
+});
+
+test("an English journal citation stays in English when a Russian display translation exists", async () => {
+  const paper = await publication("triboluminescence");
+  const { issue, pages, year } = paper;
+  const citations = formatCitations(
+    {
+      id: "english-article-fixture",
+      slug: "english-article-fixture",
+      publicationType: "journal-article",
+      status: "published",
+      languageOriginal: "en",
+      titleOriginal: "Crystal luminescence",
+      authorsOriginal: [{ family: "Galichenko", given: "S. A." }],
+      sourceTitle: "Example Journal",
+      russian: { title: "Свечение кристаллов" },
+      issue,
+      pages,
+      year,
+    },
+    assets,
+  );
+  assertComplete(citations, "article");
+  for (const citation of Object.values(citations)) {
+    assert.match(citation, /Crystal luminescence/);
+    assert.doesNotMatch(citation, /Свечение кристаллов/);
+  }
+  assert.match(citations.apa, /Example Journal.*43–46/);
 });
