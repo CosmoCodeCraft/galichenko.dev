@@ -5,7 +5,7 @@
   "locale": "en",
   "translationKey": "city-farm",
   "title": "City Farm",
-  "summary": "An automated urban-farming installation combining embedded control, telemetry, and remote monitoring.",
+  "summary": "A multidisciplinary engineering project combining automated cultivation systems, embedded control, Linux infrastructure and team leadership.",
   "detailSummary": "A multidisciplinary engineering project that developed and operated several controlled-environment cultivation systems, combining embedded control, local infrastructure, experimental work and team coordination.",
   "detailStatus": "Completed",
   "detailRole": "Engineer → Project Lead",
@@ -49,6 +49,14 @@
       "src": "../../../assets/projects/city-farm/cover.webp",
       "alt": "City Farm cultivation installation with plants, lighting and control equipment",
     },
+  "links":
+    [
+      {
+        "label": "ESP32 Aeroponics Controller — GitHub",
+        "url": "https://github.com/CosmoCodeCraft/esp32-aeroponics-controller",
+      },
+    ],
+  "relatedPublications": ["vertical-aeroponic-farms"],
   "relatedProjects": ["vision"],
   "toc":
     [
@@ -138,9 +146,9 @@ A web interface running on the Raspberry Pi was developed as a higher-level cont
 
 For local control, an ESP32 was also used as a web server: an operator could connect directly to its Wi-Fi network, open the hosted interface and control the installation without requiring an external server connection.
 
-The ESP32 implementation is preserved in the project repository.
+The ESP32 controller implementation, including its embedded web interface and control logic, is available on [GitHub](https://github.com/CosmoCodeCraft/esp32-aeroponics-controller).
 
-Ethernet integration with the organisation's internal network was planned for a later environment and should not be presented as an implemented production capability.
+Ethernet integration with the organisation's internal network was planned but was not implemented during the project.
 
 <ProjectMedia
   src={controllerElectronics}

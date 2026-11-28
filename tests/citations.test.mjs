@@ -89,23 +89,54 @@ test("formats the published UralCon paper with its proceedings metadata", async 
   );
   assertComplete(citations, "inproceedings");
   assert.match(citations.gost, /Galichenko S\. A\., Pikalov E\. V\./);
+  assert.match(citations.gost, /DOI: 10\.1109\/UralCon71028\.2026\.11734852/);
   assert.match(citations.ieee, /10\.1109\/UralCon71028\.2026\.11734852/i);
-  assert.match(citations.apa, /https:\/\/doi\.org\/10\.1109\/UralCon71028\.2026\.11734852/i);
+  assert.match(
+    citations.apa,
+    /https:\/\/doi\.org\/10\.1109\/UralCon71028\.2026\.11734852/i,
+  );
   assert.match(citations.bibtex, /pages = \{637--642\}/);
   assert.match(citations.bibtex, /publisher = \{IEEE\}/);
-  assert.match(citations.bibtex, /doi = \{10\.1109\/UralCon71028\.2026\.11734852\}/);
+  assert.match(
+    citations.bibtex,
+    /doi = \{10\.1109\/UralCon71028\.2026\.11734852\}/,
+  );
   assert.doesNotMatch(citations.bibtex, /Accepted for publication/);
 });
 
 test("formats INFO-2026 as accepted without invented proceedings data", async () => {
-  const citations = formatCitations(
-    await publication("aeroponic-irrigation-system-architecture"),
-    assets,
-  );
-  assertComplete(citations, "inproceedings");
+  const paper = await publication("aeroponic-irrigation-system-architecture");
+  const citations = formatCitations(paper, assets);
+  assertComplete(citations, "unpublished");
   assert.match(citations.gost, /Галиченко С\. А\., Пикалов Е\. В\./);
-  assert.match(citations.ieee, /Accepted for publication/);
+  assert.match(citations.gost, /ИНФО-2026\. Принято к публикации/);
+  assert.match(citations.ieee, /ИНФО-2026, 2026, Accepted for publication/);
+  assert.doesNotMatch(citations.ieee, /presented at|in ИНФО/i);
   assert.match(citations.apa, /Accepted for publication/);
-  assert.match(citations.bibtex, /note = \{Accepted for publication\}/);
-  assert.doesNotMatch(citations.bibtex, /pages|publisher|doi/i);
+  assert.match(citations.apa, /ИНФО-2026, October 1–10, 2026/);
+  assert.match(
+    citations.bibtex,
+    /note = \{ИНФО-2026\. Accepted for publication\}/,
+  );
+  assert.doesNotMatch(
+    citations.bibtex,
+    /^\s*(booktitle|pages|publisher|doi) =/im,
+  );
+});
+
+test("keeps translated display titles distinct from original bibliographic titles", async () => {
+  for (const slug of [
+    "mars-greenery-apparatus",
+    "growing-plants-on-mars",
+    "triboluminescence",
+  ]) {
+    const paper = await publication(slug);
+    const citations = formatCitations(paper, assets);
+    const bilingualTitle = `${paper.titleOriginal} [${paper.titleEnglish}]`;
+    assert.ok(citations.gost.includes(paper.titleOriginal));
+    assert.ok(!citations.gost.includes(paper.titleEnglish));
+    assert.ok(citations.ieee.includes(bilingualTitle));
+    assert.ok(citations.apa.includes(bilingualTitle));
+    assert.ok(citations.bibtex.includes(`title = {${paper.titleOriginal}}`));
+  }
 });

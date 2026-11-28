@@ -58,6 +58,10 @@ test("Home uses the requested project and research selections", async () => {
       "Аппаратно-программная архитектура системы контроля орошения аэропонной установки с применением технического зрения",
     ],
   );
+  assert.doesNotMatch(
+    $("#research .publication-row").text(),
+    /Published|Accepted for publication/,
+  );
 });
 
 test("Home keeps its project anchor and external chrome links semantic", async () => {
@@ -126,7 +130,36 @@ test("Projects archive retains City Farm's role and project context", async () =
   assert.equal($(".project-archive-entry .project-card-context").length, 1);
 });
 
-test("galichenko.dev and CV emit completed release content", async () => {
+test("City Farm links to its controller and experimental research", async () => {
+  const project = await page("/projects/city-farm/");
+  const repository =
+    "https://github.com/CosmoCodeCraft/esp32-aeroponics-controller";
+  const publication = "/research/vertical-aeroponic-farms";
+  assert.equal(
+    project(`.project-case-study a[href="${repository}"]`).text(),
+    "GitHub",
+  );
+  assert.equal(
+    project(`.project-resource-links a[href="${repository}"]`).text().trim(),
+    "ESP32 Aeroponics Controller — GitHub",
+  );
+  assert.equal(
+    project(`.project-resource-links a[href="${publication}"]`).length,
+    1,
+  );
+  const paper = await page(publication);
+  assert.equal(
+    paper('.publication-links a[href="/projects/city-farm"]').text().trim(),
+    "Related project",
+  );
+});
+
+test("the portfolio case study stays in the archive and the web CV lists the approved projects", async () => {
+  const archive = await page("/projects/");
+  assert.equal(
+    archive('.project-archive-entry[href="/projects/galichenko-dev"]').length,
+    1,
+  );
   const project = await page("/projects/galichenko-dev/");
   const projectText = project("main").text();
   assert.match(projectText, /Completed/);
@@ -142,20 +175,37 @@ test("galichenko.dev and CV emit completed release content", async () => {
   const cv = await page("/cv/");
   assert.equal(cv('meta[name="robots"]').length, 0);
   assert.equal(
-    cv('a.cv-download-control[href="/files/sergey-galichenko-resume.pdf"][download]')
+    cv(
+      'a.cv-download-control[href="/files/sergey-galichenko-resume.pdf"][download]',
+    )
       .text()
       .trim(),
     "Download PDF",
   );
   assert.doesNotMatch(cv("main").text(), /PDF coming soon/);
-  const portfolio = cv(".cv-project")
-    .filter((_, element) => cv(element).find("h3").text().trim() === "galichenko.dev")
-    .first();
-  assert.match(portfolio.text(), /Sep 2026\s*[—–-]\s*Oct 2026/);
-  const sird = cv(".cv-project")
-    .filter((_, element) => cv(element).find("h3").text().trim().startsWith("SIRD"))
-    .first();
-  assert.match(sird.text(), /Present/);
+  const projects = cv(".cv-project");
+  assert.deepEqual(
+    projects
+      .find("h3")
+      .map((_, element) => cv(element).text().trim())
+      .get(),
+    [
+      "SIRD — Distributed Document Recognition System",
+      "City Farm",
+      "Computer Vision for Aeroponic Irrigation Monitoring",
+    ],
+  );
+  assert.deepEqual(
+    projects
+      .find(".cv-entry-links a")
+      .map((_, element) => cv(element).attr("href"))
+      .get(),
+    ["/projects/sird", "/projects/city-farm", "/projects/vision"],
+  );
+  assert.match(
+    projects.first().find(".cv-period").text(),
+    /Sep 2026\s+—\s+Oct 2026/,
+  );
 
   const resume = await readFile(
     join(process.cwd(), "dist/files/sergey-galichenko-resume.pdf"),
@@ -192,12 +242,24 @@ test("About separates professional experience from project leadership", async ()
   assert.match(leadership, /Student engineering project/);
 });
 
-test("SIRD omits the placeholder evidence section", async () => {
+test("SIRD records the completed defence and keeps technical limitations", async () => {
   const $ = await page("/projects/sird/");
   const headings = $(".project-case-study h2")
     .map((_, element) => $(element).text().trim())
     .get();
   assert.ok(!headings.includes("Evidence"));
+  assert.match(
+    $(".project-detail-eyebrow").text(),
+    /Completed · Sep 2026 — Oct 2026/,
+  );
+  assert.match(
+    $(".project-case-study").text(),
+    /received a grade of 9\/10 at the final project defence/,
+  );
+  assert.match(
+    $(".project-case-study").text(),
+    /did not establish the full 5,000-document workload target/,
+  );
 });
 
 test("detail pages emit project and publication structured data", async () => {
@@ -209,6 +271,7 @@ test("detail pages emit project and publication structured data", async () => {
   );
   assert.equal(project["@id"], `${siteUrl}/projects/sird/#project`);
   assert.deepEqual(project.contributor, { "@id": personId });
+  assert.equal(project.creativeWorkStatus, "Completed");
 
   const publication$ = await page(
     "/research/uralcon-aeroponic-nozzle-monitoring/",
@@ -225,6 +288,13 @@ test("detail pages emit project and publication structured data", async () => {
   assert.equal(article.creativeWorkStatus, "Published");
   assert.equal(article.datePublished, "2026");
   assert.equal(article.publisher.name, "IEEE");
+  const doi = "10.1109/UralCon71028.2026.11734852";
+  assert.deepEqual(article.identifier, {
+    "@type": "PropertyValue",
+    propertyID: "DOI",
+    value: doi,
+  });
+  assert.equal(publication$(`a[href="https://doi.org/${doi}"]`).text(), doi);
   assert.ok(
     article.author.some(
       (author) =>
@@ -232,6 +302,71 @@ test("detail pages emit project and publication structured data", async () => {
     ),
   );
   assert.equal(article.about["@id"], `${siteUrl}/projects/vision/#project`);
+
+  const accepted$ = await page(
+    "/research/aeroponic-irrigation-system-architecture",
+  );
+  const accepted = jsonLd(accepted$).find(
+    (entity) => entity["@type"] === "ScholarlyArticle",
+  );
+  assert.equal(accepted.creativeWorkStatus, "Accepted for publication");
+  assert.equal(accepted.datePublished, undefined);
+  assert.equal(accepted.isPartOf, undefined);
+});
+
+test("UralCon is published wherever its status is displayed and preserves both versions", async () => {
+  const path = "/research/uralcon-aeroponic-nozzle-monitoring";
+  const paper = await page(path);
+  const research = await page("/research/");
+  const project = await page("/projects/vision/");
+  assert.equal(project('a[href*="Optical-analyzer-of-nozzle"]').length, 0);
+  assert.equal(paper(".publication-detail-meta span").text(), "Published");
+  assert.match(
+    research(`a[href="${path}"] .research-publication-state`).text(),
+    /Published/,
+  );
+  assert.equal(
+    project(`.project-publications a[href="${path}"] + span`).text(),
+    "Published",
+  );
+  assert.equal(
+    paper(".publication-links a")
+      .filter(
+        (_, element) => paper(element).text().trim() === "View on IEEE Xplore",
+      )
+      .attr("href"),
+    "https://ieeexplore.ieee.org/document/11734852/",
+  );
+  assert.equal(
+    paper(
+      '.publication-links a[aria-describedby="accepted-manuscript-note"]',
+    ).attr("href"),
+    "https://papers.sergeygalichenko.dev/uralcon-aeroponic-nozzle-monitoring-aam.pdf",
+  );
+});
+
+test("translated titles appear below the original titles in the archive and details", async () => {
+  const research = await page("/research/");
+  for (const slug of [
+    "mars-greenery-apparatus",
+    "growing-plants-on-mars",
+    "triboluminescence",
+  ]) {
+    const path = `/research/${slug}`;
+    const paper = await page(path);
+    const entry = research(`a[href="${path}"]`);
+    const original = paper("h1[lang=ru]").text();
+    const translated = paper("h1 + .publication-english-title[lang=en]")
+      .text()
+      .trim();
+    assert.ok(original);
+    assert.ok(translated);
+    assert.equal(entry.find("h2[lang=ru]").text().trim(), original);
+    assert.equal(
+      entry.find("h2 + .research-english-title[lang=en]").text().trim(),
+      translated,
+    );
+  }
 });
 
 test("collection descriptions and alternate URLs match canonical form", async () => {

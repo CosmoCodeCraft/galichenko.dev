@@ -37,7 +37,6 @@ function publicationStructuredData(
   canonicalUrl: string,
 ): StructuredData {
   const p = publication.data;
-  const venue = p.sourceTitle ?? p.conferenceTitle;
   const keywords = [...p.keywordsOriginal, ...p.keywordsEnglish].filter(
     (keyword, index, all) => all.indexOf(keyword) === index,
   );
@@ -72,7 +71,12 @@ function publicationStructuredData(
     ),
     creativeWorkStatus: status,
     datePublished: p.status === "published" ? String(p.year) : undefined,
-    isPartOf: venue ? { "@type": "CreativeWork", name: venue } : undefined,
+    identifier: p.doi
+      ? { "@type": "PropertyValue", propertyID: "DOI", value: p.doi }
+      : undefined,
+    isPartOf: p.sourceTitle
+      ? { "@type": "CreativeWork", name: p.sourceTitle }
+      : undefined,
     publisher: p.publisher
       ? { "@type": "Organization", name: p.publisher }
       : undefined,

@@ -10,16 +10,9 @@ interface AboutInternalLink {
   path: string;
 }
 
-interface AboutFocusState {
-  label: string;
-  description: string;
-  items: string[];
-}
-
 interface AboutFocusArea {
   title: string;
   paragraphs: string[];
-  states?: AboutFocusState[];
   scope?: string[];
   link?: AboutInternalLink;
 }
@@ -102,47 +95,27 @@ export const aboutContent: Partial<Record<Locale, AboutContent>> = {
     metaDescription:
       "About Sergey Galichenko: DevOps and systems integration with a foundation in control, embedded systems, Linux infrastructure and applied research.",
     introduction: [
-      "I'm Sergey Galichenko, a Software Engineering MSc student at HSE University focused on DevOps and systems integration.",
-      "My background spans control and embedded systems, Linux infrastructure and applied research. My current work moves that experience into containerized services and deployment; CI/CD, orchestration and observability are the next layer I am developing.",
+      "I'm a System and Software Engineering MSc student at HSE University focused on DevOps and systems integration.",
+      "My background spans control and embedded systems, Linux infrastructure and applied research. I now apply that experience to distributed software systems, working with service integration, deployment, infrastructure automation and observability.",
     ],
     portraitLabel: "Sergey Galichenko",
     focusHeading: "Current focus",
     focus: [
       {
-        title: "Current infrastructure work",
+        title: "Infrastructure & systems integration",
         paragraphs: [
-          "In SIRD, I work on local deployment, service integration and infrastructure-level troubleshooting for a document-recognition MVP.",
-        ],
-        states: [
-          {
-            label: "Verified / working with now",
-            description:
-              "In the current SIRD project, the verified baseline includes:",
-            items: [
-              "Docker",
-              "Docker Compose",
-              "Linux / container networking",
-              "Service integration",
-              "PostgreSQL",
-            ],
-          },
-          {
-            label: "Current direction / work in progress",
-            description: "The next platform layer is being developed around:",
-            items: [
-              "GitLab CI/CD",
-              "Kubernetes",
-              "Helm / Helmfile",
-              "Prometheus",
-              "Grafana",
-              "Tempo",
-            ],
-          },
+          "In the SIRD university project, I worked with Kubernetes, Helm, CI pipelines, databases, messaging, object storage and identity management. My contribution focused on integrating distributed services, diagnosing configuration and runtime issues, and verifying end-to-end application behaviour.",
         ],
         link: {
           label: "View SIRD project",
           path: "projects/sird/",
         },
+      },
+      {
+        title: "Observability & reliability",
+        paragraphs: [
+          "My interests include understanding system behaviour through telemetry, diagnosing failures and verifying recovery. I have applied these approaches to infrastructure monitoring and service integration.",
+        ],
       },
       {
         title: "Engineering foundation",
@@ -201,7 +174,7 @@ export const aboutContent: Partial<Record<Locale, AboutContent>> = {
     trajectory: [
       "I started in control systems, where software had to coordinate sensors, actuators, timing and physical processes. City Farm expanded that work into Linux administration, remote access, integration and project leadership.",
       "My bachelor research used computer vision as a diagnostic channel for an aeroponic system. The part most relevant to my current direction was the system architecture: separating deterministic control, edge processing and operator-level analysis, then validating the complete workflow experimentally.",
-      "In my master's programme, SIRD moves that experience into software infrastructure: service boundaries, containers, persistence and deployment. CI/CD, orchestration and observability are the next layer under development.",
+      "During my master's studies, the SIRD project extended this experience to distributed software systems, where service boundaries, deployment configuration, persistence and operational visibility became central engineering concerns.",
     ],
     educationHeading: "Education",
     education: [
@@ -225,6 +198,7 @@ export const aboutContent: Partial<Record<Locale, AboutContent>> = {
     researchHeading: "Research & scientific community",
     researchIntroduction: [
       "Research is part of my engineering background and a way to document methods, experiments and limitations. My recent work includes two 2026 papers on aeroponic irrigation monitoring; earlier work spans automated cultivation systems, sustainable technologies and interdisciplinary topics.",
+      "My current research focuses on observability in multi-agent AI systems, particularly the collection, integration and representation of execution data describing individual agent actions and interactions.",
     ],
     researchLinkLabel: "View research archive",
     community: {

@@ -5,7 +5,7 @@
   "locale": "en",
   "translationKey": "vision",
   "title": "Computer Vision for Aeroponic Irrigation Monitoring",
-  "summary": "A computer-vision system that evaluates aeroponic irrigation from video and distinguishes normal and degraded irrigation modes.",
+  "summary": "A computer vision system for aeroponic irrigation monitoring, experimentally evaluated under normal and reduced-nozzle operating conditions.",
   "detailSummary": "A hardware-software monitoring system that uses computer vision as an additional diagnostic channel for aeroponic irrigation, allowing the system to observe changes in the spatial spray pattern that pressure and flow measurements alone cannot describe.",
   "detailStatus": "Completed research phase",
   "detailRole": "Developer & Researcher",
@@ -44,13 +44,6 @@
       "poster": "../../../assets/projects/vision/cover.webp",
       "alt": "Computer vision processing of aeroponic irrigation video in four analysis views",
     },
-  "links":
-    [
-      {
-        "label": "View source on GitHub",
-        "url": "https://github.com/CosmoCodeCraft/Optical-analyzer-of-nozzle",
-      },
-    ],
   "relatedPublications":
     [
       "uralcon-aeroponic-nozzle-monitoring",
@@ -198,7 +191,7 @@ Reference-relative binary coverage provided complementary information about the 
 
 A separate benchmark on Raspberry Pi 4 showed that each evaluated processing branch was individually compatible with a 30 FPS processing target for recorded Full HD frames.
 
-The benchmark measured algorithm processing time rather than complete camera-to-decision latency, so it should not be presented as an end-to-end 30 FPS guarantee.
+The benchmark measured algorithm processing time only; end-to-end camera-to-decision latency was not evaluated.
 
 ## Limitations
 
@@ -216,7 +209,7 @@ The vision channel observes the visible spray pattern but does not directly meas
 
 ## Outputs
 
-The source code is available in the project repository linked above. The related research outputs are resolved from the publication collection:
+The related research publications are listed below.
 
 <ProjectPublicationLinks
   ids={[

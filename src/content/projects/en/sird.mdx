@@ -5,9 +5,9 @@
   "locale": "en",
   "translationKey": "sird",
   "title": "SIRD: Integrating a Distributed Document Recognition System",
-  "summary": "Integrating a distributed document-recognition prototype with Kubernetes, asynchronous processing, identity management and documented end-to-end tests.",
+  "summary": "A distributed document recognition system integrating Kubernetes-based infrastructure, asynchronous processing, identity management and observability.",
   "detailSummary": "SIRD extracts an insurance number, a person's name and date of birth from Russian pension-insurance documents. As the team's DevOps & Systems Integration Engineer, I connected the applications and infrastructure into a Kubernetes environment with documented end-to-end recognition tests.",
-  "detailStatus": "Completed MVP",
+  "detailStatus": "Completed",
   "detailRole": "DevOps & Systems Integration Engineer",
   "detailStack":
     [
@@ -24,7 +24,7 @@
       "Loki",
       "Alloy",
     ],
-  "outcome": "Documented recognition scenarios succeeded before and after recovery; overall system acceptance and the full workload target remained unconfirmed.",
+  "outcome": "A working distributed document recognition system, demonstrated at the final project defence and verified through end-to-end recognition tests.",
   "outcomeLabel": "outcome",
   "status": "completed",
   "startDate": "2026-09",
@@ -139,6 +139,8 @@ I also investigated a portal counter that showed zero despite a recorded request
 
 ## Validation and Results
 
+The completed project received a grade of 9/10 at the final project defence.
+
 Historical API tests recorded successful recognition before the incident and after recovery. In the latter run, task creation returned HTTP 201, processing reached a complete terminal outcome, and result retrieval returned HTTP 200 with all five public field values matching the synthetic fixture. Separate deployment records also describe a successful browser-based demo scenario.
 
 Infrastructure checks covered RabbitMQ publish/get, basic S3 operations and an SSE-S3 object round trip. Following Grafana's out-of-memory failure, I raised its memory limit from 512 MiB to 1 GiB and checked health and node metrics. Later checks showed successful Task, Process and RabbitMQ scraping. These results establish specific operational properties, rather than blanket acceptance of every subsystem.
@@ -155,6 +157,6 @@ The team's OCR benchmark used 120 positive and 24 negative synthetic documents. 
 
 ## Limits and Lessons
 
-The environment remained an integration prototype. One control-plane node, local worker storage and single-instance data services limited availability. Backups were created, but complete restore and failover were not demonstrated. Automatic image publishing did not extend to a verified Kubernetes delivery pipeline, and differences between Git, Helm and runtime configuration remained. Full tracing, integrated Grafana panels and overall system acceptance were also unconfirmed.
+The environment remained an integration prototype. One control-plane node, local worker storage and single-instance data services limited availability. Backups were created, but complete restore and failover were not demonstrated. Automatic image publishing did not extend to a verified Kubernetes delivery pipeline, and differences between Git, Helm and runtime configuration remained. Full tracing, integrated Grafana panels and verification of all technical acceptance criteria were also unconfirmed.
 
 The practical lesson was to treat effective configuration as part of the release and verify recovery through application behavior. A stateful service can start with the wrong state, and a metrics library can exist without producing useful operational data. The same discipline applies to both: follow the chain to its observable result, then state precisely what the check established.

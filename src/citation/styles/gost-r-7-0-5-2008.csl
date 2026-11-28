@@ -217,9 +217,16 @@
           <text macro="publisher"/>
           <text macro="issued-year"/>
         </group>
+        <choose>
+          <if variable="status">
+            <text variable="event-title"/>
+            <text variable="status"/>
+          </if>
+        </choose>
         <!-- Сведения о местоположении составной части в документе или физические характеристики -->
         <text macro="locators"/>
         <text macro="page"/>
+        <text variable="DOI" prefix="DOI: "/>
         <text macro="access"/>
         <!-- URL -->
       </group>

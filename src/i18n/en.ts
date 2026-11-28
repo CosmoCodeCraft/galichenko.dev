@@ -34,7 +34,7 @@ export const en = {
   selectedResearch: "Selected research",
   researchIntro: "Titles shown in their original language",
   researchArchiveIntro:
-    "Published and accepted work in engineering systems, sustainable technologies, computer vision, and applied interdisciplinary research.",
+    "This archive documents my research from early exploratory and interdisciplinary projects to applied engineering and experimental work in automated systems and computer vision.",
   researchIdentifiers: "Research profiles & identifiers",
   englishSummary: "English summary",
   allResearch: "View all research",

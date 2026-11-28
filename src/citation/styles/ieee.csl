@@ -199,10 +199,13 @@
             </group>
           </if>
           <!-- Unpublished Conference Paper -->
+          <else-if variable="status">
+            <text variable="event-title"/>
+          </else-if>
           <else>
             <group delimiter=" ">
               <text term="presented at"/>
-              <text variable="event"/>
+              <text variable="event-title"/>
             </group>
           </else>
         </choose>

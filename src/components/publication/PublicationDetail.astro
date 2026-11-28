@@ -39,7 +39,7 @@ const hasBibliography = Boolean(
   p.conferenceDate,
 );
 const hasIdentifiers = Boolean(
-  p.elibraryId || p.edn || p.rincIndexed !== undefined,
+  p.doi || p.elibraryId || p.edn || p.rincIndexed !== undefined,
 );
 ---
 
@@ -144,7 +144,10 @@ const hasIdentifiers = Boolean(
                 )}
               </ul>
               {p.acceptedManuscriptUrl && (
-                <p id="accepted-manuscript-note" class="publication-access-note">
+                <p
+                  id="accepted-manuscript-note"
+                  class="publication-access-note"
+                >
                   Accepted author manuscript made available in accordance with
                   IEEE's author posting policy.
                 </p>
@@ -237,6 +240,14 @@ const hasIdentifiers = Boolean(
             <section aria-labelledby="publication-identifiers">
               <h2 id="publication-identifiers">Identifiers</h2>
               <dl class="bibliographic-data">
+                {p.doi && (
+                  <>
+                    <dt>DOI</dt>
+                    <dd>
+                      <a href={`https://doi.org/${p.doi}`}>{p.doi}</a>
+                    </dd>
+                  </>
+                )}
                 {p.elibraryId && (
                   <>
                     <dt>eLIBRARY ID</dt>

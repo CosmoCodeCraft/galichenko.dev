@@ -7,6 +7,7 @@
   "draft": false,
   "publicationType": "conference-abstract",
   "titleOriginal": "Аппарат для выращивания зелени на поверхности Марса",
+  "titleEnglish": "A Device for Growing Leafy Greens on the Martian Surface",
   "languageOriginal": "ru",
   "authorsOriginal": [{ "family": "Галиченко", "given": "С. А." }],
   "year": 2022,

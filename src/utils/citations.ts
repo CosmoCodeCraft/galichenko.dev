@@ -23,6 +23,7 @@ export interface CitationPublication {
   issue?: string;
   conferenceTitle?: string;
   conferenceDate?: string;
+  conferenceEndDate?: string;
   status: "published" | "accepted" | "submitted" | "unknown";
   elibraryUrl?: string;
   publisherUrl?: string;
@@ -53,12 +54,15 @@ function toCslItem(publication: CitationPublication, international: boolean) {
       : publication.authorsOriginal;
   const title =
     international && publication.titleEnglish
-      ? publication.titleEnglish
+      ? `${publication.titleOriginal} [${publication.titleEnglish}]`
       : publication.titleOriginal;
   const source =
     international && publication.sourceTitleEnglish
       ? publication.sourceTitleEnglish
       : publication.sourceTitle;
+  const eventDates = [publication.conferenceDate, publication.conferenceEndDate]
+    .filter((date): date is string => Boolean(date))
+    .map((date) => date.split("-").map(Number));
   return {
     id: publication.id,
     type: cslType(publication.publicationType),
@@ -70,6 +74,7 @@ function toCslItem(publication: CitationPublication, international: boolean) {
       publication.conferenceTitle && publication.conferenceTitle !== source
         ? publication.conferenceTitle
         : undefined,
+    "event-date": eventDates.length ? { "date-parts": eventDates } : undefined,
     "publisher-place": publication.publicationPlace,
     publisher: publication.publisher,
     page: publication.pages?.replace("–", "-"),
@@ -81,7 +86,9 @@ function toCslItem(publication: CitationPublication, international: boolean) {
       publication.elibraryUrl,
     status:
       publication.status === "accepted"
-        ? "Accepted for publication"
+        ? international
+          ? "Accepted for publication"
+          : "Принято к публикации"
         : undefined,
   };
 }
@@ -123,12 +130,26 @@ function renderBibtex(publication: CitationPublication) {
     international && publication.authorsEnglish?.length
       ? publication.authorsEnglish
       : publication.authorsOriginal;
-  const title = publication.titleEnglish ?? publication.titleOriginal;
   const source = publication.sourceTitleEnglish ?? publication.sourceTitle;
-  const entryType =
-    publication.publicationType === "journal-article"
+  const isJournalArticle = publication.publicationType === "journal-article";
+  const isAccepted = publication.status === "accepted";
+  const isUnpublishedConferencePaper =
+    isAccepted && !isJournalArticle && !source;
+  const entryType = isUnpublishedConferencePaper
+    ? "unpublished"
+    : isJournalArticle
       ? "article"
       : "inproceedings";
+  const note = isAccepted
+    ? [
+        publication.conferenceTitle === source
+          ? undefined
+          : publication.conferenceTitle,
+        "Accepted for publication",
+      ]
+        .filter(Boolean)
+        .join(". ")
+    : undefined;
   const fields: Array<[string, string | undefined]> = [
     [
       "author",
@@ -142,8 +163,8 @@ function renderBibtex(publication: CitationPublication) {
             .join(" and ")
         : undefined,
     ],
-    ["title", title],
-    [entryType === "article" ? "journal" : "booktitle", source],
+    ["title", publication.titleOriginal],
+    [isJournalArticle ? "journal" : "booktitle", source],
     ["year", String(publication.year)],
     ["pages", publication.pages?.replace("–", "--")],
     ["publisher", publication.publisher],
@@ -156,12 +177,7 @@ function renderBibtex(publication: CitationPublication) {
         publication.externalFullTextUrl ??
         publication.elibraryUrl,
     ],
-    [
-      "note",
-      publication.status === "accepted"
-        ? "Accepted for publication"
-        : undefined,
-    ],
+    ["note", note],
   ];
   const body = fields
     .filter((field): field is [string, string] => Boolean(field[1]))

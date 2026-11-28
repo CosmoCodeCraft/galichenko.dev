@@ -7,6 +7,7 @@
   "draft": false,
   "publicationType": "conference-abstract",
   "titleOriginal": "Аппарат для исследования возможности выращивания сельскохозяйственных растений на Марсе",
+  "titleEnglish": "An Apparatus for Investigating the Possibility of Growing Agricultural Crops on Mars",
   "languageOriginal": "ru",
   "authorsOriginal":
     [

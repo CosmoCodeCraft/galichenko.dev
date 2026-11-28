@@ -59,7 +59,7 @@ for (const theme of ["light", "dark"] as const) {
 
       await page.goto("/projects/sird/");
       await expect(page.locator(".project-detail-eyebrow")).toHaveText(
-        /Project · Completed MVP · Sep 2026 — Oct 2026/,
+        /Project · Completed · Sep 2026 — Oct 2026/,
       );
       await expect(page.locator(".project-quick-facts dt")).toContainText([
         "Outcome",
