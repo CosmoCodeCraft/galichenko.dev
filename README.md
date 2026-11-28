@@ -50,7 +50,9 @@ docs/deployment.md       GitHub Pages deployment guide
 
 ## Content boundaries
 
-English public content is enabled; Russian UI remains disabled until translations are supplied. The CV is a production route with a downloadable resume, and the Home Hero includes a bounded client-side interaction model. The first standalone galichenko.dev version is complete, while project, publication and Notes archives will continue to grow. SIRD technologies and unknown dates or venues are not invented. Remaining media placeholders belong only to case studies that still lack supplied evidence.
+English is the default at unprefixed URLs. Russian pages use `/ru/` with the same Latin slugs. The header links to the equivalent published page in the other language. The web CV is bilingual and links to the original English PDF.
+
+Keep project and note translations in paired MDX files, and add each publication once. See [content authoring](docs/content-authoring.md) for drafts, shared facts and bilingual validation, and [citation conventions](src/citation/README.md) for the formats available in both languages.
 
 In this Codex workspace, Node/pnpm are bundled rather than on the shell PATH. To use the existing installation:
 
@@ -121,5 +123,4 @@ Internal links omit query/fragment variants but retain links to public file asse
 Temporary files and preview/browser processes are cleaned up; ZIPs stay ignored
 in `audit-output/` and a successful rerun at the same SHA replaces its ZIP.
 
-Run `pnpm test:audit` for focused extraction, selection and safety tests. The normal
-`pnpm format:check`, `pnpm lint`, `pnpm typecheck`, and `pnpm build` still apply.
+Run `pnpm test:audit` for focused extraction, selection and safety tests. For a local release review, run `pnpm security:check`, `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm build`, `pnpm test:citations`, `pnpm test:site-output`, and `pnpm test`. Open `http://localhost:4321/ru/` with `pnpm preview` to review the production output locally.

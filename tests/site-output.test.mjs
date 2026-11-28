@@ -1,8 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { load } from "cheerio";
+import { en } from "../src/i18n/en.ts";
+import { ru } from "../src/i18n/ru.ts";
+import { validateContent } from "../src/utils/validate-content.ts";
 
 const siteUrl = "https://sergeygalichenko.dev";
 const personId = `${siteUrl}/#person`;
@@ -514,4 +517,246 @@ test("production output uses permanent Plex and Navy design defaults", async () 
   assert.match(styles, /"IBM Plex Sans"/);
   assert.match(styles, /--background: #111a27/);
   assert.doesNotMatch(styles, /data-design-font|data-design-dark/);
+});
+
+test("bilingual production routes have reciprocal alternates, working internal links and complete discovery", async () => {
+  const files = await readdir("dist", { recursive: true });
+  const paths = files
+    .filter((file) => file.endsWith("index.html"))
+    .map((file) => "/" + file.slice(0, -"index.html".length));
+  const releasePaths = [
+    "/",
+    "/projects/",
+    "/research/",
+    "/notes/",
+    "/about/",
+    "/cv/",
+    "/projects/sird/",
+    "/projects/city-farm/",
+    "/projects/vision/",
+    "/projects/galichenko-dev/",
+    "/notes/alfa-future-scholarship-2025/",
+    "/notes/impulse-t1-2026/",
+    "/notes/innopolis-winter-school-2025/",
+    "/notes/moscow-polytech-graduation-2026/",
+    "/notes/starting-msc-at-hse-2026/",
+    "/notes/uralcon-2026/",
+    "/research/aeroponic-irrigation-system-architecture/",
+    "/research/automated-mushroom-growing/",
+    "/research/economic-environmental-vertical-farms/",
+    "/research/excursions-patriotic-education/",
+    "/research/generative-ai-physical-education/",
+    "/research/growing-plants-on-mars/",
+    "/research/mars-greenery-apparatus/",
+    "/research/patriotism-physical-culture/",
+    "/research/triboluminescence/",
+    "/research/unmanned-airships/",
+    "/research/uralcon-aeroponic-nozzle-monitoring/",
+    "/research/vertical-aeroponic-farms/",
+    "/research/vertical-farms/",
+  ];
+  for (const path of releasePaths) {
+    assert.ok(paths.includes(path), path);
+    assert.ok(paths.includes("/ru" + path), path);
+  }
+  const xml = load(await readFile("dist/sitemap-0.xml", "utf8"), { xml: true });
+  assert.deepEqual(
+    xml("url > loc")
+      .map((_, loc) => xml(loc).text())
+      .get()
+      .sort(),
+    paths.map((path) => siteUrl + path).sort(),
+  );
+  const rendered = new Map(
+    await Promise.all(paths.map(async (path) => [path, await page(path)])),
+  );
+  for (const [path, $] of rendered) {
+    const locale = path.startsWith("/ru/") ? "ru" : "en";
+    const enPath = locale === "en" ? path : path.slice(3);
+    const alternate = (language) =>
+      $(`link[rel=alternate][hreflang="${language}"]`).attr("href");
+    assert.equal($("html").attr("lang"), locale, path);
+    assert.equal($('meta[name="robots"]').length, 0, path);
+    assert.equal($('link[rel="canonical"]').attr("href"), siteUrl + path);
+    assert.equal($('meta[property="og:url"]').attr("content"), siteUrl + path);
+    assert.equal(
+      $('meta[property="og:locale"]').attr("content"),
+      locale === "ru" ? "ru_RU" : "en_US",
+    );
+    const enExists = rendered.has(enPath);
+    const ruExists = rendered.has("/ru" + enPath);
+    const paired = enExists && ruExists;
+    assert.equal(alternate("en"), enExists ? siteUrl + enPath : undefined);
+    assert.equal(alternate("x-default"), paired ? siteUrl + enPath : undefined);
+    assert.equal(
+      alternate("ru"),
+      ruExists ? siteUrl + "/ru" + enPath : undefined,
+    );
+    const other = locale === "ru" ? "en" : "ru";
+    for (const link of $(".language-switch a").toArray()) {
+      assert.equal($(link).attr("hreflang"), other);
+      assert.equal($(link).attr("lang"), other);
+      assert.equal($(link).attr("href"), new URL(alternate(other)).pathname);
+    }
+    assert.equal($(".language-switch a").length, paired ? 2 : 0);
+    const headings = $(".project-case-study h2, .project-case-study h3");
+    if (locale === "ru" && enExists && headings.length) {
+      assert.deepEqual(
+        headings.map((_, h) => $(h).attr("id")).get(),
+        rendered
+          .get(enPath)(".project-case-study h2, .project-case-study h3")
+          .map((_, h) => rendered.get(enPath)(h).attr("id"))
+          .get(),
+      );
+    }
+    for (const link of $("a[href]").toArray()) {
+      const url = new URL($(link).attr("href"), siteUrl + path);
+      if (url.origin !== siteUrl) continue;
+      const target = url.pathname.endsWith("/")
+        ? url.pathname
+        : url.pathname + "/";
+      const targetPage = rendered.get(target);
+      if (!targetPage) {
+        assert.ok(
+          files.includes(decodeURI(url.pathname).slice(1)),
+          `${path} → ${url.pathname}`,
+        );
+        continue;
+      }
+      if (url.hash)
+        assert.ok(
+          targetPage(`[id="${decodeURIComponent(url.hash.slice(1))}"]`).length,
+          `${path} → ${url.pathname}${url.hash}`,
+        );
+    }
+  }
+});
+
+test("Research locale changes presentation without changing scholarly records or citations", async () => {
+  const enArchive = await page("/research/");
+  const ruArchive = await page("/ru/research/");
+  const paths = ($) =>
+    $(".research-archive-entry")
+      .map((_, link) => $(link).attr("href").replace(/^\/ru/, ""))
+      .get();
+  assert.deepEqual(paths(ruArchive), paths(enArchive));
+  const home = await page("/ru/");
+  assert.deepEqual(
+    home("#research .publication-row")
+      .map((_, link) => home(link).attr("href"))
+      .get(),
+    [
+      "/ru/research/uralcon-aeroponic-nozzle-monitoring",
+      "/ru/research/aeroponic-irrigation-system-architecture",
+    ],
+  );
+  assert.doesNotMatch(
+    home("#research").text(),
+    /Опубликовано|Принято к публикации/,
+  );
+  for (const path of paths(enArchive)) {
+    const english = await page(path);
+    const russian = await page("/ru" + path);
+    const article = ($) =>
+      jsonLd($).find((e) => e["@type"] === "ScholarlyArticle");
+    assert.deepEqual(article(english), article(russian));
+    assert.equal(
+      russian("[data-citation-data]").text(),
+      english("[data-citation-data]").text(),
+    );
+    assert.equal(russian("h1").text(), english("h1").text());
+    const store = jsonLd(russian).find((e) => e["@type"] === "WebPage");
+    assert.equal(store.mainEntity["@id"], article(russian)["@id"]);
+    assert.equal(store.inLanguage, "ru");
+    if (english("h1").attr("lang") === "ru") {
+      assert.equal(russian(".publication-english-title").length, 0, path);
+      assert.equal(russian(".publication-reading p[lang=en]").length, 0, path);
+      assert.equal(
+        russian(".original-abstract p").text(),
+        english(".original-abstract p").text(),
+        path,
+      );
+    } else {
+      assert.match(
+        russian(".publication-english-title[lang=ru]").text(),
+        /Редакционный перевод.*Применение компьютерного зрения/s,
+      );
+      assert.equal(english(".publication-reading p[lang=ru]").length, 0);
+      assert.equal(russian("#publication-abstract ~ p[lang=ru]").length, 1);
+      assert.equal(
+        russian(".original-abstract p[lang=en]").text(),
+        english(".original-abstract p[lang=en]").text(),
+      );
+      assert.match(
+        russian(".publication-links").text(),
+        /IEEE Xplore.*на английском/s,
+      );
+    }
+    if (path.includes("mars"))
+      assert.equal(russian("#publication-abstract").length, 0);
+  }
+});
+
+test("interface dictionaries have matching nonempty keys and localized controls", async () => {
+  assert.deepEqual(Object.keys(ru).sort(), Object.keys(en).sort());
+  assert.ok(Object.values(ru).every((text) => text.trim()));
+  const home = await page("/ru/");
+  assert.equal(home("[data-hero-system]").attr("aria-label"), ru.heroTopology);
+  assert.equal(home("#hero-system-description").text(), ru.heroDescription);
+  assert.equal(home("[data-copy-email]").attr("data-success"), ru.copied);
+  const cv = await page("/ru/cv/");
+  assert.match(cv(".cv-download-control").text(), /на английском/);
+  const cvFile = "files/sergey-galichenko-resume.pdf";
+  assert.deepEqual(
+    await readFile("dist/" + cvFile),
+    await readFile("public/" + cvFile),
+  );
+  for (const file of await readdir("public/publications/pdfs")) {
+    assert.deepEqual(
+      await readFile("dist/publications/pdfs/" + file),
+      await readFile("public/publications/pdfs/" + file),
+    );
+  }
+});
+
+test("content validation rejects identity collisions, metadata drift and unknown relations", () => {
+  const project = (locale, extra = {}) => ({
+    collection: "projects",
+    data: {
+      locale,
+      id: "test",
+      slug: "test",
+      translationKey: "test",
+      status: "completed",
+      ...extra,
+    },
+  });
+  assert.doesNotThrow(() => validateContent([project("en"), project("ru")]));
+  assert.throws(
+    () => validateContent([project("en"), project("en")]),
+    /Duplicate content identifier/,
+  );
+  assert.throws(
+    () =>
+      validateContent([
+        project("en"),
+        project("ru", { translationKey: "wrong" }),
+      ]),
+    /Mismatched translation key/,
+  );
+  assert.throws(
+    () =>
+      validateContent([project("en"), project("ru", { status: "ongoing" })]),
+    /Mismatched shared metadata.*status/,
+  );
+  assert.throws(
+    () => validateContent([project("en", { relatedProjects: ["missing"] })]),
+    /unknown project/,
+  );
+  assert.doesNotThrow(() =>
+    validateContent([
+      project("en"),
+      project("ru", { draft: true, status: "ongoing" }),
+    ]),
+  );
 });

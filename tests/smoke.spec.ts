@@ -205,3 +205,104 @@ test("Routes and no-JS content", async ({ browser, page }) => {
   );
   await context.close();
 });
+
+test("language links open the exact counterpart with JavaScript disabled", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  try {
+    const page = await context.newPage();
+    await page.goto("/projects/city-farm/");
+    const desktopSwitch = page.locator(".desktop-actions .language-switch");
+    await expect(desktopSwitch.locator("[aria-current=page]")).toHaveText("EN");
+    const russian = desktopSwitch.getByRole("link", { name: "Русский" });
+    await russian.focus();
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/\/ru\/projects\/city-farm\/$/);
+    await expect(page.locator("h1")).toHaveText("Сити-ферма");
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.locator(".mobile-menu summary").focus();
+    await page.keyboard.press("Enter");
+    const mobileSwitch = page.locator(".drawer .language-switch");
+    await expect(mobileSwitch.locator("[aria-current=page]")).toHaveText("RU");
+    await mobileSwitch.getByRole("link", { name: "English" }).click();
+    await expect(page).toHaveURL(/\/projects\/city-farm\/$/);
+  } finally {
+    await context.close();
+  }
+});
+
+test("Russian copy and navigation fit representative widths", async ({
+  page,
+}) => {
+  for (const width of [320, 390, 1023, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 850 });
+    for (const path of [
+      "/ru/",
+      "/ru/projects/vision/",
+      "/ru/research/uralcon-aeroponic-nozzle-monitoring/",
+      "/ru/cv/",
+    ]) {
+      await page.goto(path);
+      const layout = await page.evaluate(async () => {
+        await document.fonts.ready;
+        const font = await document.fonts.load(
+          '400 16px "IBM Plex Sans"',
+          "Ёж",
+        );
+        const nav = document
+          .querySelector(".desktop-nav")!
+          .getBoundingClientRect();
+        const actions = document
+          .querySelector(".desktop-actions")!
+          .getBoundingClientRect();
+        return {
+          overflow: document.documentElement.scrollWidth - innerWidth,
+          cyrillic: font.some((face) => face.status === "loaded"),
+          headerOverlap: nav.width > 0 && nav.right > actions.left,
+        };
+      });
+      expect(layout, `${width}px ${path}`).toEqual({
+        overflow: 0,
+        cyrillic: true,
+        headerOverlap: false,
+      });
+    }
+  }
+});
+
+test("Russian citation dialog keeps the original payload and localizes clipboard feedback", async ({
+  page,
+  context,
+}) => {
+  await page.goto("/ru/research/uralcon-aeroponic-nozzle-monitoring/");
+  await page.getByRole("button", { name: "Цитировать" }).click();
+  const dialog = page.getByRole("dialog", { name: "Цитировать" });
+  await expect(dialog).toBeVisible();
+  await dialog
+    .getByLabel("Формат библиографической ссылки")
+    .selectOption("ieee");
+  await expect(dialog.locator("[data-citation-preview]")).toContainText(
+    "10.1109/UralCon71028.2026.11734852",
+  );
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  const copy = dialog.getByRole("button", {
+    name: "Скопировать библиографическую ссылку",
+  });
+  await copy.click();
+  await expect(dialog.locator("[data-citation-status]")).toHaveText(
+    "Библиографическая ссылка скопирована",
+  );
+  await page.evaluate(() => {
+    navigator.clipboard.writeText = async () => {
+      throw new Error("Clipboard unavailable");
+    };
+  });
+  await copy.click();
+  await expect(dialog.locator("[data-citation-status]")).toHaveText(
+    "Выделите и скопируйте библиографическую ссылку выше.",
+  );
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+});
