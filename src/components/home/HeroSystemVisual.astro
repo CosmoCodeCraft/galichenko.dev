@@ -1,10 +1,20 @@
+---
+import { t, type Locale } from "../../i18n";
+interface Props {
+  locale: Locale;
+}
+const d = t(Astro.props.locale);
+---
+
 <svg
   class="hero-system-visual"
   viewBox="0 0 440 300"
   role="group"
-  aria-label="Interactive system topology"
+  aria-label={d.heroTopology}
+  aria-describedby="hero-system-description"
   data-hero-system
 >
+  <desc id="hero-system-description">{d.heroDescription}</desc>
   <defs>
     <linearGradient id="hero-system-tail" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="var(--hero-system-active)" stop-opacity="0"
@@ -377,9 +387,27 @@
     data-hero-telemetry-summary
     aria-hidden="true"
   >
-    <line data-hero-summary-line="0" pathLength="1" x1="357" y1="259" x2="381" y2="259"></line>
-    <line data-hero-summary-line="1" pathLength="1" x1="363" y1="267" x2="399" y2="267"></line>
-    <line data-hero-summary-line="2" pathLength="1" x1="374" y1="275" x2="396" y2="275"></line>
+    <line
+      data-hero-summary-line="0"
+      pathLength="1"
+      x1="357"
+      y1="259"
+      x2="381"
+      y2="259"></line>
+    <line
+      data-hero-summary-line="1"
+      pathLength="1"
+      x1="363"
+      y1="267"
+      x2="399"
+      y2="267"></line>
+    <line
+      data-hero-summary-line="2"
+      pathLength="1"
+      x1="374"
+      y1="275"
+      x2="396"
+      y2="275"></line>
   </g>
 
   <g class="hero-system-trace-response" data-hero-trace aria-hidden="true">
@@ -387,20 +415,50 @@
       class="hero-system-trace-span"
       data-hero-trace-span="0"
       pathLength="1"
-      x1="356" y1="252" x2="372" y2="252"></line>
+      x1="356"
+      y1="252"
+      x2="372"
+      y2="252"></line>
     <line
       class="hero-system-trace-span"
       data-hero-trace-span="1"
       pathLength="1"
-      x1="356" y1="258" x2="378" y2="258"></line>
+      x1="356"
+      y1="258"
+      x2="378"
+      y2="258"></line>
     <line
       class="hero-system-trace-span"
       data-hero-trace-span="2"
       pathLength="1"
-      x1="356" y1="264" x2="382" y2="264"></line>
-    <line class="hero-system-trace-span" data-hero-trace-span="3" pathLength="1" x1="356" y1="270" x2="374" y2="270"></line>
-    <line class="hero-system-trace-span" data-hero-trace-span="4" pathLength="1" x1="356" y1="276" x2="386" y2="276"></line>
-    <line class="hero-system-trace-span" data-hero-trace-span="5" pathLength="1" x1="356" y1="282" x2="376" y2="282"></line>
+      x1="356"
+      y1="264"
+      x2="382"
+      y2="264"></line>
+    <line
+      class="hero-system-trace-span"
+      data-hero-trace-span="3"
+      pathLength="1"
+      x1="356"
+      y1="270"
+      x2="374"
+      y2="270"></line>
+    <line
+      class="hero-system-trace-span"
+      data-hero-trace-span="4"
+      pathLength="1"
+      x1="356"
+      y1="276"
+      x2="386"
+      y2="276"></line>
+    <line
+      class="hero-system-trace-span"
+      data-hero-trace-span="5"
+      pathLength="1"
+      x1="356"
+      y1="282"
+      x2="376"
+      y2="282"></line>
   </g>
 
   <g class="hero-system-focus-rings" aria-hidden="true">
@@ -413,7 +471,7 @@
       class="hero-system-hit-area hero-system-hit-area--action"
       data-hero-hit-node="1"
       data-hero-action="source"
-      data-hero-control-label="Send request through system"
+      data-hero-control-label={d.heroSendRequest}
       cx="20"
       cy="150"
       r="16"></circle>
@@ -477,7 +535,7 @@
       class="hero-system-hit-area hero-system-hit-area--action"
       data-hero-hit-node="10"
       data-hero-action="observe"
-      data-hero-control-label="Inspect latest system trace"
+      data-hero-control-label={d.heroInspectTrace}
       cx="336"
       cy="270"
       r="18"></circle>

@@ -11,15 +11,16 @@ import NoteDetail from "../components/note/NoteDetail.astro";
 import AboutPage from "../components/about/AboutPage.astro";
 import CvPage from "../components/cv/CvPage.astro";
 import { enabledLocales, route, t, type Locale } from "../i18n";
-import { navigation, site } from "../config/site";
+import { displayName, navigation } from "../config/site";
 import { homeCopy } from "../config/home";
 import { aboutContent } from "../content/about";
 import { cvContent } from "../content/cv";
 import { entries, entryPath, type Entry } from "../utils/content";
 import { structuredDataForEntry } from "../utils/structured-data";
+import { publicationTranslation } from "../utils/publications";
 import { absoluteSiteUrl } from "../utils/urls";
 export const getStaticPaths = (async () => {
-  const all = await entries();
+  const all = await entries(true);
   return [
     ...enabledLocales.flatMap((locale) => [
       {
@@ -31,10 +32,15 @@ export const getStaticPaths = (async () => {
         props: { locale, kind },
       })),
     ]),
-    ...all.map((entry) => ({
-      params: { path: entryPath(entry).slice(1) },
-      props: { locale: entry.data.locale, kind: "detail", entry },
-    })),
+    ...all.flatMap((entry) =>
+      (entry.collection === "publications"
+        ? enabledLocales
+        : [entry.data.locale]
+      ).map((locale) => ({
+        params: { path: entryPath(entry, locale).slice(1) },
+        props: { locale, kind: "detail", entry },
+      })),
+    ),
   ];
 }) satisfies GetStaticPaths;
 interface Props {
@@ -59,10 +65,12 @@ const collectionDescriptions = {
   notes: d.notesMetaDescription,
 };
 const title = isHome
-  ? site.name
+  ? displayName[locale]
   : entry
     ? "titleOriginal" in entry.data
-      ? entry.data.titleOriginal
+      ? ((locale === "ru"
+          ? publicationTranslation(entry.data, locale)?.title
+          : undefined) ?? entry.data.titleOriginal)
       : entry.data.title
     : d[kind as keyof typeof d];
 const description = isHome
@@ -74,37 +82,71 @@ const description = isHome
       : isCollectionIndex
         ? collectionDescriptions[kind as keyof typeof collectionDescriptions]
         : isPublication
-          ? (entry.data.abstractEnglish ??
-            entry.data.titleEnglish ??
-            entry.data.titleOriginal)
+          ? (publicationTranslation(entry.data, locale)?.abstract ??
+            (locale === "en" ? entry.data.titleEnglish : undefined) ??
+            (locale === "ru" ? entry.data.abstractOriginal : undefined) ??
+            title)
           : entry && "summary" in entry.data
             ? entry.data.summary
             : title;
-const alternates = entry
-  ? all
-      .filter(
-        (e) =>
-          e.collection === entry.collection &&
-          e.data.translationKey === entry.data.translationKey,
-      )
-      .map((e) => ({ locale: e.data.locale, url: entryPath(e) }))
-  : enabledLocales.map((l) => ({
-      locale: l,
-      url: route(l, isHome ? "" : kind),
-    }));
+const alternates =
+  entry?.collection === "publications"
+    ? enabledLocales.map((l) => ({ locale: l, url: entryPath(entry, l) }))
+    : entry
+      ? all
+          .filter(
+            (e) =>
+              e.collection === entry.collection &&
+              e.data.translationKey === entry.data.translationKey,
+          )
+          .map((e) => ({ locale: e.data.locale, url: entryPath(e) }))
+      : enabledLocales.map((l) => ({
+          locale: l,
+          url: route(l, isHome ? "" : kind),
+        }));
 const pageTitle = isCv
   ? cvContent[locale]?.metaTitle
   : isHome
-    ? `${site.name} — DevOps & Systems Integration Engineer`
-    : `${title} — ${site.name}`;
+    ? `${displayName[locale]} — ${homeCopy[locale]?.role ?? d.footerRole}`
+    : `${title} — ${displayName[locale]}`;
+const relatedProjectId =
+  entry?.collection === "publications" ? entry.data.relatedProject : undefined;
+const relatedProjects = relatedProjectId
+  ? all.filter(
+      (e) => e.collection === "projects" && e.data.id === relatedProjectId,
+    )
+  : [];
+const relatedProject = relatedProjects.find((e) => e.data.locale === locale);
+const relatedProjectPath = relatedProject && entryPath(relatedProject);
+const canonicalRelatedProject =
+  relatedProjects.find((e) => e.data.locale === "en") ?? relatedProjects[0];
+const canonical = absoluteSiteUrl(Astro.url.pathname);
 const structuredData = entry
-  ? structuredDataForEntry(entry, absoluteSiteUrl(Astro.url.pathname))
+  ? structuredDataForEntry(
+      entry,
+      canonical,
+      canonicalRelatedProject && entryPath(canonicalRelatedProject),
+    )
   : undefined;
+const resolvedTitle = pageTitle ?? `${title} — ${displayName[locale]}`;
+const publicationPageData =
+  isPublication && structuredData
+    ? {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": `${canonical}#webpage`,
+        url: canonical,
+        name: resolvedTitle,
+        description,
+        inLanguage: locale,
+        mainEntity: { "@id": structuredData["@id"] },
+      }
+    : undefined;
 ---
 
 <BaseLayout
   locale={locale}
-  title={pageTitle ?? `${title} — ${site.name}`}
+  title={resolvedTitle}
   home={isHome}
   description={description}
   noindex={!isHome &&
@@ -116,6 +158,7 @@ const structuredData = entry
     !isCv}
   alternates={alternates}
   structuredData={structuredData}
+  publicationPageData={publicationPageData}
 >
   {
     isHome ? (
@@ -133,7 +176,11 @@ const structuredData = entry
     ) : entry?.collection === "projects" ? (
       <ProjectDetail project={entry} locale={locale} />
     ) : entry?.collection === "publications" ? (
-      <PublicationDetail publication={entry} locale={locale} />
+      <PublicationDetail
+        publication={entry}
+        locale={locale}
+        relatedProjectPath={relatedProjectPath}
+      />
     ) : entry?.collection === "notes" ? (
       <NoteDetail note={entry} locale={locale} />
     ) : (

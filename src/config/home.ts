@@ -22,4 +22,11 @@ export const homeCopy: Partial<
     intro:
       "My background spans embedded systems, Linux infrastructure and applied computer vision. I now focus on service integration and infrastructure: getting services to communicate correctly, persist data, and work together as a complete system.",
   },
+  ru: {
+    role: "DevOps-инженер и инженер по системной интеграции",
+    specialty:
+      "Магистрант программы «Системная и программная инженерия» НИУ ВШЭ.",
+    intro:
+      "Мой опыт охватывает встраиваемые системы, Linux-инфраструктуру и прикладное компьютерное зрение. Сейчас я занимаюсь интеграцией сервисов и инфраструктурой: обеспечиваю корректное взаимодействие сервисов, сохранение данных и работу системы как единого целого.",
+  },
 };

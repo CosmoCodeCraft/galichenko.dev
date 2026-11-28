@@ -1,10 +1,12 @@
 ---
 import { route, t, type Locale } from "../i18n";
 import NavLinks from "./NavLinks.astro";
+import LanguageSwitch from "./LanguageSwitch.astro";
 interface Props {
   locale: Locale;
+  alternates: { locale: Locale; url: string }[];
 }
-const { locale } = Astro.props;
+const { locale, alternates } = Astro.props;
 const d = t(locale);
 ---
 
@@ -17,9 +19,13 @@ const d = t(locale);
       <NavLinks locale={locale} group="primary" />
     </nav><div class="desktop-actions">
       <NavLinks locale={locale} group="actions" />
+      <LanguageSwitch locale={locale} alternates={alternates} />
     </div><details class="mobile-menu">
       <summary aria-label={d.menu}><span aria-hidden="true">☰</span></summary
-      ><nav class="drawer" aria-label={d.nav}><NavLinks locale={locale} /></nav>
+      ><div class="drawer">
+        <nav aria-label={d.nav}><NavLinks locale={locale} /></nav>
+        <LanguageSwitch locale={locale} alternates={alternates} />
+      </div>
     </details>
   </div>
 </header>

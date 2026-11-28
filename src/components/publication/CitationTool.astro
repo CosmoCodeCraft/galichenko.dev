@@ -6,12 +6,15 @@ import apaStyle from "../../citation/styles/apa-7.csl?raw";
 import ruLocale from "../../citation/locales/locales-ru-RU.xml?raw";
 import enLocale from "../../citation/locales/locales-en-US.xml?raw";
 import { formatCitations } from "../../utils/citations";
+import { t, type Locale } from "../../i18n";
 
 interface Props {
   publication: CollectionEntry<"publications">;
+  locale: Locale;
 }
 
-const { publication } = Astro.props;
+const { publication, locale } = Astro.props;
+const d = t(locale);
 const citations = formatCitations(publication.data, {
   styles: { gost: gostStyle, ieee: ieeeStyle, apa: apaStyle },
   locales: { ru: ruLocale, en: enLocale },
@@ -19,29 +22,34 @@ const citations = formatCitations(publication.data, {
 const dialogId = `citation-${publication.data.slug}`;
 ---
 
-<div class="citation-tool" data-citation-tool>
-  <button type="button" data-citation-open>Cite this work</button>
+<div
+  class="citation-tool"
+  data-citation-tool
+  data-copy-success={d.citationCopied}
+  data-copy-failure={d.citationCopyFailed}
+>
+  <button type="button" data-citation-open>{d.citeWork}</button>
   <dialog id={dialogId} aria-labelledby={`${dialogId}-title`}>
     <div class="citation-dialog-heading">
-      <h2 id={`${dialogId}-title`}>Cite this work</h2>
+      <h2 id={`${dialogId}-title`}>{d.citeWork}</h2>
       <button type="button" class="citation-close" data-citation-close>
-        Close
+        {d.close}
       </button>
     </div>
-    <label for={`${dialogId}-format`}>Citation format</label>
+    <label for={`${dialogId}-format`}>{d.citationFormat}</label>
     <select id={`${dialogId}-format`} data-citation-format>
-      <option value="gost">GOST R 7.0.5–2008</option>
+      <option value="gost">{d.citationGost}</option>
       <option value="ieee">IEEE</option>
       <option value="apa">APA 7</option>
       <option value="bibtex">BibTeX</option>
     </select>
     <pre data-citation-preview>{citations.gost}</pre>
     <div class="citation-actions">
-      <button type="button" data-citation-copy>Copy citation</button>
+      <button type="button" data-citation-copy>{d.copyCitation}</button>
       <span role="status" aria-live="polite" data-citation-status></span>
     </div>
     <p class="citation-note">
-      Citation requirements may vary by institution or publisher.
+      {d.citationNote}
     </p>
   </dialog>
   <script
@@ -100,9 +108,9 @@ const dialogId = `citation-${publication.data.slug}`;
       copy.addEventListener("click", async () => {
         try {
           await navigator.clipboard.writeText(preview.textContent ?? "");
-          status.textContent = "Citation copied";
+          status.textContent = tool.dataset.copySuccess ?? "";
         } catch {
-          status.textContent = "Select and copy the citation above.";
+          status.textContent = tool.dataset.copyFailure ?? "";
         }
       });
       dialog.addEventListener("click", (event) => {

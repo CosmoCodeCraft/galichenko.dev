@@ -1,4 +1,5 @@
 import type { CollectionEntry } from "astro:content";
+import type { Locale } from "../i18n";
 
 export type Publication = CollectionEntry<"publications">;
 export type PublicationAuthor = Publication["data"]["authorsOriginal"][number];
@@ -11,6 +12,16 @@ export function authorName(author: PublicationAuthor) {
 
 export function isSergey(author: PublicationAuthor) {
   return ["галиченко", "galichenko"].includes(author.family.toLowerCase());
+}
+
+export function publicationTranslation(p: Publication["data"], locale: Locale) {
+  if (p.languageOriginal === locale) return undefined;
+  if (locale === "ru") return p.russian;
+  return {
+    title: p.titleEnglish,
+    abstract: p.abstractEnglish,
+    keywords: p.keywordsEnglish,
+  };
 }
 
 // Within a year, preserve editorial placement independently of conference dates.

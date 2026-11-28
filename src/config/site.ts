@@ -3,8 +3,7 @@ export const site = {
   url: "https://sergeygalichenko.dev",
   email: "sagalichenko@edu.hse.ru",
   github: "https://github.com/CosmoCodeCraft",
-  researchGate:
-    "https://www.researchgate.net/profile/Sergey-Galichenko-3",
+  researchGate: "https://www.researchgate.net/profile/Sergey-Galichenko-3",
   person: {
     givenName: "Sergey",
     familyName: "Galichenko",
@@ -29,3 +28,4 @@ export const navigation = [
   "about",
   "cv",
 ] as const;
+export const displayName = { en: site.name, ru: "Сергей Галиченко" };

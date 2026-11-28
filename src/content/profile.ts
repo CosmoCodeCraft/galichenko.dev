@@ -37,6 +37,20 @@ export const experiences: Experience[] = [
     role: "Engineering & Technical Staff · Core R&D Project Team",
     organization: "Moscow Polytechnic University",
   },
+  {
+    id: "pixel",
+    locale: "ru",
+    role: "Преподаватель программирования",
+    organization: "Школа программирования и робототехники PIXEL",
+    startDate: "2025-12",
+    endDate: "2026-08",
+  },
+  {
+    id: "automation",
+    locale: "ru",
+    role: "Инженерно-технический персонал · Основная команда проекта НИОКР",
+    organization: "Московский Политех",
+  },
 ];
 export const education: Education[] = [
   {

@@ -2,6 +2,7 @@
 import { getCollection, render, type CollectionEntry } from "astro:content";
 import { formatDate, route, t, type Locale } from "../../i18n";
 import { entryPath } from "../../utils/content";
+import PublicationLink from "../publication/PublicationLink.astro";
 import ProjectMedia from "./ProjectMedia.astro";
 
 interface Props {
@@ -12,7 +13,7 @@ interface Props {
 const { project, locale } = Astro.props;
 const p = project.data;
 const d = t(locale);
-const { Content, headings } = await render(project);
+const { Content } = await render(project);
 
 function projectPeriod() {
   if (p.startDate && p.endDate)
@@ -49,22 +50,14 @@ const publications = await getCollection("publications");
 const relatedPublications = (p.relatedPublications ?? [])
   .map((id) =>
     publications.find(
-      (candidate) =>
-        candidate.data.id === id &&
-        candidate.data.locale === locale &&
-        !candidate.data.draft,
+      (candidate) => candidate.data.id === id && !candidate.data.draft,
     ),
   )
   .filter((candidate): candidate is CollectionEntry<"publications"> =>
     Boolean(candidate),
   );
 const hasLinks = Boolean(p.links?.length || relatedPublications.length);
-const headingIds = new Set(
-  headings
-    .filter((heading) => heading.depth === 2)
-    .map((heading) => heading.slug),
-);
-const toc = (p.toc ?? []).filter((item) => headingIds.has(item.id));
+const toc = p.toc ?? [];
 ---
 
 <article class="project-detail">
@@ -119,9 +112,10 @@ const toc = (p.toc ?? []).filter((item) => headingIds.has(item.id));
                 ))}
                 {relatedPublications.map((publication) => (
                   <li>
-                    <a href={entryPath(publication)}>
-                      {publication.data.titleOriginal}
-                    </a>
+                    <PublicationLink
+                      publication={publication}
+                      locale={locale}
+                    />
                   </li>
                 ))}
               </ul>

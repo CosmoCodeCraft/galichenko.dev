@@ -1,19 +1,24 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 import { enabledLocales, route, type Locale } from "../i18n";
+import { validateContent } from "./validate-content";
 export type Entry =
   | CollectionEntry<"projects">
   | CollectionEntry<"publications">
   | CollectionEntry<"notes">;
-export async function entries() {
-  return [
+export async function entries(validate = false) {
+  const all = [
     ...(await getCollection("projects")),
     ...(await getCollection("publications")),
     ...(await getCollection("notes")),
-  ].filter((e) => !e.data.draft && enabledLocales.includes(e.data.locale));
+  ];
+  if (validate) validateContent(all);
+  return all.filter(
+    (e) => !e.data.draft && enabledLocales.includes(e.data.locale),
+  );
 }
-export function entryPath(e: Entry) {
+export function entryPath(e: Entry, locale = e.data.locale) {
   return route(
-    e.data.locale,
+    locale,
     `${e.collection === "publications" ? "research" : e.collection}/${e.data.slug}`,
   );
 }
@@ -22,7 +27,12 @@ export async function featured<C extends "projects" | "publications">(
   locale: Locale,
 ) {
   return (await getCollection(collection))
-    .filter((e) => !e.data.draft && e.data.locale === locale && e.data.featured)
+    .filter(
+      (e) =>
+        !e.data.draft &&
+        (collection === "publications" || e.data.locale === locale) &&
+        e.data.featured,
+    )
     .sort(
       (a, b) =>
         (a.data.featuredOrder ?? Infinity) - (b.data.featuredOrder ?? Infinity),

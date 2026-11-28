@@ -1,6 +1,6 @@
 ---
 import Header from "../components/Header.astro";
-import { site } from "../config/site";
+import { displayName, site } from "../config/site";
 import { route, t, type Locale } from "../i18n";
 import { PERSON_ID, type StructuredData } from "../utils/structured-data";
 import { absoluteSiteUrl } from "../utils/urls";
@@ -13,6 +13,7 @@ interface Props {
   noindex?: boolean;
   alternates?: { locale: Locale; url: string }[];
   structuredData?: StructuredData;
+  publicationPageData?: StructuredData;
 }
 const {
   locale,
@@ -22,6 +23,7 @@ const {
   noindex = false,
   alternates = [],
   structuredData,
+  publicationPageData,
 } = Astro.props;
 const d = t(locale);
 const mainClass = home ? "home-main" : "wrap";
@@ -69,6 +71,17 @@ const person = {
           href={absoluteSiteUrl(a.url)}
         />
       ))
+    }{
+      alternates.length > 1 &&
+        alternates
+          .filter((a) => a.locale === "en")
+          .map((a) => (
+            <link
+              rel="alternate"
+              hreflang="x-default"
+              href={absoluteSiteUrl(a.url)}
+            />
+          ))
     }<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script is:inline>
       try {
@@ -83,12 +96,14 @@ const person = {
       type="application/ld+json"
       set:html={JSON.stringify(person).replace(/</g, "\u003c")}
     />{
-      structuredData && (
-        <script
-          type="application/ld+json"
-          set:html={JSON.stringify(structuredData).replace(/</g, "\u003c")}
-        />
-      )
+      [structuredData, publicationPageData]
+        .filter(Boolean)
+        .map((data) => (
+          <script
+            type="application/ld+json"
+            set:html={JSON.stringify(data).replaceAll("<", "\\u003c")}
+          />
+        ))
     }<link
       rel="preload"
       href={`/fonts/ibm-plex/IBMPlexSans-Regular-${criticalFontSubset}.woff2`}
@@ -97,12 +112,16 @@ const person = {
       crossorigin="anonymous"
     /></head
   ><body id="top"
-    ><Header locale={locale} /><main id="main" class={mainClass} tabindex="-1">
+    ><Header locale={locale} alternates={alternates} /><main
+      id="main"
+      class={mainClass}
+      tabindex="-1"
+    >
       <slot />
     </main><footer>
       <div class="wrap footer-inner">
         <div class="footer-identity">
-          <strong>{site.name}</strong><span>{d.footerRole}</span>
+          <strong>{displayName[locale]}</strong><span>{d.footerRole}</span>
         </div><nav class="footer-links" aria-label={d.nav}>
           <a href={site.github} target="_blank" rel="noopener noreferrer"
             >{d.github}</a

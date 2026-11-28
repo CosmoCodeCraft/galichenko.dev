@@ -1,5 +1,5 @@
 import type { CollectionEntry } from "astro:content";
-import { route } from "../i18n";
+import { entryPath } from "./content";
 import { authorName, isSergey } from "./publications";
 import { absoluteSiteUrl } from "./urls";
 
@@ -34,15 +34,13 @@ function projectStructuredData(
 
 function publicationStructuredData(
   publication: CollectionEntry<"publications">,
-  canonicalUrl: string,
+  relatedProjectPath?: string,
 ): StructuredData {
   const p = publication.data;
-  const keywords = [...p.keywordsOriginal, ...p.keywordsEnglish].filter(
-    (keyword, index, all) => all.indexOf(keyword) === index,
-  );
-  const relatedProjectUrl = p.relatedProject
-    ? absoluteSiteUrl(route(p.locale, `projects/${p.relatedProject}`))
+  const relatedProjectUrl = relatedProjectPath
+    ? absoluteSiteUrl(relatedProjectPath)
     : undefined;
+  const canonicalUrl = absoluteSiteUrl(entryPath(publication, "en"));
   const status = {
     published: "Published",
     accepted: "Accepted for publication",
@@ -55,11 +53,11 @@ function publicationStructuredData(
     "@type": "ScholarlyArticle",
     "@id": `${canonicalUrl}#article`,
     name: p.titleOriginal,
-    headline: p.titleEnglish ?? p.titleOriginal,
+    headline: p.titleOriginal,
     url: canonicalUrl,
-    abstract: p.abstractEnglish ?? p.abstractOriginal,
+    abstract: p.abstractOriginal,
     inLanguage: p.languageOriginal,
-    keywords,
+    keywords: p.keywordsOriginal,
     author: p.authorsOriginal.map((author) =>
       isSergey(author)
         ? {
@@ -96,10 +94,11 @@ export function structuredDataForEntry(
     | CollectionEntry<"publications">
     | CollectionEntry<"notes">,
   canonicalUrl: string,
+  relatedProjectPath?: string,
 ): StructuredData | undefined {
   if (entry.collection === "projects")
     return projectStructuredData(entry, canonicalUrl);
   if (entry.collection === "publications")
-    return publicationStructuredData(entry, canonicalUrl);
+    return publicationStructuredData(entry, relatedProjectPath);
   return undefined;
 }

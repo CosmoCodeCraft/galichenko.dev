@@ -8,6 +8,7 @@ import {
   comparePublicationArchiveOrder,
   groupPublicationsByYear,
   isSergey,
+  publicationTranslation,
 } from "../../utils/publications";
 import CollectionHeader from "./CollectionHeader.astro";
 interface Props {
@@ -16,10 +17,7 @@ interface Props {
 const { locale } = Astro.props;
 const d = t(locale);
 const publications = (await getCollection("publications"))
-  .filter(
-    (publication) =>
-      !publication.data.draft && publication.data.locale === locale,
-  )
+  .filter((publication) => !publication.data.draft)
   .sort(comparePublicationArchiveOrder);
 const groups = groupPublicationsByYear(publications);
 ---
@@ -47,11 +45,15 @@ const groups = groupPublicationsByYear(publications);
             <ol class="research-year-publications">
               {group.publications.map((publication) => {
                 const p = publication.data;
+                const translatedTitle = publicationTranslation(
+                  p,
+                  locale,
+                )?.title;
                 return (
                   <li>
                     <a
                       class="research-archive-entry"
-                      href={entryPath(publication)}
+                      href={entryPath(publication, locale)}
                       aria-labelledby={`archive-paper-${p.id}`}
                     >
                       <div class="research-bibliography">
@@ -61,9 +63,17 @@ const groups = groupPublicationsByYear(publications);
                         >
                           {p.titleOriginal}
                         </h2>
-                        {p.titleEnglish && p.languageOriginal !== "en" && (
-                          <p class="research-english-title" lang="en">
-                            {p.titleEnglish}
+                        {translatedTitle && (
+                          <p
+                            class="research-english-title"
+                            lang={locale}
+                            title={
+                              locale === "ru"
+                                ? d.editorialTranslation
+                                : d.englishTitle
+                            }
+                          >
+                            {translatedTitle}
                           </p>
                         )}
                         {p.authorsOriginal.length > 0 && (

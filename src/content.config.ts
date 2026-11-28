@@ -2,6 +2,7 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 const locale = z.enum(["en", "ru"]);
+const sourceId = ({ entry }: { entry: string }) => entry.replace(/\.mdx?$/, "");
 const base = {
   id: z.string(),
   slug: z.string().regex(/^[a-z0-9-]+$/),
@@ -19,7 +20,11 @@ const focalPoint = z
   })
   .optional();
 const projects = defineCollection({
-  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/projects" }),
+  loader: glob({
+    pattern: "**/*.{md,mdx}",
+    base: "./src/content/projects",
+    generateId: sourceId,
+  }),
   schema: ({ image }) =>
     z.object({
       ...base,
@@ -117,6 +122,7 @@ const publications = defineCollection({
   loader: glob({
     pattern: "**/*.{md,mdx}",
     base: "./src/content/publications",
+    generateId: sourceId,
   }),
   schema: z.object({
     ...base,
@@ -128,6 +134,16 @@ const publications = defineCollection({
     titleOriginal: z.string(),
     languageOriginal: locale,
     titleEnglish: z.string().optional(),
+    russian: z
+      .object({
+        title: z.string().optional(),
+        abstract: z.string().optional(),
+        keywords: z.array(z.string()).optional(),
+        publicationPlace: z.string().optional(),
+        affiliation: z.string().optional(),
+        publisherLinkLabel: z.string().optional(),
+      })
+      .optional(),
     authorsOriginal: z.array(
       z.object({ family: z.string(), given: z.string().optional() }),
     ),
@@ -174,7 +190,11 @@ const publications = defineCollection({
   }),
 });
 const notes = defineCollection({
-  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/notes" }),
+  loader: glob({
+    pattern: "**/*.{md,mdx}",
+    base: "./src/content/notes",
+    generateId: sourceId,
+  }),
   schema: ({ image }) =>
     z.object({
       ...base,

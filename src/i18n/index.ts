@@ -1,7 +1,7 @@
 import { en } from "./en";
 import { ru } from "./ru";
 export type Locale = "en" | "ru";
-export const enabledLocales: Locale[] = ["en"];
+export const enabledLocales = ["en", "ru"] as const satisfies readonly Locale[];
 export const defaultLocale: Locale = "en";
 export const dictionaries = { en, ru };
 export function t(locale: Locale) {

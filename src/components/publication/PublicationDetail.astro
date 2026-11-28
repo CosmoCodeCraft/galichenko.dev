@@ -1,21 +1,33 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { formatExactDate, route, t, type Locale } from "../../i18n";
-import { authorName, isSergey } from "../../utils/publications";
+import {
+  authorName,
+  isSergey,
+  publicationTranslation,
+} from "../../utils/publications";
 import CitationTool from "./CitationTool.astro";
 
 interface Props {
   publication: CollectionEntry<"publications">;
   locale: Locale;
+  relatedProjectPath?: string;
 }
 
-const { publication, locale } = Astro.props;
+const { publication, locale, relatedProjectPath } = Astro.props;
 const p = publication.data;
 const d = t(locale);
 const typeLabel = d[p.publicationType];
-const relatedProjectPath = p.relatedProject
-  ? route(locale, `projects/${p.relatedProject}`)
-  : undefined;
+const translation = publicationTranslation(p, locale);
+const localized = locale === "ru" ? p.russian : undefined;
+const translatedKeywords = translation?.keywords ?? [];
+const showOriginalKeywords =
+  p.keywordsOriginal.length > 0 &&
+  p.keywordsOriginal.join("\u001f") !== translatedKeywords.join("\u001f");
+const sourceLanguage =
+  locale === "ru" && p.languageOriginal === "en"
+    ? ` (${d.englishResource})`
+    : "";
 const hasResources = Boolean(
   p.localPdf ||
   p.acceptedManuscriptUrl ||
@@ -48,9 +60,18 @@ const hasIdentifiers = Boolean(
     <a class="detail-kicker" href={route(locale, "research")}>{d.research}</a>
     <h1 lang={p.languageOriginal}>{p.titleOriginal}</h1>
     {
-      p.titleEnglish && (
-        <p class="publication-english-title" lang="en">
-          {p.titleEnglish}
+      translation?.title && (
+        <p
+          class="publication-english-title"
+          lang={locale}
+          title={locale === "ru" ? d.editorialTranslation : d.englishTitle}
+        >
+          {locale === "ru" && (
+            <span class="publication-translation-label">
+              {d.editorialTranslation}
+            </span>
+          )}
+          {translation.title}
         </p>
       )
     }
@@ -73,18 +94,18 @@ const hasIdentifiers = Boolean(
   </header>
 
   <div class="publication-detail-layout">
-    <aside class="publication-sidebar" aria-label="Publication information">
+    <aside class="publication-sidebar" aria-label={d.publicationInformation}>
       <div class="publication-sidebar-primary">
         <p class="publication-detail-meta">
           <span>{d[p.status]}</span> · {typeLabel} · {p.year}
         </p>
 
-        <CitationTool publication={publication} />
+        <CitationTool publication={publication} locale={locale} />
 
         {
           hasResources && (
             <section aria-labelledby="publication-resources">
-              <h2 id="publication-resources">Resources</h2>
+              <h2 id="publication-resources">{d.resources}</h2>
               <ul class="publication-links">
                 {p.acceptedManuscriptUrl && (
                   <li>
@@ -92,54 +113,63 @@ const hasIdentifiers = Boolean(
                       href={p.acceptedManuscriptUrl}
                       aria-describedby="accepted-manuscript-note"
                     >
-                      Download accepted manuscript
+                      {d.downloadManuscript}
+                      {sourceLanguage}
                     </a>
                   </li>
                 )}
                 {p.localPdf && (
                   <li>
                     <a href={p.localPdf} download>
-                      Download PDF
+                      {d.downloadPdf}
+                      {sourceLanguage}
                     </a>
                   </li>
                 )}
                 {p.externalFullTextUrl && (
                   <li>
-                    <a href={p.externalFullTextUrl}>Open full text</a>
+                    <a href={p.externalFullTextUrl}>
+                      {d.openFullText}
+                      {sourceLanguage}
+                    </a>
                   </li>
                 )}
                 {p.elibraryUrl && (
                   <li>
-                    <a href={p.elibraryUrl}>eLIBRARY record</a>
+                    <a href={p.elibraryUrl}>{d.elibraryRecord}</a>
                   </li>
                 )}
                 {p.ednUrl && (
                   <li>
-                    <a href={p.ednUrl}>EDN record</a>
+                    <a href={p.ednUrl}>{d.ednRecord}</a>
                   </li>
                 )}
                 {p.publisherUrl && (
                   <li>
                     <a href={p.publisherUrl}>
-                      {p.publisherLinkLabel ?? "Publisher page"}
+                      {localized?.publisherLinkLabel ??
+                        p.publisherLinkLabel ??
+                        d.publisherPage}
+                      {sourceLanguage}
                     </a>
                   </li>
                 )}
                 {p.researchGateRequestUrl && (
                   <li>
                     <a href={p.researchGateRequestUrl}>
-                      Request full-text on ResearchGate
+                      {d.requestFullText}
+                      {sourceLanguage}
                     </a>
                   </li>
                 )}
                 {p.conferenceUrl && (
                   <li>
-                    <a href={p.conferenceUrl}>Conference page</a>
+                    <a href={p.conferenceUrl}>{d.conferencePage}</a>
                   </li>
                 )}
                 {relatedProjectPath && (
                   <li>
-                    <a href={relatedProjectPath}>Related project</a>
+                    <a href={relatedProjectPath}>{d.relatedProject}</a>
                   </li>
                 )}
               </ul>
@@ -148,8 +178,7 @@ const hasIdentifiers = Boolean(
                   id="accepted-manuscript-note"
                   class="publication-access-note"
                 >
-                  Accepted author manuscript made available in accordance with
-                  IEEE's author posting policy.
+                  {d.acceptedManuscriptNote}
                 </p>
               )}
             </section>
@@ -161,35 +190,35 @@ const hasIdentifiers = Boolean(
         {
           hasBibliography && (
             <section aria-labelledby="bibliographic-information">
-              <h2 id="bibliographic-information">Publication details</h2>
+              <h2 id="bibliographic-information">{d.bibliographicDetails}</h2>
               <dl class="bibliographic-data">
                 {p.sourceTitle && (
                   <>
-                    <dt>Source</dt>
+                    <dt>{d.publicationSource}</dt>
                     <dd>{p.sourceTitle}</dd>
                   </>
                 )}
                 {p.publicationPlace && (
                   <>
-                    <dt>Publication place</dt>
-                    <dd>{p.publicationPlace}</dd>
+                    <dt>{d.publicationPlace}</dt>
+                    <dd>{localized?.publicationPlace ?? p.publicationPlace}</dd>
                   </>
                 )}
                 {p.publisher && (
                   <>
-                    <dt>Publisher</dt>
+                    <dt>{d.publisher}</dt>
                     <dd>{p.publisher}</dd>
                   </>
                 )}
                 {p.pages && (
                   <>
-                    <dt>Pages</dt>
+                    <dt>{d.pageRange}</dt>
                     <dd>{p.pages}</dd>
                   </>
                 )}
                 {p.issue && (
                   <>
-                    <dt>Issue</dt>
+                    <dt>{d.issue}</dt>
                     <dd>{p.issue}</dd>
                   </>
                 )}
@@ -201,19 +230,19 @@ const hasIdentifiers = Boolean(
                 )}
                 {p.conferenceTitle && (
                   <>
-                    <dt>Conference</dt>
+                    <dt>{d.conference}</dt>
                     <dd>{p.conferenceTitle}</dd>
                   </>
                 )}
                 {p.affiliation && (
                   <>
-                    <dt>Affiliation</dt>
-                    <dd>{p.affiliation}</dd>
+                    <dt>{d.affiliation}</dt>
+                    <dd>{localized?.affiliation ?? p.affiliation}</dd>
                   </>
                 )}
                 {p.conferenceDate && (
                   <>
-                    <dt>Conference date</dt>
+                    <dt>{d.conferenceDate}</dt>
                     <dd>
                       <time datetime={p.conferenceDate}>
                         {formatExactDate(p.conferenceDate, locale)}
@@ -238,7 +267,7 @@ const hasIdentifiers = Boolean(
         {
           hasIdentifiers && (
             <section aria-labelledby="publication-identifiers">
-              <h2 id="publication-identifiers">Identifiers</h2>
+              <h2 id="publication-identifiers">{d.identifiers}</h2>
               <dl class="bibliographic-data">
                 {p.doi && (
                   <>
@@ -262,8 +291,8 @@ const hasIdentifiers = Boolean(
                 )}
                 {p.rincIndexed !== undefined && (
                   <>
-                    <dt>Indexed in RINC</dt>
-                    <dd>{p.rincIndexed ? "Yes" : "No"}</dd>
+                    <dt>{d.rincIndexed}</dt>
+                    <dd>{p.rincIndexed ? d.yes : d.no}</dd>
                   </>
                 )}
               </dl>
@@ -275,14 +304,19 @@ const hasIdentifiers = Boolean(
 
     <div class="publication-reading">
       {
-        (p.abstractEnglish || p.abstractOriginal) && (
+        (translation?.abstract || p.abstractOriginal) && (
           <section aria-labelledby="publication-abstract">
-            <h2 id="publication-abstract">Abstract</h2>
-            {p.abstractEnglish && <p lang="en">{p.abstractEnglish}</p>}
+            <h2 id="publication-abstract">{d.abstract}</h2>
+            {translation?.abstract && (
+              <>
+                {locale === "ru" && <h3>{d.russianTranslation}</h3>}
+                <p lang={locale}>{translation.abstract}</p>
+              </>
+            )}
             {p.abstractOriginal && (
-              <div class="original-abstract" lang={p.languageOriginal}>
-                {p.abstractEnglish && <h3>Original abstract</h3>}
-                <p>{p.abstractOriginal}</p>
+              <div class="original-abstract">
+                {translation?.abstract && <h3>{d.originalAbstract}</h3>}
+                <p lang={p.languageOriginal}>{p.abstractOriginal}</p>
               </div>
             )}
           </section>
@@ -290,18 +324,20 @@ const hasIdentifiers = Boolean(
       }
 
       {
-        (p.keywordsEnglish.length > 0 || p.keywordsOriginal.length > 0) && (
+        (translatedKeywords.length > 0 || showOriginalKeywords) && (
           <section aria-labelledby="publication-keywords">
-            <h2 id="publication-keywords">Keywords</h2>
-            {p.keywordsEnglish.length > 0 && (
+            <h2 id="publication-keywords">{d.keywords}</h2>
+            {translatedKeywords.length > 0 && (
               <div>
-                <h3>English keywords</h3>
-                <p>{p.keywordsEnglish.join(" · ")}</p>
+                <h3>
+                  {locale === "ru" ? d.russianKeywords : d.englishKeywords}
+                </h3>
+                <p lang={locale}>{translatedKeywords.join(" · ")}</p>
               </div>
             )}
-            {p.keywordsOriginal.length > 0 && (
+            {showOriginalKeywords && (
               <div>
-                {p.keywordsEnglish.length > 0 && <h3>Original keywords</h3>}
+                {translatedKeywords.length > 0 && <h3>{d.originalKeywords}</h3>}
                 <p lang={p.languageOriginal}>
                   {p.keywordsOriginal.join(" · ")}
                 </p>

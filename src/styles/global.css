@@ -302,6 +302,33 @@ h2 {
 .desktop-actions {
   justify-self: end;
   font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.language-switch {
+  display: flex;
+  align-items: center;
+  font: 12px/1.4 var(--font-mono);
+}
+.language-switch a,
+.language-switch [aria-current] {
+  display: grid;
+  min-height: 44px;
+  padding-inline: 6px;
+  place-items: center;
+}
+.language-switch [aria-current] {
+  color: var(--accent);
+  font-weight: 600;
+}
+.related-publication-translation {
+  display: block;
+  color: var(--secondary);
+}
+.publication-translation-label {
+  display: block;
+  font: 12px/1.5 var(--font-mono);
 }
 .nav-social {
   gap: 22px;
@@ -362,6 +389,17 @@ a[aria-current="page"] {
 }
 .mobile-menu {
   display: none;
+}
+@media (min-width: 64rem) and (max-width: 70rem) {
+  :lang(ru).header-inner {
+    gap: 28px;
+  }
+  :lang(ru).header-inner .primary-links {
+    gap: 14px;
+  }
+  :lang(ru).header-inner .nav-social {
+    gap: 17px;
+  }
 }
 .hero {
   min-height: calc(100svh - var(--header-height));
@@ -885,22 +923,34 @@ a[aria-current="page"] {
       opacity 160ms var(--motion-ease-out),
       stroke 200ms var(--motion-ease-out);
   }
-  .hero-system-visual.has-neighborhood .hero-system-links--primary .is-neighborhood-muted {
+  .hero-system-visual.has-neighborhood
+    .hero-system-links--primary
+    .is-neighborhood-muted {
     opacity: var(--hero-system-primary-muted);
   }
-  .hero-system-visual.has-neighborhood .hero-system-links--primary .is-neighborhood-route {
+  .hero-system-visual.has-neighborhood
+    .hero-system-links--primary
+    .is-neighborhood-route {
     opacity: var(--hero-system-primary-related);
   }
-  .hero-system-visual.has-neighborhood .hero-system-links--secondary .is-neighborhood-muted {
+  .hero-system-visual.has-neighborhood
+    .hero-system-links--secondary
+    .is-neighborhood-muted {
     opacity: var(--hero-system-secondary-muted);
   }
-  .hero-system-visual.has-neighborhood .hero-system-links--secondary .is-neighborhood-route {
+  .hero-system-visual.has-neighborhood
+    .hero-system-links--secondary
+    .is-neighborhood-route {
     opacity: var(--hero-system-secondary-related);
   }
-  .hero-system-visual.has-neighborhood .hero-system-telemetry-links .is-neighborhood-muted {
+  .hero-system-visual.has-neighborhood
+    .hero-system-telemetry-links
+    .is-neighborhood-muted {
     opacity: var(--hero-system-telemetry-muted);
   }
-  .hero-system-visual.has-neighborhood .hero-system-telemetry-links .is-neighborhood-route {
+  .hero-system-visual.has-neighborhood
+    .hero-system-telemetry-links
+    .is-neighborhood-route {
     opacity: var(--hero-system-telemetry-related);
   }
   .hero-system-visual.has-neighborhood .hero-system-links path,
@@ -908,7 +958,9 @@ a[aria-current="page"] {
   .hero-system-visual.has-neighborhood .hero-system-nodes > * {
     transition-duration: 160ms;
   }
-  .hero-system-visual.has-neighborhood .hero-system-nodes > .is-neighborhood-muted {
+  .hero-system-visual.has-neighborhood
+    .hero-system-nodes
+    > .is-neighborhood-muted {
     opacity: 0.72;
   }
   .hero-system-visual.has-neighborhood .is-neighborhood-node {
@@ -2037,7 +2089,7 @@ footer a {
   display: grid;
   gap: 3px;
 }
-.project-publications li span {
+.project-publications li > span {
   color: var(--secondary);
   font-size: 13px;
 }
@@ -3110,6 +3162,9 @@ footer a {
   }
   .contact h2 {
     font-size: 45px;
+  }
+  :lang(ru).contact h2 {
+    font-size: clamp(32px, 11vw, 45px);
   }
   .email {
     font-size: clamp(18px, 5.8vw, 24px);

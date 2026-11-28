@@ -7,7 +7,7 @@
   "draft": false,
   "publicationType": "journal-article",
   "titleOriginal": "Явление триболюминесценции. Что заставляет кристаллы светиться",
-  "titleEnglish": "Triboluminescence: What Makes Crystals Glow?",
+  "titleEnglish": "The Phenomenon of Triboluminescence. What Makes Crystals Glow?",
   "languageOriginal": "ru",
   "authorsOriginal":
     [

@@ -1,13 +1,14 @@
 ---
 import { site } from "../../config/site";
 import { cvContent, type CvPeriod } from "../../content/cv";
-import { formatDate, route, type Locale } from "../../i18n";
+import { formatDate, route, t, type Locale } from "../../i18n";
 
 interface Props {
   locale: Locale;
 }
 
 const { locale } = Astro.props;
+const d = t(locale);
 const content = cvContent[locale];
 if (!content) throw new Error(`CV content is missing for locale: ${locale}`);
 
@@ -15,7 +16,7 @@ function periodParts(period: CvPeriod) {
   return {
     start: formatDate(period.start, locale),
     end: period.end ? formatDate(period.end, locale) : undefined,
-    present: period.present ? "Present" : undefined,
+    present: period.present ? d.present : undefined,
   };
 }
 
@@ -27,7 +28,7 @@ function linkHref(link: { path?: string; url?: string }) {
 <article class="cv-page">
   <header class="cv-header">
     <div class="cv-heading">
-      <p class="cv-kicker">Curriculum Vitae</p>
+      {d.cvKicker !== content.title && <p class="cv-kicker">{d.cvKicker}</p>}
       <h1>{content.title}</h1>
       <p class="cv-professional-title">{content.professionalTitle}</p>
     </div>
@@ -35,7 +36,12 @@ function linkHref(link: { path?: string; url?: string }) {
     <div class="cv-download">
       {
         content.pdfPath ? (
-          <a class="cv-download-control" href={content.pdfPath} download>
+          <a
+            class="cv-download-control"
+            href={content.pdfPath}
+            hreflang="en"
+            download
+          >
             {content.pdfLabel}
           </a>
         ) : (
@@ -56,9 +62,11 @@ function linkHref(link: { path?: string; url?: string }) {
       }
     </div>
 
-    <address class="cv-contact" aria-label="Contact information">
+    <address class="cv-contact" aria-label={d.contactInformation}>
       <a href={`mailto:${site.email}`}>{site.email}</a>
-      <a href={site.url}>sergeygalichenko.dev</a>
+      <a href={locale === "en" ? site.url : route(locale)}
+        >sergeygalichenko.dev</a
+      >
       <a href={site.github}>github.com/CosmoCodeCraft</a>
     </address>
   </header>
@@ -111,7 +119,10 @@ function linkHref(link: { path?: string; url?: string }) {
                 ))}
               </ul>
               <p class="cv-technologies">{project.technologies.join(" · ")}</p>
-              <nav class="cv-entry-links" aria-label={`${project.title} links`}>
+              <nav
+                class="cv-entry-links"
+                aria-label={d.cvProjectLinks.replace("{title}", project.title)}
+              >
                 {project.links.map((link) => (
                   <a href={linkHref(link)}>{link.label}</a>
                 ))}

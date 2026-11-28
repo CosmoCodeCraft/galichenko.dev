@@ -19,7 +19,7 @@ const publications = await featured("publications", locale);
     /><div>
       {
         publications.map((publication) => (
-          <PublicationRow publication={publication} />
+          <PublicationRow publication={publication} locale={locale} />
         ))
       }
     </div><a class="text-link section-link" href={route(locale, "research")}

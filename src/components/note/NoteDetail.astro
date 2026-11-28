@@ -35,7 +35,7 @@ const { Content } = await render(note);
     </p>
     <h1>{n.title}</h1>
     <p class="note-detail-summary">{n.summary}</p>
-    <ul class="tags note-detail-tags" aria-label="Topics">
+    <ul class="tags note-detail-tags" aria-label={d.topics}>
       {n.tags.map((tag) => <li>{tag}</li>)}
     </ul>
   </header>
