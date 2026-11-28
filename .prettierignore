@@ -3,6 +3,7 @@ dist
 .astro
 test-results
 package-lock.json
+pnpm-lock.yaml
 src/citation/styles/*.csl
 src/citation/locales/*.xml
 

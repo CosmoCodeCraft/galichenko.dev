@@ -49,7 +49,16 @@ interface LastTrace {
 
 interface TraceStage {
   end?: number;
-  name: "accepted" | "router" | "processing" | "persistence" | "downstream" | "failure" | "feedback" | "retry" | "complete";
+  name:
+    | "accepted"
+    | "router"
+    | "processing"
+    | "persistence"
+    | "downstream"
+    | "failure"
+    | "feedback"
+    | "retry"
+    | "complete";
   start: number;
   tone?: "normal" | "heavy" | "alert";
 }
@@ -543,7 +552,8 @@ class HeroSystemController {
       );
       if (!retryService) {
         this.retryReserved = false;
-        this.manualTraceOwnershipUntil = performance.now() + MANUAL_TRACE_OWNERSHIP_MS;
+        this.manualTraceOwnershipUntil =
+          performance.now() + MANUAL_TRACE_OWNERSHIP_MS;
         void this.pumpQueue(signal);
         return;
       }
@@ -578,7 +588,8 @@ class HeroSystemController {
       telemetry,
       stages,
     };
-    this.manualTraceOwnershipUntil = performance.now() + MANUAL_TRACE_OWNERSHIP_MS;
+    this.manualTraceOwnershipUntil =
+      performance.now() + MANUAL_TRACE_OWNERSHIP_MS;
     this.retryReserved = false;
     void this.pumpQueue(signal);
     this.queueTelemetry(telemetry, signal, request.kind === "heavy" ? 2 : 1);
@@ -733,10 +744,7 @@ class HeroSystemController {
       const weight = this.telemetryWeight;
       this.telemetryPending.clear();
       this.telemetryWeight = 0;
-      const visibleMarkers = Math.min(
-        3,
-        Math.max(1, weight, routes.length),
-      );
+      const visibleMarkers = Math.min(3, Math.max(1, weight, routes.length));
       this.showTelemetryActivity(visibleMarkers);
       if (visibleMarkers >= 3) this.root.classList.add("is-telemetry-busy");
       for (const route of routes) {
@@ -1327,7 +1335,12 @@ class HeroSystemController {
         "[data-hero-trace-span], [data-hero-marker]",
       )
       .forEach((element) =>
-        element.classList.remove("is-visible", "is-drawing", "is-heavy", "is-alert"),
+        element.classList.remove(
+          "is-visible",
+          "is-drawing",
+          "is-heavy",
+          "is-alert",
+        ),
       );
     this.root
       .querySelectorAll<SVGElement>(

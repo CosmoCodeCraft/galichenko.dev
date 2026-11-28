@@ -111,7 +111,10 @@ export class HeroSystemModel {
       if (service.status === "healthy" && service.stress >= DEGRADED_AT) {
         service.status = "degraded";
         service.degradedAt = now;
-      } else if (service.status === "degraded" && service.stress < HEALTHY_BELOW) {
+      } else if (
+        service.status === "degraded" &&
+        service.stress < HEALTHY_BELOW
+      ) {
         service.status = "healthy";
         service.degradedAt = undefined;
       }
