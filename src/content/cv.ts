@@ -138,7 +138,7 @@ export const cvContent: Partial<Record<Locale, CvContent>> = {
           "Integrated application services with PostgreSQL, RabbitMQ, S3-compatible storage and Keycloak in a two-node k3s environment using Helm.",
           "Contributed four merged pull requests establishing backend CI and container image publishing through GitHub Actions and GHCR.",
           "Diagnosed service-contract, networking and deployment-configuration issues; verified end-to-end document recognition before and after infrastructure recovery.",
-          "Configured operational metrics with Prometheus and Grafana and contributed to a Loki/Alloy logging rollout.",
+          "Configured metrics collection in Prometheus, deployed Grafana, and contributed to rolling out Loki and Alloy for infrastructure logging.",
         ],
         technologies: [
           "Kubernetes",
@@ -315,9 +315,9 @@ export const cvContent: Partial<Record<Locale, CvContent>> = {
         period: periods.sird,
         bullets: [
           "Интегрировал прикладные сервисы с PostgreSQL, RabbitMQ, S3-совместимым хранилищем и Keycloak в двухузловой среде k3s с использованием Helm.",
-          "Подготовил четыре пул-реквеста, влитых в проект, для настройки CI серверных компонентов и публикации контейнерных образов через GitHub Actions и GHCR.",
+          "Настроил CI для серверных компонентов и публикацию контейнерных образов через GitHub Actions и GHCR. Четыре моих pull request были приняты в проект.",
           "Диагностировал проблемы контрактов сервисов, сетевого взаимодействия и конфигурации развёртывания; проверил сквозное распознавание документов до и после восстановления инфраструктуры.",
-          "Настроил сбор эксплуатационных метрик с помощью Prometheus и Grafana, участвовал во внедрении Loki и Alloy для сбора журналов.",
+          "Настроил сбор метрик в Prometheus, развернул Grafana и участвовал во внедрении Loki и Alloy для сбора инфраструктурных журналов.",
         ],
         technologies: [
           "Kubernetes",
