@@ -326,10 +326,6 @@ h2 {
   display: block;
   color: var(--secondary);
 }
-.publication-translation-label {
-  display: block;
-  font: 12px/1.5 var(--font-mono);
-}
 .nav-social {
   gap: 22px;
 }
@@ -2874,6 +2870,10 @@ footer a {
   color: var(--secondary);
   font: 12px/1.6 var(--font-mono);
   white-space: nowrap;
+}
+.note-card .note-date:lang(ru),
+.cv-period:lang(ru) {
+  white-space: normal;
 }
 .cv-bullets {
   display: grid;

@@ -32,7 +32,6 @@ export const en = {
   experienceHeading: "Beyond the projects.",
   aboutExperience: "About & experience",
   selectedResearch: "Selected research",
-  researchIntro: "Titles shown in their original language",
   researchArchiveIntro:
     "This archive documents my research from early exploratory and interdisciplinary projects to applied engineering and experimental work in automated systems and computer vision.",
   researchIdentifiers: "Research profiles & identifiers",
@@ -111,8 +110,6 @@ export const en = {
   abstract: "Abstract",
   originalAbstract: "Original abstract",
   keywords: "Keywords",
-  englishKeywords: "English keywords",
-  originalKeywords: "Original keywords",
   citeWork: "Cite this work",
   close: "Close",
   citationFormat: "Citation format",
@@ -131,10 +128,5 @@ export const en = {
   languageSwitcher: "Site language",
   topics: "Topics",
   researchGateProfile: "ResearchGate profile",
-  russianTranslation: "Russian translation",
-  editorialTranslation: "Editorial translation",
-  englishTitle: "English title",
-  russianKeywords: "Russian keywords",
   cvProjectLinks: "{title} links",
-  englishResource: "in English",
 } as const;

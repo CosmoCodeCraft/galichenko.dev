@@ -2,7 +2,7 @@
 import type { CollectionEntry } from "astro:content";
 import { formatExactDate, route, t, type Locale } from "../../i18n";
 import {
-  authorName,
+  displayAuthorName,
   isSergey,
   publicationTranslation,
 } from "../../utils/publications";
@@ -24,10 +24,6 @@ const translatedKeywords = translation?.keywords ?? [];
 const showOriginalKeywords =
   p.keywordsOriginal.length > 0 &&
   p.keywordsOriginal.join("\u001f") !== translatedKeywords.join("\u001f");
-const sourceLanguage =
-  locale === "ru" && p.languageOriginal === "en"
-    ? ` (${d.englishResource})`
-    : "";
 const hasResources = Boolean(
   p.localPdf ||
   p.acceptedManuscriptUrl ||
@@ -61,16 +57,7 @@ const hasIdentifiers = Boolean(
     <h1 lang={p.languageOriginal}>{p.titleOriginal}</h1>
     {
       translation?.title && (
-        <p
-          class="publication-english-title"
-          lang={locale}
-          title={locale === "ru" ? d.editorialTranslation : d.englishTitle}
-        >
-          {locale === "ru" && (
-            <span class="publication-translation-label">
-              {d.editorialTranslation}
-            </span>
-          )}
+        <p class="publication-english-title" lang={locale}>
           {translation.title}
         </p>
       )
@@ -82,9 +69,9 @@ const hasIdentifiers = Boolean(
             <>
               {index > 0 ? ", " : ""}
               {isSergey(author) ? (
-                <strong>{authorName(author)}</strong>
+                <strong>{displayAuthorName(author)}</strong>
               ) : (
-                authorName(author)
+                displayAuthorName(author)
               )}
             </>
           ))}
@@ -114,7 +101,6 @@ const hasIdentifiers = Boolean(
                       aria-describedby="accepted-manuscript-note"
                     >
                       {d.downloadManuscript}
-                      {sourceLanguage}
                     </a>
                   </li>
                 )}
@@ -122,16 +108,12 @@ const hasIdentifiers = Boolean(
                   <li>
                     <a href={p.localPdf} download>
                       {d.downloadPdf}
-                      {sourceLanguage}
                     </a>
                   </li>
                 )}
                 {p.externalFullTextUrl && (
                   <li>
-                    <a href={p.externalFullTextUrl}>
-                      {d.openFullText}
-                      {sourceLanguage}
-                    </a>
+                    <a href={p.externalFullTextUrl}>{d.openFullText}</a>
                   </li>
                 )}
                 {p.elibraryUrl && (
@@ -150,16 +132,12 @@ const hasIdentifiers = Boolean(
                       {localized?.publisherLinkLabel ??
                         p.publisherLinkLabel ??
                         d.publisherPage}
-                      {sourceLanguage}
                     </a>
                   </li>
                 )}
                 {p.researchGateRequestUrl && (
                   <li>
-                    <a href={p.researchGateRequestUrl}>
-                      {d.requestFullText}
-                      {sourceLanguage}
-                    </a>
+                    <a href={p.researchGateRequestUrl}>{d.requestFullText}</a>
                   </li>
                 )}
                 {p.conferenceUrl && (
@@ -308,10 +286,7 @@ const hasIdentifiers = Boolean(
           <section aria-labelledby="publication-abstract">
             <h2 id="publication-abstract">{d.abstract}</h2>
             {translation?.abstract && (
-              <>
-                {locale === "ru" && <h3>{d.russianTranslation}</h3>}
-                <p lang={locale}>{translation.abstract}</p>
-              </>
+              <p lang={locale}>{translation.abstract}</p>
             )}
             {p.abstractOriginal && (
               <div class="original-abstract">
@@ -328,20 +303,10 @@ const hasIdentifiers = Boolean(
           <section aria-labelledby="publication-keywords">
             <h2 id="publication-keywords">{d.keywords}</h2>
             {translatedKeywords.length > 0 && (
-              <div>
-                <h3>
-                  {locale === "ru" ? d.russianKeywords : d.englishKeywords}
-                </h3>
-                <p lang={locale}>{translatedKeywords.join(" · ")}</p>
-              </div>
+              <p lang={locale}>{translatedKeywords.join(" · ")}</p>
             )}
             {showOriginalKeywords && (
-              <div>
-                {translatedKeywords.length > 0 && <h3>{d.originalKeywords}</h3>}
-                <p lang={p.languageOriginal}>
-                  {p.keywordsOriginal.join(" · ")}
-                </p>
-              </div>
+              <p lang={p.languageOriginal}>{p.keywordsOriginal.join(" · ")}</p>
             )}
           </section>
         )

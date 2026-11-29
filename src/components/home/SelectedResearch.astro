@@ -13,10 +13,7 @@ const publications = await featured("publications", locale);
 
 <section class="section home-research" id="research">
   <div class="wrap">
-    <SectionHeader
-      title={d.selectedResearch}
-      description={d.researchIntro}
-    /><div>
+    <SectionHeader title={d.selectedResearch} /><div>
       {
         publications.map((publication) => (
           <PublicationRow publication={publication} locale={locale} />

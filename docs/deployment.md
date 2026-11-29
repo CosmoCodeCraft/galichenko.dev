@@ -2,7 +2,7 @@
 
 Status: **deployed**. The site is a fully static Astro build, and all collection routes are generated at build time, so GitHub Pages serves `dist/` without an adapter. GitHub Actions deploys `main`; `sergeygalichenko.dev` is configured and its certificate is approved. HTTPS enforcement remains disabled.
 
-The local draft workflow at `.github/workflows/deploy.yml` follows Astro's official [GitHub Pages guide](https://docs.astro.build/en/guides/deploy/github/). On a push to `main`, `withastro/action` installs the locked pnpm dependencies, runs lint, typecheck and build, uploads the Pages artifact, and `actions/deploy-pages` publishes it. Playwright stays outside the fast publishing path.
+The workflow at `.github/workflows/deploy.yml` follows Astro's official [GitHub Pages guide](https://docs.astro.build/en/guides/deploy/github/). On a push to `main`, `withastro/action` installs the locked pnpm dependencies, runs `pnpm deploy:build` (security, lint, typecheck and build), uploads the Pages artifact, and `actions/deploy-pages` publishes it. Run Playwright locally before pushing a release.
 
 ## Current GitHub setup
 
@@ -45,10 +45,9 @@ GitHub also publishes optional IPv6 `AAAA` records. Add `www` as a `CNAME` to `<
 
 - Confirm the repository default branch is `main` and Pages uses GitHub Actions.
 - Confirm the custom domain and DNS checks pass, then enforce HTTPS.
-- Open the deployed Home and at least one generated detail route.
-- Verify `https://sergeygalichenko.dev/robots.txt` and `/sitemap.xml`.
-- Check canonical and hreflang values in rendered HTML.
-- Keep skeleton/detail routes `noindex` until their content is ready; the sitemap currently lists Home only by design.
+- Open the deployed English and Russian Home pages and at least one Russian detail page.
+- Verify `https://sergeygalichenko.dev/robots.txt`, `/sitemap-index.xml` and the linked page sitemap. The v1.1 release contains 58 public content pages.
+- Check self-canonical URLs, reciprocal hreflang and language switcher targets in rendered HTML.
 
 ## Repository hygiene
 

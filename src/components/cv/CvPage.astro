@@ -1,5 +1,5 @@
 ---
-import { site } from "../../config/site";
+import { displayName, site } from "../../config/site";
 import { cvContent, type CvPeriod } from "../../content/cv";
 import { formatDate, route, t, type Locale } from "../../i18n";
 
@@ -28,8 +28,8 @@ function linkHref(link: { path?: string; url?: string }) {
 <article class="cv-page">
   <header class="cv-header">
     <div class="cv-heading">
-      {d.cvKicker !== content.title && <p class="cv-kicker">{d.cvKicker}</p>}
-      <h1>{content.title}</h1>
+      <p class="cv-kicker">{d.cvKicker}</p>
+      <h1>{displayName[locale]}</h1>
       <p class="cv-professional-title">{content.professionalTitle}</p>
     </div>
 

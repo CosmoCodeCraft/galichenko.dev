@@ -154,7 +154,7 @@ export const cvContent: Partial<Record<Locale, CvContent>> = {
       },
       {
         title: "City Farm",
-        context: "Engineer → Project Lead · Moscow Polytechnic University",
+        context: "Engineer, later Project Lead · Moscow Polytechnic University",
         period: periods.cityFarm,
         bullets: [
           "Rebuilt and hardened a Raspberry Pi Linux server after identifying security issues; configured SSH key authentication, UFW, fail2ban and Nginx.",
@@ -252,7 +252,7 @@ export const cvContent: Partial<Record<Locale, CvContent>> = {
     title: "Резюме",
     professionalTitle: "DevOps-инженер и инженер по системной интеграции",
     pdfPath: "/files/sergey-galichenko-resume.pdf",
-    pdfLabel: "Скачать PDF (на английском)",
+    pdfLabel: "Скачать PDF (EN)",
     pdfUnavailableLabel: "PDF готовится",
     summaryHeading: "Профессиональный профиль",
     summary:
@@ -338,7 +338,8 @@ export const cvContent: Partial<Record<Locale, CvContent>> = {
       },
       {
         title: "Сити-ферма",
-        context: "Инженер → Руководитель проекта · Московский Политех",
+        context:
+          "Инженер, впоследствии руководитель проекта · Московский Политех",
         period: periods.cityFarm,
         bullets: [
           "Заново развернул Linux-сервер на Raspberry Pi после выявления проблем безопасности и повысил защищённость окружения; настроил аутентификацию по SSH-ключам, UFW, fail2ban и Nginx.",

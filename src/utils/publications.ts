@@ -10,6 +10,14 @@ export function authorName(author: PublicationAuthor) {
   return given ? `${family} ${given}` : family;
 }
 
+export function displayAuthorName(author: PublicationAuthor) {
+  const initials = Array.from(
+    (author.given ?? "").matchAll(/(\p{L}\p{M}*)[\p{L}\p{M}]*/gu),
+    ([, initial]) => `${initial}.`,
+  );
+  return authorName({ ...author, given: initials.join(" ") });
+}
+
 export function isSergey(author: PublicationAuthor) {
   return ["галиченко", "galichenko"].includes(author.family.toLowerCase());
 }

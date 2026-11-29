@@ -157,7 +157,7 @@ export const aboutContent: Partial<Record<Locale, AboutContent>> = {
     projectLeadership: [
       {
         period: "February 2023 — June 2025",
-        role: "Engineer → Project Lead",
+        role: "Engineer, later Project Lead",
         organization:
           "City Farm · Moscow Polytechnic University · Student engineering project",
         paragraphs: [
@@ -349,7 +349,7 @@ export const aboutContent: Partial<Record<Locale, AboutContent>> = {
     professionalExperienceHeading: "Профессиональный опыт",
     professionalExperience: [
       {
-        period: "Декабрь 2025 — август 2026",
+        period: "Декабрь\u00a02025 — август\u00a02026",
         role: "Преподаватель программирования",
         organization: "Школа программирования и робототехники PIXEL",
         paragraphs: [
@@ -358,7 +358,7 @@ export const aboutContent: Partial<Record<Locale, AboutContent>> = {
         ],
       },
       {
-        period: "Сентябрь 2023 — ноябрь 2024",
+        period: "Сентябрь\u00a02023 — ноябрь\u00a02024",
         role: "Инженерно-технический персонал · Основная команда проекта НИОКР",
         organization: "Московский Политех",
         paragraphs: [
@@ -371,8 +371,8 @@ export const aboutContent: Partial<Record<Locale, AboutContent>> = {
     projectLeadershipHeading: "Руководство проектами",
     projectLeadership: [
       {
-        period: "Февраль 2023 — июнь 2025",
-        role: "Инженер → Руководитель проекта",
+        period: "Февраль\u00a02023 — июнь\u00a02025",
+        role: "Инженер, впоследствии руководитель проекта",
         organization:
           "«Сити-ферма» · Московский Политех · Студенческий инженерный проект",
         paragraphs: [
@@ -394,7 +394,7 @@ export const aboutContent: Partial<Record<Locale, AboutContent>> = {
     educationHeading: "Образование",
     education: [
       {
-        period: "2026 — настоящее время",
+        period: "2026 — настоящее\u00a0время",
         institution: "НИУ ВШЭ",
         programme: "Магистратура · Системная и программная инженерия",
         programmeUrl: "https://www.hse.ru/ma/se",
@@ -464,7 +464,7 @@ export const aboutContent: Partial<Record<Locale, AboutContent>> = {
     mentionsHeading: "Публикации в СМИ и на сайтах университетов",
     mentions: [
       {
-        date: "14 февраля 2025",
+        date: "14\u00a0февраля\u00a02025",
         source: "Московский Политех",
         title:
           "Студент Сергей Галиченко: «Интерес к науке возник, когда я столкнулся с явлением триболюминесценции»",
@@ -477,7 +477,7 @@ export const aboutContent: Partial<Record<Locale, AboutContent>> = {
         },
       },
       {
-        date: "4 апреля 2024",
+        date: "4\u00a0апреля\u00a02024",
         source: "Российский государственный гуманитарный университет",
         title:
           "В РГГУ прошел круглый стол по теме «Студенческая наука в РГГУ: традиции и новации исследовательских школ» в рамках Гуманитарных чтений РГГУ «Корни и крона»",
@@ -490,7 +490,7 @@ export const aboutContent: Partial<Record<Locale, AboutContent>> = {
         },
       },
       {
-        date: "21 апреля 2023",
+        date: "21\u00a0апреля\u00a02023",
         source: "Московский Политех",
         title:
           "Молодые ученые Московского Политеха презентовали разработку на научной конференции",

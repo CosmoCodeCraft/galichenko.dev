@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { load } from "cheerio";
 import { en } from "../src/i18n/en.ts";
 import { ru } from "../src/i18n/ru.ts";
+import { serializeJsonLd } from "../src/utils/json-ld.ts";
 import { validateContent } from "../src/utils/validate-content.ts";
 
 const siteUrl = "https://sergeygalichenko.dev";
@@ -45,7 +46,7 @@ test("Home uses the requested project and research selections", async () => {
     .first();
   assert.match(
     cityFarmCard.find(".metadata").text(),
-    /Engineer → Project Lead/,
+    /Engineer, later Project Lead/,
   );
   assert.equal(
     cityFarmCard.find(".project-card-context").text().trim(),
@@ -124,7 +125,7 @@ test("Projects archive retains City Farm's role and project context", async () =
     .first();
   assert.match(
     cityFarmEntry.find(".metadata").text(),
-    /Engineer → Project Lead/,
+    /Engineer, later Project Lead/,
   );
   assert.equal(
     cityFarmEntry.find(".project-card-context").text().trim(),
@@ -166,6 +167,15 @@ test("the portfolio case study stays in the archive and the web CV lists the app
   const project = await page("/projects/galichenko-dev/");
   const projectText = project("main").text();
   assert.match(projectText, /Completed/);
+  assert.match(
+    projectText,
+    /Version 1\.1 introduced a complete Russian-language version/,
+  );
+  const russianProject = await page("/ru/projects/galichenko-dev/");
+  assert.match(
+    russianProject("main").text(),
+    /В версии 1\.1 была добавлена полноценная поддержка русского языка/,
+  );
   assert.match(projectText, /Sep 2026\s*[—–-]\s*Oct 2026/);
   assert.doesNotMatch(projectText, /Project and research detail interface/);
   assert.equal(
@@ -679,7 +689,7 @@ test("Research locale changes presentation without changing scholarly records or
     } else {
       assert.match(
         russian(".publication-english-title[lang=ru]").text(),
-        /Редакционный перевод.*Применение компьютерного зрения/s,
+        /^Применение компьютерного зрения/,
       );
       assert.equal(english(".publication-reading p[lang=ru]").length, 0);
       assert.equal(russian("#publication-abstract ~ p[lang=ru]").length, 1);
@@ -687,9 +697,25 @@ test("Research locale changes presentation without changing scholarly records or
         russian(".original-abstract p[lang=en]").text(),
         english(".original-abstract p[lang=en]").text(),
       );
-      assert.match(
-        russian(".publication-links").text(),
-        /IEEE Xplore.*на английском/s,
+      const resources = russian(".publication-links a")
+        .map((_, link) => russian(link).text().trim())
+        .get();
+      assert.deepEqual(resources.slice(0, 3), [
+        "Скачать принятую авторскую рукопись (PDF)",
+        "Открыть в IEEE Xplore",
+        "Запросить полный текст в ResearchGate",
+      ]);
+      assert.equal(
+        russian(".original-abstract h3").text(),
+        "Оригинальная аннотация",
+      );
+      assert.equal(
+        russian("#publication-keywords").parent().find("h3").length,
+        0,
+      );
+      assert.equal(
+        russian("[aria-describedby=accepted-manuscript-note]").length,
+        1,
       );
     }
     if (path.includes("mars"))
@@ -704,8 +730,13 @@ test("interface dictionaries have matching nonempty keys and localized controls"
   assert.equal(home("[data-hero-system]").attr("aria-label"), ru.heroTopology);
   assert.equal(home("#hero-system-description").text(), ru.heroDescription);
   assert.equal(home("[data-copy-email]").attr("data-success"), ru.copied);
+  assert.equal(home(".contact h2").text(), "Обсудим проект?");
+  assert.match(
+    home(".contact").text(),
+    /Напишите мне, если ищете инженера в команду или хотите предложить совместное исследование\./,
+  );
   const cv = await page("/ru/cv/");
-  assert.match(cv(".cv-download-control").text(), /на английском/);
+  assert.equal(cv(".cv-download-control").text().trim(), "Скачать PDF (EN)");
   const cvFile = "files/sergey-galichenko-resume.pdf";
   assert.deepEqual(
     await readFile("dist/" + cvFile),
@@ -759,4 +790,89 @@ test("content validation rejects identity collisions, metadata drift and unknown
       project("ru", { draft: true, status: "ongoing" }),
     ]),
   );
+});
+
+test("publication names use original-script initials in each listing and detail page", async () => {
+  const id = "uralcon-aeroponic-nozzle-monitoring";
+  const display = "Galichenko S. A., Pikalov E. V.";
+  for (const prefix of ["", "/ru"]) {
+    const path = `${prefix}/research/${id}`;
+    const home = await page(prefix + "/");
+    const archive = await page(prefix + "/research/");
+    const detail = await page(path);
+    assert.equal(home("#research .section-heading p").length, 0);
+    for (const [$, selector] of [
+      [home, `.publication-row[href="${path}"] .authors`],
+      [archive, `.research-archive-entry[href="${path}"] .authors`],
+      [detail, ".publication-detail-authors"],
+    ]) {
+      assert.equal($(selector).text().trim(), display);
+      assert.equal($(selector).attr("lang"), "en");
+      assert.equal($(selector).find("strong").text(), "Galichenko S. A.");
+    }
+    const author = jsonLd(detail).find(
+      (entity) => entity["@type"] === "ScholarlyArticle",
+    ).author;
+    assert.deepEqual(
+      author.map((person) => person.name),
+      ["Galichenko Sergey A.", "Pikalov Evgeniy V."],
+    );
+  }
+});
+
+test("the web CV names its author and City Farm uses the approved role wording", async () => {
+  for (const [prefix, name, role] of [
+    ["", "Sergey Galichenko", "Engineer, later Project Lead"],
+    ["/ru", "Сергей Галиченко", "Инженер, впоследствии руководитель проекта"],
+  ]) {
+    const cv = await page(prefix + "/cv/");
+    assert.equal(cv(".cv-header h1").text(), name);
+    const home = await page(prefix + "/");
+    const projects = await page(prefix + "/projects/");
+    const detail = await page(prefix + "/projects/city-farm/");
+    const about = await page(prefix + "/about/");
+    for (const roleText of [
+      home(
+        `.project-card[href="${prefix}/projects/city-farm"] .metadata`,
+      ).text(),
+      projects(
+        `.project-archive-entry[href="${prefix}/projects/city-farm"] .metadata`,
+      ).text(),
+      detail(".project-quick-facts dd").first().text(),
+      about(
+        "section[aria-labelledby=about-project-leadership-heading] h3",
+      ).text(),
+      cv(".cv-project").eq(1).find(".cv-entry-context").text(),
+    ])
+      assert.ok(roleText.includes(role), JSON.stringify(roleText));
+  }
+});
+
+test("Russian dates keep components together while allowing breaks in ranges", async () => {
+  const project = await page("/ru/projects/sird/");
+  assert.ok(
+    project(".project-detail-eyebrow")
+      .text()
+      .includes("сент.\u00a02026 — окт.\u00a02026"),
+  );
+  const paper = await page("/ru/research/uralcon-aeroponic-nozzle-monitoring/");
+  assert.equal(
+    paper('time[datetime="2026-09-24"]').text().trim(),
+    "24\u00a0сентября\u00a02026",
+  );
+  const note = await page("/ru/notes/innopolis-winter-school-2025/");
+  const end = note(".note-date time").last().text().trim();
+  assert.match(end, /^1\u00a0\S+\u00a02025$/);
+});
+
+test("JSON-LD embedded in HTML escapes less-than characters without changing its decoded data", () => {
+  for (const type of ["Person", "ScholarlyArticle", "WebPage"]) {
+    const data = { "@type": type, name: "Before </script><p>after" };
+    const serialized = serializeJsonLd(data);
+    assert.ok(serialized.includes("\\u003c/script>\\u003cp>"));
+    assert.ok(!serialized.includes("<"));
+    const $ = load(`<script type="application/ld+json">${serialized}</script>`);
+    assert.deepEqual(jsonLd($), [data]);
+    assert.equal($("p").length, 0);
+  }
 });

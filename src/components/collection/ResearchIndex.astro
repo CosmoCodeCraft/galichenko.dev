@@ -4,7 +4,7 @@ import { site } from "../../config/site";
 import { t, type Locale } from "../../i18n";
 import { entryPath } from "../../utils/content";
 import {
-  authorName,
+  displayAuthorName,
   comparePublicationArchiveOrder,
   groupPublicationsByYear,
   isSergey,
@@ -64,15 +64,7 @@ const groups = groupPublicationsByYear(publications);
                           {p.titleOriginal}
                         </h2>
                         {translatedTitle && (
-                          <p
-                            class="research-english-title"
-                            lang={locale}
-                            title={
-                              locale === "ru"
-                                ? d.editorialTranslation
-                                : d.englishTitle
-                            }
-                          >
+                          <p class="research-english-title" lang={locale}>
                             {translatedTitle}
                           </p>
                         )}
@@ -82,9 +74,9 @@ const groups = groupPublicationsByYear(publications);
                               <>
                                 {index > 0 ? ", " : ""}
                                 {isSergey(author) ? (
-                                  <strong>{authorName(author)}</strong>
+                                  <strong>{displayAuthorName(author)}</strong>
                                 ) : (
-                                  authorName(author)
+                                  displayAuthorName(author)
                                 )}
                               </>
                             ))}

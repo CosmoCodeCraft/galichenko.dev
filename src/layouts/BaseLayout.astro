@@ -4,6 +4,7 @@ import { displayName, site } from "../config/site";
 import { route, t, type Locale } from "../i18n";
 import { PERSON_ID, type StructuredData } from "../utils/structured-data";
 import { absoluteSiteUrl } from "../utils/urls";
+import { serializeJsonLd } from "../utils/json-ld";
 import "../styles/global.css";
 interface Props {
   locale: Locale;
@@ -92,17 +93,11 @@ const person = {
         /* Storage may be unavailable. */
       }
     </script>
-    <script
-      type="application/ld+json"
-      set:html={JSON.stringify(person).replace(/</g, "\u003c")}
-    />{
+    <script type="application/ld+json" set:html={serializeJsonLd(person)} />{
       [structuredData, publicationPageData]
-        .filter(Boolean)
+        .filter((data) => data !== undefined)
         .map((data) => (
-          <script
-            type="application/ld+json"
-            set:html={JSON.stringify(data).replaceAll("<", "\\u003c")}
-          />
+          <script type="application/ld+json" set:html={serializeJsonLd(data)} />
         ))
     }<link
       rel="preload"

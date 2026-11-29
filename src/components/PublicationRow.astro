@@ -1,9 +1,9 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { entryPath } from "../utils/content";
-import { t, type Locale } from "../i18n";
+import type { Locale } from "../i18n";
 import {
-  authorName,
+  displayAuthorName,
   isSergey,
   publicationTranslation,
 } from "../utils/publications";
@@ -23,15 +23,7 @@ const translatedTitle = publicationTranslation(p, locale)?.title;
   ><span class="year">{p.year}</span><div>
     <h3 id={`paper-${p.id}`} lang={p.languageOriginal}>{p.titleOriginal}</h3>{
       translatedTitle && (
-        <p
-          class="summary"
-          lang={locale}
-          title={
-            locale === "ru"
-              ? t(locale).editorialTranslation
-              : t(locale).englishTitle
-          }
-        >
+        <p class="summary" lang={locale}>
           {translatedTitle}
         </p>
       )
@@ -41,9 +33,9 @@ const translatedTitle = publicationTranslation(p, locale)?.title;
           <>
             {i > 0 ? ", " : ""}
             {isSergey(author) ? (
-              <strong>{authorName(author)}</strong>
+              <strong>{displayAuthorName(author)}</strong>
             ) : (
-              authorName(author)
+              displayAuthorName(author)
             )}
           </>
         ))

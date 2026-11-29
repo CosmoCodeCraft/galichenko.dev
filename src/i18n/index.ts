@@ -10,8 +10,13 @@ export function t(locale: Locale) {
 export function route(locale: Locale, path = "") {
   return `/${locale === defaultLocale ? "" : locale + "/"}${path.replace(/^\//, "")}`;
 }
+function russianDateTypography(date: string) {
+  // Preserve each date as a unit. Range separators are added by callers.
+  return date.replace(/\s*г\.$/u, "").replace(/\s+/gu, "\u00a0");
+}
+
 export function formatDate(value: string, locale: Locale) {
-  return new Intl.DateTimeFormat(locale, {
+  const formatted = new Intl.DateTimeFormat(locale, {
     year: "numeric",
     ...(value.length > 4 ? { month: "short" as const } : {}),
     timeZone: "UTC",
@@ -24,12 +29,14 @@ export function formatDate(value: string, locale: Locale) {
           : value,
     ),
   );
+  return locale === "ru" ? russianDateTypography(formatted) : formatted;
 }
 export function formatExactDate(value: string, locale: Locale) {
-  return new Intl.DateTimeFormat(locale, {
+  const formatted = new Intl.DateTimeFormat(locale, {
     dateStyle: "long",
     timeZone: "UTC",
   }).format(new Date(value));
+  return locale === "ru" ? russianDateTypography(formatted) : formatted;
 }
 
 function dateValue(value: string) {
@@ -74,12 +81,16 @@ export function formatNoteDate(
       .join(" ");
   }
 
-  return new Intl.DateTimeFormat(locale, {
-    ...(includeYear || value.length === 4 ? { year: "numeric" as const } : {}),
-    ...(value.length > 4 ? { month: "short" as const } : {}),
-    ...(value.length > 7 ? { day: "numeric" as const } : {}),
-    timeZone: "UTC",
-  }).format(dateValue(value));
+  return russianDateTypography(
+    new Intl.DateTimeFormat(locale, {
+      ...(includeYear || value.length === 4
+        ? { year: "numeric" as const }
+        : {}),
+      ...(value.length > 4 ? { month: "short" as const } : {}),
+      ...(value.length > 7 ? { day: "numeric" as const } : {}),
+      timeZone: "UTC",
+    }).format(dateValue(value)),
+  );
 }
 
 export function noteDateRange(
