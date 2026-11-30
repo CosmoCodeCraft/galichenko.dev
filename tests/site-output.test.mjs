@@ -33,10 +33,12 @@ test("vision pages use the supplied locale-specific diagrams and complete plots"
     const $ = await page(prefix + "/projects/vision/");
     const main = $(".project-case-study");
     assert.equal(main.find("h2").length, 8);
-    assert.equal(main.find("h3[id]").length, 3);
+    assert.equal(main.find("h3[id]").length, 4);
     for (const name of [
       "mcu-synchronization",
       "raspberry-pi-synchronization",
+      "image-processing",
+      "system-workflow",
       "frame-values-all-cycles",
       "modes-auc-all",
       "cycle-index-all",
@@ -55,11 +57,12 @@ test("vision pages use the supplied locale-specific diagrams and complete plots"
       main.find('a[href="' + prefix + '/projects/city-farm"]').length,
       1,
     );
+    assert.equal(main.find('img[src*="processing-pipeline"]').length, 0);
+    assert.equal(main.find("#operator-interface").length, 1);
     assert.equal(
-      main.find(
-        'img[src*="image-processing"], img[src*="system-workflow"], img[src*="processing-pipeline"]',
-      ).length,
-      0,
+      main.find('img[src*="operator-metrics"], img[src*="operator-frames"]')
+        .length,
+      2,
     );
     assert.match(
       main.text(),
@@ -67,6 +70,52 @@ test("vision pages use the supplied locale-specific diagrams and complete plots"
     );
     assert.match(main.text(), locale === "ru" ? /13,34 мс/ : /13\.34 ms/);
   }
+});
+
+test("workflow diagrams select one state at the 60% and 85% boundaries in both languages", async () => {
+  const graphs = [];
+  for (const locale of ["en", "ru"]) {
+    const source = await readFile(
+      "src/assets/projects/vision/media/system-workflow." + locale + ".svg",
+      "utf8",
+    );
+    const svg = load(source, { xml: true });
+    const edges = svg("#diagnostic-states path[data-from]")
+      .map((_, edge) => ({
+        id: svg(edge).attr("id"),
+        from: svg(edge).attr("data-from"),
+        to: svg(edge).attr("data-to"),
+        geometry: svg(edge).attr("d"),
+      }))
+      .get();
+    graphs.push(edges);
+    for (const [value, expected] of [
+      [0, "critical-state"],
+      [59.999, "critical-state"],
+      [60, "warning-state"],
+      [84.999, "warning-state"],
+      [85, "normal-state"],
+      [100, "normal-state"],
+    ]) {
+      let node = "diagnostic-at-least-60";
+      while (node.startsWith("diagnostic-at-least-")) {
+        const text = svg("#" + node).text();
+        const threshold = Number(text.match(/η\s*≥\s*(\d+)%/)[1]);
+        node = edges.find(
+          (edge) =>
+            edge.id === threshold + (value >= threshold ? "-yes" : "-no"),
+        ).to;
+      }
+      assert.equal(node, expected, locale + " η=" + value);
+      assert.equal(
+        edges.find((edge) => edge.from === node).to,
+        "diagnostic-merge",
+      );
+    }
+    assert.equal(svg("script, foreignObject, metadata").length, 0);
+    assert.doesNotMatch(source, /GOST|GTRS|file:|\/Users\//);
+  }
+  assert.deepEqual(graphs[0], graphs[1]);
 });
 
 test("Home uses the requested project and research selections", async () => {

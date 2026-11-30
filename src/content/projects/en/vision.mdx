@@ -88,6 +88,11 @@ import frameValues from "../../../assets/projects/vision/media/frame-values-all-
 import modes from "../../../assets/projects/vision/media/modes-auc-all.en.svg";
 import cycleIndices from "../../../assets/projects/vision/media/cycle-index-all.en.svg";
 
+import imageProcessing from "../../../assets/projects/vision/media/image-processing.en.svg";
+import systemWorkflow from "../../../assets/projects/vision/media/system-workflow.en.svg";
+import operatorMetrics from "../../../assets/projects/vision/media/operator-metrics.webp";
+import operatorFrames from "../../../assets/projects/vision/media/operator-frames.webp";
+
 <h2 id="why-another-irrigation-monitoring-channel">Context</h2>
 
 The project grew out of a practical problem encountered during the earlier [City Farm project](/projects/city-farm): nozzles could become clogged between laboratory visits, while the installations could typically be inspected only once or twice a week.
@@ -170,26 +175,28 @@ If no response is received within the specified time, a fail-safe timer allows t
   />
 </a>
 
-<a
-  href={pi.src}
-  target="_blank"
-  rel="noopener"
-  style="color: inherit; text-decoration: none; --secondary: #526071"
->
-  <ProjectMedia
-    src={pi}
-    alt="Raspberry Pi flowchart showing the pre-trigger, median background construction and ready signal."
-    caption="Background image construction and ready signal transmission on the Raspberry Pi."
-    role="diagram"
-    wide
-  />
-</a>
+<div style="width: min(100%, 360px); margin-inline: auto;">
+  <a
+    href={pi.src}
+    target="_blank"
+    rel="noopener"
+    style="color: inherit; text-decoration: none; --secondary: #526071"
+  >
+    <ProjectMedia
+      src={pi}
+      alt="Raspberry Pi flowchart showing the pre-trigger, median background construction and ready signal."
+      caption="Background image construction and ready signal transmission on the Raspberry Pi."
+      role="diagram"
+      size="compact"
+    />
+  </a>
+</div>
 
 <h3 id="interpretable-computer-vision-on-cpu-only-hardware">
   Adapting to changes in the observed scene
 </h3>
 
-Instead of relying on a fixed reference image, the system constructs a median background image before irrigation begins, using frames captured while the pump is off.
+Instead of relying on a fixed reference image, the system constructs a median background image from frames captured while the pump is off. When irrigation begins, the resulting background image is used to analyze changes in the scene.
 
 Updating the background helps reduce the influence of gradual changes in illumination, installation components and plant root growth.
 
@@ -197,17 +204,85 @@ The implemented image processing methods include background subtraction, differe
 
 Classical computer vision methods were selected for their deterministic operation, predictable behavior under fixed parameters, interpretable results and relatively low computational requirements. These properties are important when developing a system based on a single-board computer without dedicated accelerators.
 
+<a
+  href={imageProcessing.src}
+  target="_blank"
+  rel="noopener"
+  style="color: inherit; text-decoration: none; --secondary: #526071"
+>
+  <ProjectMedia
+    src={imageProcessing}
+    alt="Image processing flowchart for pump-on and pump-off phases, including median background construction and metric calculation."
+    caption="Image processing and diagnostic feature extraction during the pump-on and pump-off phases."
+    role="diagram"
+    wide
+  />
+</a>
+
 <h3 id="diagnostic-interpretation">
   Separating image processing from diagnostic interpretation
 </h3>
 
 The computing module produces processed images and numerical features, while the operator interface handles their presentation and diagnostic interpretation.
 
-Results are compared with a reference irrigation cycle. The interface displays current metrics, trends, diagnostic states and an event log, and supports recalibration.
+Results are compared with a reference irrigation cycle. Depending on the degree of deviation, the system determines one of three diagnostic states: normal, warning or critical.
 
 A zonal analysis method based on a 3 × 4 image grid was also implemented to assess spatial variations in irrigation.
 
 Processing parameters are stored in configuration files, allowing algorithm settings to be adjusted without recompiling the software.
+
+<a
+  href={systemWorkflow.src}
+  target="_blank"
+  rel="noopener"
+  style="color: inherit; text-decoration: none; --secondary: #526071"
+>
+  <ProjectMedia
+    src={systemWorkflow}
+    alt="System flowchart with mutually exclusive states: critical below 60%, warning from 60% to below 85%, and normal at or above 85%."
+    caption="Overall system workflow: image acquisition and processing, metric calculation and diagnostic state assessment."
+    role="diagram"
+    wide
+  />
+</a>
+
+<h3 id="operator-interface">Operator interface</h3>
+
+A graphical operator interface was developed using Python and PySide6.
+
+The interface allows operators to manage data source connections, view original and processed images, monitor current diagnostic metrics and track their changes across irrigation cycles.
+
+It supports data source configuration, calibration against a reference cycle, event logging and operator alerts when deviations are detected.
+
+<a
+  href={operatorMetrics.src}
+  target="_blank"
+  rel="noopener"
+  style="color: inherit; text-decoration: none;"
+>
+  <ProjectMedia
+    src={operatorMetrics}
+    alt="Pi source metrics view showing diagnostic values, calibration targets and cycle phase statistics."
+    caption="Diagnostic metrics for the selected source: current values and statistics for the pump-on and pump-off phases."
+    role="content"
+    wide
+  />
+</a>
+
+<a
+  href={operatorFrames.src}
+  target="_blank"
+  rel="noopener"
+  style="color: inherit; text-decoration: none;"
+>
+  <ProjectMedia
+    src={operatorFrames}
+    alt="Operator interface Frames view showing the original colour image and a grayscale difference image."
+    caption="Simultaneous display of original and processed images in the operator interface."
+    role="content"
+    wide
+  />
+</a>
 
 <span id="camera-integration"></span>
 

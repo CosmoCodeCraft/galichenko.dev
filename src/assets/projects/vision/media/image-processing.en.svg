@@ -1,0 +1,376 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="10.099in" height="9.42545in" viewBox="0 0 727.126 678.632" xml:space="preserve" color-interpolation-filters="sRGB" class="st10">
+
+
+	<style type="text/css">
+
+		.st1 {fill:#ffffff;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
+		.st2 {fill:#000000;font-family:Arial, Helvetica, sans-serif;font-size:1.00001em}
+		.st3 {fill:#000000;font-family:Arial, Helvetica, sans-serif;font-size:0.916672em}
+		.st4 {font-size:1em}
+		.st5 {fill:none;stroke:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
+		.st6 {marker-end:url(#mrkr4-26);stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.237638}
+		.st7 {fill:#000000;fill-opacity:1;stroke:#000000;stroke-opacity:1;stroke-width:0.086174404659928}
+		.st8 {fill:#ffffff}
+		.st9 {stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
+		.st10 {fill:none;fill-rule:evenodd;font-size:12px;overflow:visible;stroke-linecap:square;stroke-miterlimit:3}
+
+	</style>
+
+	<defs id="Markers">
+		<g id="lend4">
+			<path d="M 2 1 L 0 0 L 2 -1 L 2 1 " style="stroke:none"/>
+		</g>
+		<marker id="mrkr4-26" class="st7" refX="-23.208747514911" orient="auto" markerUnits="strokeWidth" overflow="visible">
+			<use xlink:href="#lend4" transform="scale(-11.604373757455,-11.604373757455) "/>
+		</marker>
+	</defs>
+	<g>
+
+
+
+		<g id="shape1-1" transform="translate(93.1298,-634.864)">
+			<desc>Start</desc>
+
+
+
+
+			<path d="M11.22 678.63 L85.9 678.63 A11.2205 11.2205 -180 0 0 85.9 656.19 L11.22 656.19 A11.2205 11.2205 -180 1 0 11.22        678.63 Z" class="st1"/>
+			<text x="48.559" y="671.707" class="st2" text-anchor="middle" xml:space="default">Start</text>		</g>
+		<g id="shape2-4" transform="translate(93.1298,-18.375)">
+			<desc>End</desc>
+
+
+
+
+			<path d="M11.22 678.63 L85.9 678.63 A11.2205 11.2205 -180 0 0 85.9 656.19 L11.22 656.19 A11.2205 11.2205 -180 1 0 11.22        678.63 Z" class="st1"/>
+			<text x="48.559" y="671.637" class="st2" text-anchor="middle" xml:space="default">End</text>		</g>
+		<g id="shape3-7" transform="translate(71.1613,-261.163)">
+			<desc>Frame from spraying phase?</desc>
+
+
+
+
+			<path d="M0 651.89 L70.53 625.15 L141.05 651.89 L70.53 678.63 L0 651.89 Z" class="st1"/>
+			<text x="70.525" y="649.515" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:9.5px;text-anchor:middle"><tspan x="70.525" dy="0">Frame from spraying</tspan><tspan x="70.525" dy="11.4">phase?</tspan></text></g>
+		<g id="shape4-11" transform="translate(46.5041,-586.045)">
+			<desc>Yes</desc>
+
+
+			<rect x="0" y="658.632" width="24.9764" height="20" class="st5"/>
+			<text x="12.488" y="672.857" class="st2" text-anchor="middle" xml:space="default">Yes</text>		</g>
+		<g id="shape5-14" transform="translate(139.484,-540.58)">
+			<desc>No</desc>
+
+
+			<rect x="0" y="658.632" width="30.3307" height="20" class="st5"/>
+			<text x="15.165" y="672.857" class="st2" text-anchor="middle" xml:space="default">No</text>		</g>
+		<g id="shape6-17" transform="translate(71.1613,-560.123)">
+			<desc>Shutdown command received?</desc>
+
+
+
+
+			<path d="M0 651.89 L70.53 625.15 L141.05 651.89 L70.53 678.63 L0 651.89 Z" class="st1"/>
+			<text x="70.525" y="649.515" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:9.5px;text-anchor:middle"><tspan x="70.525" dy="0">Shutdown command</tspan><tspan x="70.525" dy="11.4">received?</tspan></text></g>
+		<g id="shape7-21" transform="translate(134.602,-634.864)">
+			<path d="M7.09 678.63 L7.09 694.38" class="st6"/>
+		</g>
+		<g id="shape8-27" transform="translate(209.044,-287.966)">
+			<desc>No</desc>
+
+
+			<rect x="0" y="658.632" width="30.3307" height="20" class="st5"/>
+			<text x="15.165" y="672.857" class="st2" text-anchor="middle" xml:space="default">No</text>		</g>
+		<g id="shape9-30" transform="translate(143.533,-241.273)">
+			<desc>Yes</desc>
+
+
+			<rect x="0" y="658.632" width="24.9764" height="20" class="st5"/>
+			<text x="12.488" y="672.857" class="st2" text-anchor="middle" xml:space="default">Yes</text>		</g>
+		<g id="shape10-33" transform="translate(71.1613,-186.422)">
+			<desc>Construct median background image</desc>
+
+
+
+
+			<rect x="0" y="625.152" width="141.054" height="53.4804" class="st1"/>
+			<text x="70.525" y="649.515" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:9.5px;text-anchor:middle"><tspan x="70.525" dy="0">Construct median</tspan><tspan x="70.525" dy="11.4">background image</tspan></text></g>
+		<g id="shape11-37" transform="translate(134.602,-261.163)">
+			<path d="M7.09 678.63 L7.09 694.38" class="st6"/>
+		</g>
+		<g id="shape12-42" transform="translate(71.1613,-111.682)">
+			<desc>Determine binarization threshold from background image</desc>
+
+
+
+
+			<rect x="0" y="625.152" width="141.054" height="53.4804" class="st1"/>
+			<text x="70.525" y="643.815" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:9.5px;text-anchor:middle"><tspan x="70.525" dy="0">Determine binarization</tspan><tspan x="70.525" dy="11.4">threshold from background</tspan><tspan x="70.525" dy="11.4">image</tspan></text></g>
+		<g id="shape13-46" transform="translate(134.602,-186.422)">
+			<path d="M7.09 678.63 L7.09 694.38" class="st6"/>
+		</g>
+		<g id="shape14-51" transform="translate(506.559,-560.123)">
+			<desc>For each preprocessed frame in the spraying phase</desc>
+
+
+
+
+			<path d="M17.01 678.63 L124.05 678.63 L141.05 651.89 L124.05 625.15 L17.01 625.15 L0 651.89 L17.01 678.63 Z" class="st1"/>
+			<text x="70.525" y="643.815" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:9.5px;text-anchor:middle"><tspan x="70.525" dy="0">For each preprocessed</tspan><tspan x="70.525" dy="11.4">frame in the spraying</tspan><tspan x="70.525" dy="11.4">phase</tspan></text></g>
+		<g id="shape15-57" transform="translate(71.1613,-485.383)">
+			<desc>Acquire frame</desc>
+
+
+
+
+			<rect x="0" y="625.152" width="141.054" height="53.4804" class="st1"/>
+			<text x="70.525" y="655.215" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:9.5px;text-anchor:middle"><tspan x="70.525" dy="0">Acquire frame</tspan></text></g>
+		<g id="shape16-60" transform="translate(71.1613,-410.643)">
+			<desc>Convert frame to grayscale</desc>
+
+
+
+
+			<rect x="0" y="625.152" width="141.054" height="53.4804" class="st1"/>
+			<text x="70.525" y="649.515" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:9.5px;text-anchor:middle"><tspan x="70.525" dy="0">Convert frame to</tspan><tspan x="70.525" dy="11.4">grayscale</tspan></text></g>
+		<g id="shape17-64" transform="translate(71.1613,-335.903)">
+			<desc>Apply Gaussian smoothing</desc>
+
+
+
+
+			<rect x="0" y="625.152" width="141.054" height="53.4804" class="st1"/>
+			<text x="70.525" y="655.215" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:9.5px;text-anchor:middle"><tspan x="70.525" dy="0">Apply Gaussian smoothing</tspan></text></g>
+		<g id="shape18-68" transform="translate(506.559,-485.383)">
+			<desc>Compute difference image between background and frame</desc>
+
+
+
+
+			<rect x="0" y="625.152" width="141.054" height="53.4804" class="st1"/>
+			<text x="70.525" y="643.815" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:9.5px;text-anchor:middle"><tspan x="70.525" dy="0">Compute difference image</tspan><tspan x="70.525" dy="11.4">between background and</tspan><tspan x="70.525" dy="11.4">frame</tspan></text></g>
+		<g id="shape19-72" transform="translate(506.559,-410.643)">
+			<desc>Apply Sobel edge detection in the spraying phase</desc>
+
+
+
+
+			<rect x="0" y="625.152" width="141.054" height="53.4804" class="st1"/>
+			<text x="70.525" y="643.815" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:9.5px;text-anchor:middle"><tspan x="70.525" dy="0">Apply Sobel edge</tspan><tspan x="70.525" dy="11.4">detection in the spraying</tspan><tspan x="70.525" dy="11.4">phase</tspan></text></g>
+		<g id="shape20-76" transform="translate(506.559,-261.163)">
+			<desc>Apply Laplacian of Gaussian (LoG) edge detection in the spraying phase</desc>
+
+
+
+
+			<rect x="0" y="625.152" width="141.054" height="53.4804" class="st1"/>
+			<text x="70.525" y="638.115" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:9.5px;text-anchor:middle"><tspan x="70.525" dy="0">Apply Laplacian of</tspan><tspan x="70.525" dy="11.4">Gaussian (LoG) edge</tspan><tspan x="70.525" dy="11.4">detection in the spraying</tspan><tspan x="70.525" dy="11.4">phase</tspan></text></g>
+		<g id="shape21-81" transform="translate(506.559,-335.903)">
+			<desc>Apply Canny edge detection in the spraying phase</desc>
+
+
+
+
+			<rect x="0" y="625.152" width="141.054" height="53.4804" class="st1"/>
+			<text x="70.525" y="643.815" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:9.5px;text-anchor:middle"><tspan x="70.525" dy="0">Apply Canny edge</tspan><tspan x="70.525" dy="11.4">detection in the spraying</tspan><tspan x="70.525" dy="11.4">phase</tspan></text></g>
+		<g id="shape22-85" transform="translate(506.559,-186.422)">
+			<desc>Assess image sharpness in the spraying phase</desc>
+
+
+
+
+			<rect x="0" y="625.152" width="141.054" height="53.4804" class="st1"/>
+			<text x="70.525" y="649.515" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:9.5px;text-anchor:middle"><tspan x="70.525" dy="0">Assess image sharpness in</tspan><tspan x="70.525" dy="11.4">the spraying phase</tspan></text></g>
+		<g id="shape23-89" transform="translate(570,-485.383)">
+			<path d="M7.09 678.63 L7.09 694.38" class="st6"/>
+		</g>
+		<g id="shape24-94" transform="translate(570,-410.643)">
+			<path d="M7.09 678.63 L7.09 694.38" class="st6"/>
+		</g>
+		<g id="shape25-99" transform="translate(570,-335.903)">
+			<path d="M7.09 678.63 L7.09 694.38" class="st6"/>
+		</g>
+		<g id="shape26-104" transform="translate(570,-261.163)">
+			<path d="M7.09 678.63 L7.09 694.38" class="st6"/>
+		</g>
+		<g id="shape27-109" transform="translate(570,-560.123)">
+			<path d="M7.09 678.63 L7.09 694.38" class="st6"/>
+		</g>
+		<g id="shape28-114" transform="translate(506.559,-111.682)">
+			<desc>Calculate key metrics for the spraying phase</desc>
+
+
+
+
+			<path d="M0 678.63 L141.05 678.63 L141.05 625.15 L0 625.15 L0 678.63 Z" class="st8"/>
+			<path d="M0 678.63 L141.05 678.63 L141.05 625.15 L0 625.15 L0 678.63" class="st9"/>
+			<path d="M8.5 678.63 L8.5 625.15" class="st9"/>
+			<path d="M132.55 678.63 L132.55 625.15" class="st9"/>
+			<text x="70.525" y="649.515" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:9.5px;text-anchor:middle"><tspan x="70.525" dy="0">Calculate key metrics for</tspan><tspan x="70.525" dy="11.4">the spraying phase</tspan></text></g>
+		<g id="shape29-121" transform="translate(570,-186.422)">
+			<path d="M7.09 678.63 L7.09 694.38" class="st6"/>
+		</g>
+		<g id="shape30-126" transform="translate(577.086,-111.682)">
+			<path d="M0 678.63 L0 701.55 L-99.21 701.55 L-99.21 203.45 L-76.04 203.45" class="st6"/>
+		</g>
+		<g id="shape31-131" transform="translate(134.602,-560.123)">
+			<path d="M7.09 678.63 L7.09 694.38" class="st6"/>
+		</g>
+		<g id="shape32-136" transform="translate(134.602,-485.383)">
+			<path d="M7.09 678.63 L7.09 694.38" class="st6"/>
+		</g>
+		<g id="shape33-141" transform="translate(134.602,-410.643)">
+			<path d="M7.09 678.63 L7.09 694.38" class="st6"/>
+		</g>
+		<g id="shape34-146" transform="translate(134.602,-335.903)">
+			<path d="M7.09 678.63 L7.09 694.38" class="st6"/>
+		</g>
+		<g id="shape35-151" transform="translate(293.288,-560.123)">
+			<desc>Compute difference image between background and frame</desc>
+
+
+
+
+			<rect x="0" y="625.152" width="141.054" height="53.4804" class="st1"/>
+			<text x="70.525" y="643.815" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:9.5px;text-anchor:middle"><tspan x="70.525" dy="0">Compute difference image</tspan><tspan x="70.525" dy="11.4">between background and</tspan><tspan x="70.525" dy="11.4">frame</tspan></text></g>
+		<g id="shape36-155" transform="translate(293.288,-485.383)">
+			<desc>Apply Sobel edge detection in the idle phase</desc>
+
+
+
+
+			<rect x="0" y="625.152" width="141.054" height="53.4804" class="st1"/>
+			<text x="70.525" y="643.815" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:9.5px;text-anchor:middle"><tspan x="70.525" dy="0">Apply Sobel edge</tspan><tspan x="70.525" dy="11.4">detection in the idle</tspan><tspan x="70.525" dy="11.4">phase</tspan></text></g>
+		<g id="shape37-159" transform="translate(293.288,-335.903)">
+			<desc>Apply Laplacian of Gaussian (LoG) edge detection in the idle phase</desc>
+
+
+
+
+			<rect x="0" y="625.152" width="141.054" height="53.4804" class="st1"/>
+			<text x="70.525" y="638.115" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:9.5px;text-anchor:middle"><tspan x="70.525" dy="0">Apply Laplacian of</tspan><tspan x="70.525" dy="11.4">Gaussian (LoG) edge</tspan><tspan x="70.525" dy="11.4">detection in the idle</tspan><tspan x="70.525" dy="11.4">phase</tspan></text></g>
+		<g id="shape38-164" transform="translate(293.288,-410.643)">
+			<desc>Apply Canny edge detection in the idle phase</desc>
+
+
+
+
+			<rect x="0" y="625.152" width="141.054" height="53.4804" class="st1"/>
+			<text x="70.525" y="643.815" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:9.5px;text-anchor:middle"><tspan x="70.525" dy="0">Apply Canny edge</tspan><tspan x="70.525" dy="11.4">detection in the idle</tspan><tspan x="70.525" dy="11.4">phase</tspan></text></g>
+		<g id="shape39-168" transform="translate(293.288,-261.163)">
+			<desc>Assess image sharpness in the idle phase</desc>
+
+
+
+
+			<rect x="0" y="625.152" width="141.054" height="53.4804" class="st1"/>
+			<text x="70.525" y="649.515" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:9.5px;text-anchor:middle"><tspan x="70.525" dy="0">Assess image sharpness in</tspan><tspan x="70.525" dy="11.4">the idle phase</tspan></text></g>
+		<g id="shape40-172" transform="translate(356.728,-560.123)">
+			<path d="M7.09 678.63 L7.09 694.38" class="st6"/>
+		</g>
+		<g id="shape41-177" transform="translate(356.728,-485.383)">
+			<path d="M7.09 678.63 L7.09 694.38" class="st6"/>
+		</g>
+		<g id="shape42-182" transform="translate(356.728,-410.643)">
+			<path d="M7.09 678.63 L7.09 694.38" class="st6"/>
+		</g>
+		<g id="shape43-187" transform="translate(356.728,-335.903)">
+			<path d="M7.09 678.63 L7.09 694.38" class="st6"/>
+		</g>
+		<g id="shape44-192" transform="translate(293.288,-186.422)">
+			<desc>Calculate key metrics for the idle phase</desc>
+
+
+
+
+			<path d="M0 678.63 L141.05 678.63 L141.05 625.15 L0 625.15 L0 678.63 Z" class="st8"/>
+			<path d="M0 678.63 L141.05 678.63 L141.05 625.15 L0 625.15 L0 678.63" class="st9"/>
+			<path d="M8.5 678.63 L8.5 625.15" class="st9"/>
+			<path d="M132.55 678.63 L132.55 625.15" class="st9"/>
+			<text x="70.525" y="649.515" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:9.5px;text-anchor:middle"><tspan x="70.525" dy="0">Calculate key metrics for</tspan><tspan x="70.525" dy="11.4">the idle phase</tspan></text></g>
+		<g id="shape45-199" transform="translate(356.728,-261.163)">
+			<path d="M7.09 678.63 L7.09 694.38" class="st6"/>
+		</g>
+		<g id="shape46-204" transform="translate(71.1613,-586.864)">
+			<path d="M0 678.63 L-33.16 678.63 L-33.16 1214.05 L70.53 1214.05 L70.53 1219.16" class="st6"/>
+		</g>
+		<g id="shape47-209" transform="translate(127.515,-62.0758)">
+			<desc>2</desc>
+
+
+
+
+			<path d="M0 664.46 A14.1732 14.1732 0 0 1 28.35 664.46 A14.1732 14.1732 0 1 1 0 664.46 Z" class="st1"/>
+			<text x="14.173" y="668.771" class="st2" text-anchor="middle" xml:space="default">2</text>		</g>
+		<g id="shape48-212" transform="translate(562.913,-631.911)">
+			<desc>2</desc>
+
+
+
+
+			<path d="M0 664.46 A14.1732 14.1732 0 0 1 28.35 664.46 A14.1732 14.1732 0 1 1 0 664.46 Z" class="st1"/>
+			<text x="14.173" y="668.771" class="st2" text-anchor="middle" xml:space="default">2</text>		</g>
+		<g id="shape49-215" transform="translate(231.701,-62.0758)">
+			<desc>1</desc>
+
+
+
+
+			<path d="M0 664.46 A14.1732 14.1732 0 0 1 28.35 664.46 A14.1732 14.1732 0 1 1 0 664.46 Z" class="st1"/>
+			<text x="14.173" y="668.771" class="st2" text-anchor="middle" xml:space="default">1</text>		</g>
+		<g id="shape50-218" transform="translate(674.953,-62.0758)">
+			<desc>3</desc>
+
+
+
+
+			<path d="M0 664.46 A14.1732 14.1732 0 0 1 28.35 664.46 A14.1732 14.1732 0 1 1 0 664.46 Z" class="st1"/>
+			<text x="14.173" y="668.695" class="st2" text-anchor="middle" xml:space="default">3</text>		</g>
+		<g id="shape51-221" transform="translate(349.642,-62.0758)">
+			<desc>3</desc>
+
+
+
+
+			<path d="M0 664.46 A14.1732 14.1732 0 0 1 28.35 664.46 A14.1732 14.1732 0 1 1 0 664.46 Z" class="st1"/>
+			<text x="14.173" y="668.695" class="st2" text-anchor="middle" xml:space="default">3</text>		</g>
+		<g id="shape52-224" transform="translate(349.642,-631.911)">
+			<desc>1</desc>
+
+
+
+
+			<path d="M0 664.46 A14.1732 14.1732 0 0 1 28.35 664.46 A14.1732 14.1732 0 1 1 0 664.46 Z" class="st1"/>
+			<text x="14.173" y="668.771" class="st2" text-anchor="middle" xml:space="default">1</text>		</g>
+		<g id="shape53-227" transform="translate(570,-631.911)">
+			<path d="M7.09 678.63 L7.09 691.42" class="st6"/>
+		</g>
+		<g id="shape54-232" transform="translate(647.614,-586.864)">
+			<path d="M0 678.63 L41.51 678.63 L41.51 1169.56" class="st6"/>
+		</g>
+		<g id="shape55-237" transform="translate(212.216,-287.903)">
+			<path d="M0 678.63 L33.66 678.63 L33.66 870.6" class="st6"/>
+		</g>
+		<g id="shape56-242" transform="translate(356.728,-186.422)">
+			<path d="M7.09 678.63 L7.09 769.12" class="st6"/>
+		</g>
+		<g id="shape57-247" transform="translate(134.602,-111.682)">
+			<path d="M7.09 678.63 L7.09 694.38" class="st6"/>
+		</g>
+		<g id="shape58-252" transform="translate(356.728,-631.911)">
+			<path d="M7.09 678.63 L7.09 691.42" class="st6"/>
+		</g>
+		<g id="shape59-257" transform="translate(23.8268,-631.911)">
+			<desc>3</desc>
+
+
+
+
+			<path d="M0 664.46 A14.1732 14.1732 0 0 1 28.35 664.46 A14.1732 14.1732 0 1 1 0 664.46 Z" class="st1"/>
+			<text x="14.173" y="668.695" class="st2" text-anchor="middle" xml:space="default">3</text>		</g>
+		<g id="shape60-260" transform="translate(38,-634.568)">
+			<path d="M0 681.29 L0 690.15 L98.17 690.15" class="st6"/>
+		</g>
+	</g>
+</svg>

@@ -1,0 +1,196 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="490" height="930" viewBox="0 0 490 930" xml:space="preserve" color-interpolation-filters="sRGB" class="st10">
+
+
+	<style type="text/css">
+
+		.st1 {fill:#ffffff;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
+		.st2 {fill:#000000;font-family:Arial, Helvetica, sans-serif;font-size:1.00001em}
+		.st3 {font-size:1em}
+		.st4 {font-family:Arial, Helvetica, sans-serif;font-size:1em}
+		.st5 {fill:none;stroke:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
+		.st6 {marker-end:url(#mrkr4-30);stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.237638}
+		.st7 {fill:#000000;fill-opacity:1;stroke:#000000;stroke-opacity:1;stroke-width:0.086174404659928}
+		.st8 {fill:#ffffff}
+		.st9 {stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
+		.st10 {fill:none;fill-rule:evenodd;font-size:12px;overflow:visible;stroke-linecap:square;stroke-miterlimit:3}
+
+	</style>
+
+	<defs id="Markers">
+		<g id="lend4">
+			<path d="M 2 1 L 0 0 L 2 -1 L 2 1 " style="stroke:none"/>
+		</g>
+		<marker id="mrkr4-30" class="st7" refX="-23.208747514911" orient="auto" markerUnits="strokeWidth" overflow="visible">
+			<use xlink:href="#lend4" transform="scale(-11.604373757455,-11.604373757455) "/>
+		</marker>
+	<marker id="diagnostic-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#000"/></marker></defs>
+	<g>
+
+
+
+		<g id="shape1-1" transform="translate(108.457,-783.493)">
+			<desc>Начало</desc>
+
+
+
+
+			<path d="M10 821.87 L87.12 821.87 A10 10 -180 0 0 87.12 801.87 L10 801.87 A10 10 -180 1 0 10 821.87 Z" class="st1"/>
+			<text x="48.56" y="815.87" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:10.5px;text-anchor:middle"><tspan x="48.56" dy="0">Начало</tspan></text></g>
+		<g id="shape2-4" transform="translate(301.252,-619.241)">
+			<desc>Конец</desc>
+
+
+
+
+			<path d="M10 821.87 L87.12 821.87 A10 10 -180 0 0 87.12 801.87 L10 801.87 A10 10 -180 1 0 10 821.87 Z" class="st1"/>
+			<text x="48.56" y="815.87" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:10.5px;text-anchor:middle"><tspan x="48.56" dy="0">Конец</tspan></text></g>
+		<g id="shape3-7" transform="translate(71.976,-563.682)">
+			<desc>Текущий режим цикла – орошение?</desc>
+
+
+
+
+			<path d="M0 795.13 L85.04 768.39 L170.08 795.13 L85.04 821.87 L0 795.13 Z" class="st1"/>
+			<text x="85.04" y="793.13" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:10.5px;text-anchor:middle"><tspan x="85.04" dy="0">Текущий режим цикла –</tspan><tspan x="85.04" dy="12.6">орошение?</tspan></text></g>
+		<g id="shape4-12" transform="translate(239.795,-589.241)">
+			<desc>Да</desc>
+
+
+			<rect x="0" y="801.868" width="24.9764" height="20" class="st5"/>
+			<text x="12.5" y="815.87" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:10.5px;text-anchor:middle"><tspan x="12.5" dy="0">Да</tspan></text></g>
+		<g id="shape5-15" transform="translate(157.48,-544.044)">
+			<desc>Нет</desc>
+
+
+			<rect x="0" y="801.868" width="30.3307" height="20" class="st5"/>
+			<text x="12.5" y="815.87" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:10.5px;text-anchor:middle"><tspan x="12.5" dy="0">Нет</tspan></text></g>
+		<g id="shape6-18" transform="translate(71.976,-637.162)">
+			<desc>Получена команда завершения работы?</desc>
+
+
+
+
+			<path d="M0 795.13 L85.04 768.39 L170.08 795.13 L85.04 821.87 L0 795.13 Z" class="st1"/>
+			<text x="85.04" y="793.13" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:10.5px;text-anchor:middle"><tspan x="85.04" dy="0">Получена команда</tspan><tspan x="85.04" dy="12.6">завершения работы?</tspan></text></g>
+		<g id="shape7-22" transform="translate(71.976,-710.328)">
+			<desc>Инициализация системы</desc>
+
+
+
+
+			<rect x="0" y="768.388" width="170.079" height="53.4804" class="st1"/>
+			<text x="85.04" y="799.13" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:10.5px;text-anchor:middle"><tspan x="85.04" dy="0">Инициализация системы</tspan></text></g>
+		<g id="shape8-25" transform="translate(149.929,-710.328)">
+			<path d="M7.09 821.87 L7.09 836.04" class="st6"/>
+		</g>
+		<g id="shape9-31" transform="translate(149.929,-637.162)">
+			<path d="M7.09 821.87 L7.09 836.35" class="st6"/>
+		</g>
+		<g id="shape10-36" transform="translate(149.929,-783.493)">
+			<path d="M7.09 821.87 L7.09 836.04" class="st6"/>
+		</g>
+		<g id="shape11-41" transform="translate(157.48,-617.524)">
+			<desc>Нет</desc>
+
+
+			<rect x="0" y="801.868" width="30.3307" height="20" class="st5"/>
+			<text x="12.5" y="815.87" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:10.5px;text-anchor:middle"><tspan x="12.5" dy="0">Нет</tspan></text></g>
+		<g id="shape12-44" transform="translate(239.795,-663.02)">
+			<desc>Да</desc>
+
+
+			<rect x="0" y="801.868" width="24.9764" height="20" class="st5"/>
+			<text x="12.5" y="815.87" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:10.5px;text-anchor:middle"><tspan x="12.5" dy="0">Да</tspan></text></g>
+		<g id="shape13-47" transform="translate(264.772,-490.201)">
+			<desc>Получение и обработка кадров в фазе работы насоса</desc>
+
+
+
+
+			<path d="M0 821.87 L170.08 821.87 L170.08 768.39 L0 768.39 L0 821.87 Z" class="st8"/>
+			<path d="M0 821.87 L170.08 821.87 L170.08 768.39 L0 768.39 L0 821.87" class="st9"/>
+			<path d="M14.17 821.87 L14.17 768.39" class="st9"/>
+			<path d="M155.91 821.87 L155.91 768.39" class="st9"/>
+			<text x="85.04" y="787.13" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:10.5px;text-anchor:middle"><tspan x="85.04" dy="0">Получение и обработка</tspan><tspan x="85.04" dy="12.6">кадров в фазе работы</tspan><tspan x="85.04" dy="12.6">насоса</tspan></text></g>
+		<g id="shape14-54" transform="translate(71.976,-490.201)">
+			<desc>Получение и обработка кадров в фазе останова насоса</desc>
+
+
+
+
+			<path d="M0 821.87 L170.08 821.87 L170.08 768.39 L0 768.39 L0 821.87 Z" class="st8"/>
+			<path d="M0 821.87 L170.08 821.87 L170.08 768.39 L0 768.39 L0 821.87" class="st9"/>
+			<path d="M15.63 821.87 L15.63 768.39" class="st9"/>
+			<path d="M154.45 821.87 L154.45 768.39" class="st9"/>
+			<text x="85.04" y="787.13" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:10.5px;text-anchor:middle"><tspan x="85.04" dy="0">Получение и обработка</tspan><tspan x="85.04" dy="12.6">кадров в фазе останова</tspan><tspan x="85.04" dy="12.6">насоса</tspan></text></g>
+		<g id="shape15-61" transform="translate(71.976,-416.721)">
+			<desc>Расчёт основных показателей в фазе останова</desc>
+
+
+
+
+			<path d="M0 821.87 L170.08 821.87 L170.08 768.39 L0 768.39 L0 821.87 Z" class="st8"/>
+			<path d="M0 821.87 L170.08 821.87 L170.08 768.39 L0 768.39 L0 821.87" class="st9"/>
+			<path d="M15.63 821.87 L15.63 768.39" class="st9"/>
+			<path d="M154.45 821.87 L154.45 768.39" class="st9"/>
+			<text x="85.04" y="787.13" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:10.5px;text-anchor:middle"><tspan x="85.04" dy="0">Расчёт основных</tspan><tspan x="85.04" dy="12.6">показателей в фазе</tspan><tspan x="85.04" dy="12.6">останова</tspan></text></g>
+		<g id="shape16-68" transform="translate(264.772,-416.721)">
+			<desc>Расчёт основных показателей в фазе работы</desc>
+
+
+
+
+			<path d="M0 821.87 L170.08 821.87 L170.08 768.39 L0 768.39 L0 821.87 Z" class="st8"/>
+			<path d="M0 821.87 L170.08 821.87 L170.08 768.39 L0 768.39 L0 821.87" class="st9"/>
+			<path d="M14.17 821.87 L14.17 768.39" class="st9"/>
+			<path d="M155.91 821.87 L155.91 768.39" class="st9"/>
+			<text x="85.04" y="787.13" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:10.5px;text-anchor:middle"><tspan x="85.04" dy="0">Расчёт основных</tspan><tspan x="85.04" dy="12.6">показателей в фазе</tspan><tspan x="85.04" dy="12.6">работы</tspan></text></g>
+		<g id="shape17-75" transform="translate(242.055,-663.902)">
+			<path d="M0 821.87 L107.76 821.87 L107.76 841.01" class="st6"/>
+		</g>
+		<g id="shape18-80" transform="translate(149.929,-563.682)">
+			<path d="M7.09 821.87 L7.09 836.35" class="st6"/>
+		</g>
+		<g id="shape19-85" transform="translate(149.929,-490.201)">
+			<path d="M7.09 821.87 L7.09 836.35" class="st6"/>
+		</g>
+		<g id="shape20-90" transform="translate(242.055,-590.422)">
+			<path d="M0 821.87 L107.76 821.87 L107.76 863.09" class="st6"/>
+		</g>
+		<g id="shape21-95" transform="translate(342.725,-490.201)">
+			<path d="M7.09 821.87 L7.09 836.35" class="st6"/>
+		</g>
+		<g id="shape22-100" transform="translate(71.976,-343.241)">
+			<desc>Интерпретация и отображение результатов</desc>
+
+
+
+
+			<path d="M0 821.87 L170.08 821.87 L170.08 768.39 L0 768.39 L0 821.87 Z" class="st8"/>
+			<path d="M0 821.87 L170.08 821.87 L170.08 768.39 L0 768.39 L0 821.87" class="st9"/>
+			<path d="M15.63 821.87 L15.63 768.39" class="st9"/>
+			<path d="M154.45 821.87 L154.45 768.39" class="st9"/>
+			<text x="85.04" y="787.13" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:10.5px;text-anchor:middle"><tspan x="85.04" dy="0">Интерпретация и</tspan><tspan x="85.04" dy="12.6">отображение</tspan><tspan x="85.04" dy="12.6">результатов</tspan></text></g>
+		<g id="shape23-107" transform="translate(149.929,-416.721)">
+			<path d="M7.09 821.87 L7.09 836.35" class="st6"/>
+		</g>
+		<g id="shape24-112" transform="translate(149.929,-343.241)">
+			<path d="M7.09 821.87 L7.09 836.35" class="st6"/>
+		</g>
+		<g id="shape25-117" transform="translate(349.811,-418.768)">
+			<path d="M0 823.92 L0 833.99 L-187.28 833.99" class="st6"/>
+		</g>
+		<g id="shape26-122" transform="translate(71.976,-269.76)">
+			<desc>Запись результатов в память</desc>
+
+
+
+
+			<path d="M0 821.87 L170.08 821.87 L170.08 768.39 L0 768.39 L0 821.87 Z" class="st8"/>
+			<path d="M0 821.87 L170.08 821.87 L170.08 768.39 L0 768.39 L0 821.87" class="st9"/>
+			<path d="M15.63 821.87 L15.63 768.39" class="st9"/>
+			<path d="M154.45 821.87 L154.45 768.39" class="st9"/>
+			<text x="85.04" y="793.13" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:10.5px;text-anchor:middle"><tspan x="85.04" dy="0">Запись результатов в</tspan><tspan x="85.04" dy="12.6">память</tspan></text></g>
+		</g>
+<g id="diagnostic-states"><desc>Диагностический показатель η: менее 60% — критическое; от 60% до 85% — требует внимания; от 85% — штатное.</desc><g id="diagnostic-at-least-60"><path d="M72 599.0 L157.0 572 L242 599.0 L157.0 626 Z" fill="#fff" stroke="#000" stroke-width="0.75"/><text x="157.0" y="597.0" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:10.5px;text-anchor:middle"><tspan x="157.0" dy="0">Диагностический</tspan><tspan x="157.0" dy="12.6">показатель η ≥ 60%?</tspan></text></g><g id="diagnostic-at-least-85"><path d="M72 717.0 L157.0 690 L242 717.0 L157.0 744 Z" fill="#fff" stroke="#000" stroke-width="0.75"/><text x="157.0" y="715.0" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:10.5px;text-anchor:middle"><tspan x="157.0" dy="0">Диагностический</tspan><tspan x="157.0" dy="12.6">показатель η ≥ 85%?</tspan></text></g><g id="critical-state"><rect x="265" y="572" width="170" height="54" fill="#fff" stroke="#000" stroke-width="0.75"/><path d="M279 572 V626" stroke="#000" stroke-width="0.75"/><path d="M421 572 V626" stroke="#000" stroke-width="0.75"/><text x="350.0" y="603.0" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:10.5px;text-anchor:middle"><tspan x="350.0" dy="0">Критическое состояние</tspan></text></g><g id="warning-state"><rect x="265" y="690" width="170" height="54" fill="#fff" stroke="#000" stroke-width="0.75"/><path d="M279 690 V744" stroke="#000" stroke-width="0.75"/><path d="M421 690 V744" stroke="#000" stroke-width="0.75"/><text x="350.0" y="721.0" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:10.5px;text-anchor:middle"><tspan x="350.0" dy="0">Требуется внимание</tspan></text></g><g id="normal-state"><rect x="72" y="800" width="170" height="54" fill="#fff" stroke="#000" stroke-width="0.75"/><path d="M86 800 V854" stroke="#000" stroke-width="0.75"/><path d="M228 800 V854" stroke="#000" stroke-width="0.75"/><text x="157.0" y="831.0" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:10.5px;text-anchor:middle"><tspan x="157.0" dy="0">Штатное состояние</tspan></text></g><path id="stored-to-60" d="M157 552.108 V572" fill="none" stroke="#000" stroke-width="0.75" data-from="shape26-122" data-to="diagnostic-at-least-60" marker-end="url(#diagnostic-arrow)"/><path id="60-no" d="M242 599 H265" fill="none" stroke="#000" stroke-width="0.75" data-from="diagnostic-at-least-60" data-to="critical-state" marker-end="url(#diagnostic-arrow)"/><path id="60-yes" d="M157 626 V690" fill="none" stroke="#000" stroke-width="0.75" data-from="diagnostic-at-least-60" data-to="diagnostic-at-least-85" marker-end="url(#diagnostic-arrow)"/><path id="85-no" d="M242 717 H265" fill="none" stroke="#000" stroke-width="0.75" data-from="diagnostic-at-least-85" data-to="warning-state" marker-end="url(#diagnostic-arrow)"/><path id="85-yes" d="M157 744 V800" fill="none" stroke="#000" stroke-width="0.75" data-from="diagnostic-at-least-85" data-to="normal-state" marker-end="url(#diagnostic-arrow)"/><path id="critical-merge" d="M435 599 H465 V888 H157" fill="none" stroke="#000" stroke-width="0.75" data-from="critical-state" data-to="diagnostic-merge"/><path id="warning-merge" d="M435 717 H465" fill="none" stroke="#000" stroke-width="0.75" data-from="warning-state" data-to="diagnostic-merge"/><path id="normal-merge" d="M157 854 V888" fill="none" stroke="#000" stroke-width="0.75" data-from="normal-state" data-to="diagnostic-merge"/><circle id="diagnostic-merge" cx="157" cy="888" r="1.5" fill="#000"/><path id="diagnostic-continue" d="M157 888 H38 V120.5 H157" fill="none" stroke="#000" stroke-width="0.75" data-from="diagnostic-merge" data-to="shape6-18" marker-end="url(#diagnostic-arrow)"/><text x="169" y="650" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:10px;text-anchor:middle"><tspan x="169" dy="0">Да</tspan></text><text x="253" y="586" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:10px;text-anchor:middle"><tspan x="253" dy="0">Нет</tspan></text><text x="169" y="769" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:10px;text-anchor:middle"><tspan x="169" dy="0">Да</tspan></text><text x="253" y="704" fill="#000" style="font-family:Arial, Helvetica, sans-serif;font-size:10px;text-anchor:middle"><tspan x="253" dy="0">Нет</tspan></text></g></svg>
