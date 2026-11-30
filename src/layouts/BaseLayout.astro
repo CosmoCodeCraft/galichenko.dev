@@ -1,5 +1,8 @@
 ---
+import type { ImageMetadata } from "astro";
+import { getImage } from "astro:assets";
 import Header from "../components/Header.astro";
+import siteCover from "../assets/projects/galichenko-dev/cover.webp";
 import { displayName, site } from "../config/site";
 import { route, t, type Locale } from "../i18n";
 import { PERSON_ID, type StructuredData } from "../utils/structured-data";
@@ -11,6 +14,7 @@ interface Props {
   title: string;
   home?: boolean;
   description?: string;
+  socialCover?: { src: ImageMetadata; alt: string };
   noindex?: boolean;
   alternates?: { locale: Locale; url: string }[];
   structuredData?: StructuredData;
@@ -21,6 +25,13 @@ const {
   title,
   home = false,
   description = title,
+  socialCover = {
+    src: siteCover,
+    alt:
+      locale === "ru"
+        ? "Версии сайта sergeygalichenko.dev для компьютера и телефона"
+        : "Desktop and mobile views of sergeygalichenko.dev",
+  },
   noindex = false,
   alternates = [],
   structuredData,
@@ -30,6 +41,12 @@ const d = t(locale);
 const mainClass = home ? "home-main" : "wrap";
 const criticalFontSubset = locale === "ru" ? "Cyrillic" : "Latin1";
 const canonical = absoluteSiteUrl(Astro.url.pathname);
+const socialImage = await getImage({
+  src: socialCover.src,
+  format: "jpeg",
+  width: Math.min(socialCover.src.width, 1200),
+});
+const socialImageUrl = new URL(socialImage.src, site.url).href;
 const person = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -62,9 +79,19 @@ const person = {
     /><meta
       property="og:locale"
       content={locale === "en" ? "en_US" : "ru_RU"}
-    /><meta name="color-scheme" content="light dark" />{
-      noindex && <meta name="robots" content="noindex,follow" />
-    }{
+    /><meta property="og:image" content={socialImageUrl} /><meta
+      property="og:image:type"
+      content="image/jpeg"
+    /><meta
+      property="og:image:width"
+      content={socialImage.attributes.width}
+    /><meta
+      property="og:image:height"
+      content={socialImage.attributes.height}
+    /><meta property="og:image:alt" content={socialCover.alt} /><meta
+      name="color-scheme"
+      content="light dark"
+    />{noindex && <meta name="robots" content="noindex,follow" />}{
       alternates.map((a) => (
         <link
           rel="alternate"
@@ -106,7 +133,7 @@ const person = {
       type="font/woff2"
       crossorigin="anonymous"
     /></head
-  ><body id="top"
+  ><body id="top" tabindex="-1"
     ><Header locale={locale} alternates={alternates} /><main
       id="main"
       class={mainClass}

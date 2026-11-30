@@ -165,7 +165,7 @@ test("both City Farm case studies share the full-resolution planning board", asy
   const russian = await page("/ru/projects/city-farm/");
   const board = ($) =>
     $(".project-case-study img").filter((_, image) =>
-      $(image).attr("src")?.includes("/early-project-planning-board."),
+      $(image).attr("src")?.includes("/city-farm-planning-board."),
     );
   const englishBoard = board(english);
   const russianBoard = board(russian);
@@ -173,8 +173,8 @@ test("both City Farm case studies share the full-resolution planning board", asy
   assert.equal(russianBoard.length, 1);
   const imagePath = englishBoard.attr("src");
   assert.equal(russianBoard.attr("src"), imagePath);
-  assert.equal(englishBoard.attr("width"), "2634");
-  assert.equal(englishBoard.attr("height"), "1431");
+  assert.equal(englishBoard.attr("width"), "2894");
+  assert.equal(englishBoard.attr("height"), "1334");
   assert.match(imagePath, /\.webp$/);
   assert.ok((await readFile(join("dist", imagePath))).length > 0);
   assert.match(englishBoard.attr("alt"), /Project planning board/);
@@ -221,10 +221,7 @@ test("the portfolio case study stays in the archive and the web CV lists the app
     [project, russianProject].map(($) =>
       $(".project-quick-facts dd").first().text().trim(),
     ),
-    [
-      "Product Owner · Software Engineering",
-      "Product Owner · Программная инженерия",
-    ],
+    ["Product Owner · Software Architect", "Product Owner · Архитектор ПО"],
   );
   const expectedSections = [
     "context-and-requirements",
@@ -590,6 +587,34 @@ test("production output self-hosts the required IBM Plex subsets", async () => {
   );
 });
 
+test("social previews use the localized cover or the shared site fallback", async () => {
+  const previews = await Promise.all(
+    [
+      "/",
+      "/ru/",
+      "/research/unmanned-airships/",
+      "/projects/city-farm/",
+      "/ru/projects/city-farm/",
+      "/ru/notes/uralcon-2026/",
+    ].map(async (path) => {
+      const $ = await page(path);
+      return {
+        image: $('meta[property="og:image"]').attr("content"),
+        alt: $('meta[property="og:image:alt"]').attr("content"),
+      };
+    }),
+  );
+  const [home, russianHome, publication, cityFarm, russianCityFarm, note] =
+    previews;
+  assert.equal(home.image, russianHome.image);
+  assert.equal(home.image, publication.image);
+  assert.notEqual(home.alt, russianHome.alt);
+  assert.notEqual(cityFarm.image, home.image);
+  assert.equal(cityFarm.image, russianCityFarm.image);
+  assert.notEqual(cityFarm.alt, russianCityFarm.alt);
+  assert.match(note.image, /uralcon-2026/);
+});
+
 test("production output uses permanent Plex and Navy design defaults", async () => {
   const $ = await page("/");
   assert.equal($("[data-design-comparison]").length, 0);
@@ -672,9 +697,36 @@ test("bilingual production routes have reciprocal alternates, working internal l
     assert.equal($('link[rel="canonical"]').attr("href"), siteUrl + path);
     assert.equal($('meta[property="og:url"]').attr("content"), siteUrl + path);
     assert.equal(
+      $('meta[property="og:title"]').attr("content"),
+      $("title").text().trim(),
+      path,
+    );
+    assert.equal(
+      $('meta[property="og:description"]').attr("content"),
+      $('meta[name="description"]').attr("content"),
+      path,
+    );
+    assert.equal(
       $('meta[property="og:locale"]').attr("content"),
       locale === "ru" ? "ru_RU" : "en_US",
     );
+    const image = new URL($('meta[property="og:image"]').attr("content"));
+    assert.equal(image.origin, siteUrl, path);
+    assert.ok(files.includes(image.pathname.slice(1)), path);
+    assert.equal(
+      $('meta[property="og:image:type"]').attr("content"),
+      "image/jpeg",
+      path,
+    );
+    assert.ok(
+      Number($('meta[property="og:image:width"]').attr("content")) > 0,
+      path,
+    );
+    assert.ok(
+      Number($('meta[property="og:image:height"]').attr("content")) > 0,
+      path,
+    );
+    assert.ok($('meta[property="og:image:alt"]').attr("content")?.trim(), path);
     const enExists = rendered.has(enPath);
     const ruExists = rendered.has("/ru" + enPath);
     const paired = enExists && ruExists;

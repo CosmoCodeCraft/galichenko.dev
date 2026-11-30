@@ -43,6 +43,7 @@ selectedWork?.addEventListener("click", (event) => {
   const target = document.querySelector<HTMLElement>(".home-projects");
   if (!target) return;
   event.preventDefault();
+  if (event.detail === 0) target.focus({ preventScroll: true });
   const headerHeight =
     document.querySelector<HTMLElement>(".site-header")?.getBoundingClientRect()
       .height ?? 0;
@@ -75,6 +76,7 @@ document
       )
         return;
       event.preventDefault();
+      if (event.detail === 0) document.body.focus({ preventScroll: true });
       if (location.hash === "#top")
         history.replaceState(
           history.state,

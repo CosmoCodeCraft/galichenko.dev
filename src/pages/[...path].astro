@@ -59,6 +59,7 @@ const isCv = !entry && kind === "cv";
 const isPublication = entry?.collection === "publications";
 const isProject = entry?.collection === "projects";
 const isNote = entry?.collection === "notes";
+const socialCover = isProject || isNote ? entry.data.cover : undefined;
 const collectionDescriptions = {
   projects: d.projectsMetaDescription,
   research: d.researchMetaDescription,
@@ -149,6 +150,7 @@ const publicationPageData =
   title={resolvedTitle}
   home={isHome}
   description={description}
+  socialCover={socialCover}
   noindex={!isHome &&
     !isCollectionIndex &&
     !isPublication &&

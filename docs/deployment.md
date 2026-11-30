@@ -1,14 +1,14 @@
 # GitHub Pages deployment
 
-Status: **deployed**. The site is a fully static Astro build, and all collection routes are generated at build time, so GitHub Pages serves `dist/` without an adapter. GitHub Actions deploys `main`; `sergeygalichenko.dev` is configured and its certificate is approved. HTTPS enforcement remains disabled.
+Status: **deployed**. GitHub Pages serves the static Astro build in `dist/`, including 58 public pages in 29 English–Russian pairs. GitHub Actions deploys `main` to `sergeygalichenko.dev`.
 
-The workflow at `.github/workflows/deploy.yml` follows Astro's official [GitHub Pages guide](https://docs.astro.build/en/guides/deploy/github/). On a push to `main`, `withastro/action` installs the locked pnpm dependencies, runs `pnpm deploy:build` (security, lint, typecheck and build), uploads the Pages artifact, and `actions/deploy-pages` publishes it. Run Playwright locally before pushing a release.
+On a push to `main`, `withastro/action` installs the locked pnpm dependencies and runs `pnpm deploy:build`. That command runs security checks, lint, type checking and the production build, then the citation and generated-site tests. The workflow uploads and deploys the Pages artifact only after those steps pass. Run relevant Playwright tests locally when interactions change. [Astro GitHub Pages guide](https://docs.astro.build/en/guides/deploy/github/)
 
 ## Current GitHub setup
 
 - Repository source is `main`; Pages uses **GitHub Actions**.
-- Custom domain is `sergeygalichenko.dev`; GitHub DNS health is valid and its certificate is approved.
-- **Enforce HTTPS** remains a manual follow-up.
+- GitHub Pages reports `sergeygalichenko.dev` as verified, with an approved certificate and **Enforce HTTPS** enabled, as checked on 30 November 2026.
+- The public HTTP URL responds with a permanent redirect to HTTPS. The Phase 1 validation record reflects the settings at the time of that release.
 
 GitHub documents the required permissions and artifact flow in [Using custom workflows with GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
@@ -44,7 +44,7 @@ GitHub also publishes optional IPv6 `AAAA` records. Add `www` as a `CNAME` to `<
 ## Before production
 
 - Confirm the repository default branch is `main` and Pages uses GitHub Actions.
-- Confirm the custom domain and DNS checks pass, then enforce HTTPS.
+- Confirm the custom domain and DNS checks pass, HTTPS enforcement is enabled, and the HTTP URL redirects to HTTPS.
 - Open the deployed English and Russian Home pages and at least one Russian detail page.
 - Verify `https://sergeygalichenko.dev/robots.txt`, `/sitemap-index.xml` and the linked page sitemap. The v1.1 release contains 58 public content pages.
 - Check self-canonical URLs, reciprocal hreflang and language switcher targets in rendered HTML.

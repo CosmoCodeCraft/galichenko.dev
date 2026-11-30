@@ -173,7 +173,7 @@ export const aboutContent: Partial<Record<Locale, AboutContent>> = {
     trajectoryHeading: "From control systems to infrastructure",
     trajectory: [
       "I started in control systems, where software had to coordinate sensors, actuators, timing and physical processes. City Farm expanded that work into Linux administration, secure server access, integration and project leadership.",
-      "My bachelor research used computer vision as a diagnostic channel for an aeroponic system. The part most relevant to my current direction was the system architecture: separating deterministic control, edge processing and operator-level analysis, then validating the complete workflow experimentally.",
+      "My bachelor's thesis research used computer vision as a diagnostic channel for an aeroponic system. The part most relevant to my current direction was the system architecture: separating deterministic control, edge processing and operator-level analysis, then validating the complete workflow experimentally.",
       "During my master's studies, the SIRD project extended this experience to distributed software systems, where service boundaries, deployment configuration, persistence and operational visibility became central engineering concerns.",
     ],
     educationHeading: "Education",
@@ -242,7 +242,7 @@ export const aboutContent: Partial<Record<Locale, AboutContent>> = {
       {
         year: "2026",
         title: "Finatlon",
-        distinction: "II-degree Laureate",
+        distinction: "Laureate, 2nd degree",
         context:
           "International scientific and practical conference for young researchers and specialists in sustainable development, investment and financial risks.",
       },
@@ -319,7 +319,7 @@ export const aboutContent: Partial<Record<Locale, AboutContent>> = {
       {
         title: "Инфраструктура и системная интеграция",
         paragraphs: [
-          "В рамках университетского проекта SIRD я работал с Kubernetes, Helm, CI-пайплайнами, базами данных, системами обмена сообщениями, объектными хранилищами и средствами управления идентификацией. Основная часть моей работы была связана с интеграцией распределённых сервисов, диагностикой ошибок конфигурации и сбоев при выполнении, а также сквозной проверкой поведения приложения.",
+          "В рамках университетского проекта SIRD я работал с Kubernetes, Helm, CI-пайплайнами, базами данных, системами обмена сообщениями, объектными хранилищами и средствами управления идентификацией и доступом. Основная часть моей работы была связана с интеграцией распределённых сервисов, диагностикой ошибок конфигурации и сбоев при выполнении, а также сквозной проверкой поведения приложения.",
         ],
         link: {
           label: "Подробнее о проекте SIRD",

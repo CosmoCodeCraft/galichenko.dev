@@ -61,9 +61,13 @@ export PATH="$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/node
 pnpm dev
 ```
 
-See [validation](docs/validation.md) for the tested scope and remaining review items, and [the security policy](SECURITY.md) for the project's security model and maintenance rules.
-
 Deployment is documented in [GitHub Pages deployment](docs/deployment.md). Routine content is added through the typed Markdown/MDX collections under `src/content/`; `pnpm content:new` creates draft records without publishing them.
+
+## Current validation
+
+The static build contains 58 public pages in 29 English–Russian pairs. Run `pnpm format:check` and `pnpm deploy:build` before release. The deployment command runs the security check, lint, type checking and the production build, followed by the citation and generated-site tests. Run focused Playwright tests for interaction changes; the full browser suite is available through `pnpm test`.
+
+Use `pnpm preview` to inspect the production output in both languages. The [Phase 1 validation record](docs/validation.md) is historical. See the [security policy](SECURITY.md) for current security rules.
 
 ## Reusable audit bundles
 
@@ -123,4 +127,4 @@ Internal links omit query/fragment variants but retain links to public file asse
 Temporary files and preview/browser processes are cleaned up; ZIPs stay ignored
 in `audit-output/` and a successful rerun at the same SHA replaces its ZIP.
 
-Run `pnpm test:audit` for focused extraction, selection and safety tests. For a local release review, run `pnpm security:check`, `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm build`, `pnpm test:citations`, `pnpm test:site-output`, and `pnpm test`. Open `http://localhost:4321/ru/` with `pnpm preview` to review the production output locally.
+Run `pnpm test:audit` for focused extraction, selection and safety tests.

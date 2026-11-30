@@ -103,6 +103,43 @@ test("Theme persistence, system changes, menu and keyboard", async ({
     .evaluate((el) => el.getBoundingClientRect().top);
   expect(top).toBeGreaterThanOrEqual(66);
 });
+test("keyboard scroll shortcuts continue tabbing from their destinations", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const [path, width, backLink] of [
+    ["/", 1280, ".footer-back-desktop"],
+    ["/ru/", 390, ".footer-back-mobile"],
+  ] as const) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(path + "?focus=1#top");
+    const selected = page.locator('.scroll-hint[href="#projects"]');
+    const projects = page.locator("#projects");
+    await selected.focus();
+    await page.keyboard.press("Enter");
+    await expect(projects).toBeFocused();
+    await expect(page).toHaveURL(path + "?focus=1#top");
+    const offset = await projects.evaluate((section) => {
+      const header = document.querySelector(".site-header");
+      return (
+        section.getBoundingClientRect().top -
+        (header?.getBoundingClientRect().height ?? 0)
+      );
+    });
+    expect(Math.abs(offset + 14)).toBeLessThanOrEqual(1);
+    await page.keyboard.press("Tab");
+    await expect(projects.locator(".project-card").first()).toBeFocused();
+
+    await page.locator(backLink).focus();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("body")).toBeFocused();
+    await expect(page).toHaveURL(path + "?focus=1");
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+    await page.keyboard.press("Tab");
+    await expect(page.locator(".skip")).toBeFocused();
+  }
+});
+
 test("Permanent design defaults and theme preference persist", async ({
   page,
 }) => {

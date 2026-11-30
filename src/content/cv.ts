@@ -294,7 +294,7 @@ export const cvContent: Partial<Record<Locale, CvContent>> = {
         items: ["Prometheus", "Grafana", "Loki", "Alloy"],
       },
       {
-        label: "Управление идентификацией и безопасность",
+        label: "Управление идентификацией и доступом, безопасность",
         items: ["Keycloak", "OIDC", "SSH", "Nginx", "UFW", "fail2ban"],
       },
       {

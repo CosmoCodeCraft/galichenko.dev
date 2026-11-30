@@ -15,7 +15,7 @@
     "format:check": "prettier --check .",
     "test": "playwright test",
     "test:citations": "node --test tests/citations.test.mjs",
-    "deploy:build": "pnpm security:check && pnpm lint && pnpm typecheck && pnpm build",
+    "deploy:build": "pnpm security:check && pnpm lint && pnpm typecheck && pnpm build && pnpm test:citations && pnpm test:site-output",
     "security:check": "node scripts/security-check.mjs",
     "content:new": "node scripts/content-new.mjs",
     "audit:bundle": "node scripts/audit-bundle.mjs",

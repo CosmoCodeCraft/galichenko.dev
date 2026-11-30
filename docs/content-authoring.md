@@ -49,13 +49,14 @@ Pair projects and notes by `translationKey` and keep the same `id` and Latin `sl
 
 Keep incomplete or outdated translations in draft. Published pages never advertise draft counterparts through the language switcher or hreflang. Mark the English CV PDF with `(EN)` on the Russian CV. Use resource-type labels for scholarly links. Update shared facts in both versions in the same change, or withdraw a stale counterpart until it is reviewed. Correct scholarly facts once in the canonical publication record. Russian and English presentation copy for Home, About and CV lives in the same typed modules, and shared interface strings go in both dictionaries.
 
-Before publishing, run the [local release checks](../README.md#reusable-audit-bundles), then review both languages with `pnpm preview`. The output tests validate published routes, sitemap URLs, reciprocal alternates, internal links and anchors, archive order, publication displays, and locale-independent citations. The browser tests cover keyboard navigation, no-JavaScript switching, clipboard feedback and representative Russian layouts.
+Before publishing, run the [local release checks](../README.md#current-validation), then review both languages with `pnpm preview`. The output tests validate published routes, sitemap URLs, reciprocal alternates, internal links and anchors, archive order, publication displays, and locale-independent citations. The browser tests cover keyboard navigation, no-JavaScript switching, clipboard feedback and representative Russian layouts.
 
 ## Publishing flow
 
 ```text
 MD/MDX + images → local validation → git commit → push main
-→ GitHub Actions lint/typecheck/build → GitHub Pages → galichenko.dev
+→ GitHub Actions checks, build, citation and site-output tests
+→ GitHub Pages → galichenko.dev
 ```
 
 This is the recommended workflow for the current content volume. A CMS, database or admin panel would add more maintenance than it removes.
