@@ -39,6 +39,7 @@ test("vision pages use the supplied locale-specific diagrams and complete plots"
       "raspberry-pi-synchronization",
       "image-processing",
       "system-workflow",
+      "system-architecture",
       "frame-values-all-cycles",
       "modes-auc-all",
       "cycle-index-all",
@@ -64,6 +65,15 @@ test("vision pages use the supplied locale-specific diagrams and complete plots"
         .length,
       2,
     );
+    for (const name of ["operator-metrics", "operator-frames"]) {
+      const image = main.find(`img[src*="${name}"]`);
+      const expected =
+        locale === "ru"
+          ? /штатной работе всех пяти форсунок/
+          : /normal operation with all five nozzles/;
+      assert.match(image.attr("alt"), expected);
+      assert.match(image.closest("figure").find("figcaption").text(), expected);
+    }
     assert.match(
       main.text(),
       locale === "ru" ? /43 были полными/ : /43 complete cycles/,
@@ -113,9 +123,47 @@ test("workflow diagrams select one state at the 60% and 85% boundaries in both l
       );
     }
     assert.equal(svg("script, foreignObject, metadata").length, 0);
+    assert.equal(svg("#diagnostic-states circle").length, 0);
+    for (const edge of svg("#diagnostic-states path[data-from]").toArray()) {
+      assert.equal(svg(edge).attr("class"), "st6");
+      assert.equal(svg(edge).attr("marker-end"), undefined);
+    }
+    assert.match(
+      svg("style").text(),
+      /\.st6\s*\{[^}]*marker-end:url\(#mrkr4-30\)/,
+    );
     assert.doesNotMatch(source, /GOST|GTRS|file:|\/Users\//);
   }
   assert.deepEqual(graphs[0], graphs[1]);
+});
+
+test("localized architecture diagrams preserve geometry and editable labels", async () => {
+  const geometry = [];
+  for (const locale of ["en", "ru"]) {
+    const source = await readFile(
+      `src/assets/projects/vision/media/system-architecture.${locale}.svg`,
+      "utf8",
+    );
+    const svg = load(source, { xml: true });
+    assert.equal(svg("script, foreignObject, metadata, image").length, 0);
+    assert.equal(svg("text").length, 32);
+    assert.doesNotMatch(source, /file:|\/Users\/|data:image|onload=/);
+    if (locale === "en") {
+      assert.doesNotMatch(svg("text").text(), /[А-Яа-яЁё]/);
+      assert.match(svg("text").text(), /Microcontroller/);
+    } else {
+      assert.match(svg("text").text(), /Микроконтроллер/);
+    }
+    geometry.push(
+      svg("path, rect, ellipse, polygon, polyline, line")
+        .map((_, element) => ({
+          tag: element.tagName,
+          attributes: element.attribs,
+        }))
+        .get(),
+    );
+  }
+  assert.deepEqual(geometry[0], geometry[1]);
 });
 
 test("Home uses the requested project and research selections", async () => {
