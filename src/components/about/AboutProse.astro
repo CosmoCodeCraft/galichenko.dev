@@ -1,0 +1,29 @@
+---
+import type { AboutParagraph } from "../../content/about";
+import { route, type Locale } from "../../i18n";
+
+interface Props {
+  paragraphs: AboutParagraph[];
+  locale: Locale;
+}
+
+const { paragraphs, locale } = Astro.props;
+---
+
+<div class="about-prose">
+  {
+    paragraphs.map((paragraph) =>
+      typeof paragraph === "string" ? (
+        <p>{paragraph}</p>
+      ) : (
+        <p>
+          {paragraph.before}
+          <a class="about-inline-link" href={route(locale, paragraph.path)}>
+            {paragraph.label}
+          </a>
+          {paragraph.after}
+        </p>
+      ),
+    )
+  }
+</div>

@@ -259,15 +259,6 @@ test("the portfolio case study stays in the archive and the web CV lists the app
 
   const cv = await page("/cv/");
   assert.equal(cv('meta[name="robots"]').length, 0);
-  assert.equal(
-    cv(
-      'a.cv-download-control[href="/files/sergey-galichenko-resume.pdf"][download]',
-    )
-      .text()
-      .trim(),
-    "Download PDF",
-  );
-  assert.doesNotMatch(cv("main").text(), /PDF coming soon/);
   const projects = cv(".cv-project");
   assert.deepEqual(
     projects
@@ -285,46 +276,125 @@ test("the portfolio case study stays in the archive and the web CV lists the app
       .find(".cv-entry-links a")
       .map((_, element) => cv(element).attr("href"))
       .get(),
-    ["/projects/sird", "/projects/city-farm", "/projects/vision"],
+    [
+      "/projects/sird",
+      "/projects/city-farm",
+      "/projects/vision",
+      "https://doi.org/10.1109/UralCon71028.2026.11734852",
+    ],
   );
   assert.match(
     projects.first().find(".cv-period").text(),
-    /Sep 2026\s+—\s+Oct 2026/,
+    /September–October 2026/,
   );
-
-  const resume = await readFile(
-    join(process.cwd(), "dist/files/sergey-galichenko-resume.pdf"),
-  );
-  assert.equal(resume.subarray(0, 5).toString(), "%PDF-");
 });
 
-test("About separates professional experience from project leadership", async () => {
-  const $ = await page("/about/");
-  assert.deepEqual(
-    $(".about-page > .about-section > h2")
-      .map((_, element) => $(element).text().trim())
-      .get(),
-    [
-      "Current focus",
-      "Professional experience",
-      "Project leadership",
-      "From control systems to infrastructure",
-      "Education",
-      "Research & scientific community",
-      "Selected recognition",
-      "Selected mentions",
-      "Engineering approach",
-    ],
+test("About presents the trajectory, teamwork and research in the same order in both languages", async () => {
+  for (const prefix of ["", "/ru"]) {
+    const $ = await page(prefix + "/about/");
+    assert.deepEqual(
+      $(".about-page > .about-section > h2")
+        .map((_, element) => $(element).attr("id"))
+        .get(),
+      [
+        "trajectory",
+        "focus",
+        "principles",
+        "team",
+        "research",
+        "education",
+        "recognition",
+        "mentions",
+      ].map((id) => "about-" + id + "-heading"),
+    );
+    assert.deepEqual(
+      $('section[aria-labelledby="about-trajectory-heading"] p > a')
+        .map((_, element) => $(element).attr("href"))
+        .get(),
+      ["city-farm", "vision", "sird"].map(
+        (slug) => prefix + "/projects/" + slug,
+      ),
+    );
+    assert.equal(
+      $(
+        'section[aria-labelledby="about-research-heading"] a[href="' +
+          prefix +
+          '/research/uralcon-aeroponic-nozzle-monitoring"]',
+      ).length,
+      1,
+    );
+    assert.equal($(".about-portrait img").length, 1);
+    assert.deepEqual(
+      $(".about-recognition-grid .about-date")
+        .map((_, item) => $(item).text())
+        .get(),
+      ["2026", "2025", "2025", "2024"],
+    );
+    assert.equal($(".about-mentions h3[lang=ru]").length, 3);
+    assert.equal($(".about-mentions a[hreflang=ru]").length, 3);
+    if (!prefix)
+      assert.equal(
+        $(".about-mentions a").filter((_, link) =>
+          $(link).text().includes("(in Russian)"),
+        ).length,
+        3,
+      );
+  }
+});
+
+test("both CVs offer both language PDFs and the old URL serves the current English file", async () => {
+  const englishPath = "/files/sergey-galichenko-resume-en.pdf";
+  const russianPath = "/files/sergey-galichenko-resume-ru.pdf";
+  const [english, russian] = await Promise.all(
+    [englishPath, russianPath].map(async (path) => {
+      const bytes = await readFile("dist" + path);
+      assert.equal(bytes.subarray(0, 5).toString(), "%PDF-");
+      assert.deepEqual(bytes, await readFile("public" + path));
+      return bytes;
+    }),
   );
-  const professional = $(
-    '[aria-labelledby="about-professional-experience-heading"]',
-  ).text();
-  const leadership = $(
-    '[aria-labelledby="about-project-leadership-heading"]',
-  ).text();
-  assert.doesNotMatch(professional, /City Farm/);
-  assert.match(leadership, /City Farm/);
-  assert.match(leadership, /Student engineering project/);
+  assert.notDeepEqual(english, russian);
+  assert.deepEqual(
+    await readFile("dist/files/sergey-galichenko-resume.pdf"),
+    english,
+  );
+  for (const [path, expected] of [
+    [
+      "/cv/",
+      [
+        [englishPath, "en", "Download Resume (EN)"],
+        [russianPath, "ru", "Download Resume (RU)"],
+      ],
+    ],
+    [
+      "/ru/cv/",
+      [
+        [russianPath, "ru", "Скачать резюме (RU)"],
+        [englishPath, "en", "Скачать резюме (EN)"],
+      ],
+    ],
+  ]) {
+    const $ = await page(path);
+    const links = $(".cv-download a[download]");
+    assert.deepEqual(
+      links
+        .map((_, element) => [
+          [
+            $(element).attr("href"),
+            $(element).attr("hreflang"),
+            $(element).text().trim(),
+          ],
+        ])
+        .get(),
+      expected,
+    );
+    assert.equal(links.first().hasClass("cv-download-secondary"), false);
+    assert.equal(links.last().hasClass("cv-download-secondary"), true);
+    assert.equal($(".cv-summary p").length, 2);
+    assert.equal($(".cv-additional-skills dt").length, 3);
+    assert.equal($(".cv-education").length, 3);
+    assert.equal($(".cv-education a.cv-degree").length, 2);
+  }
 });
 
 test("SIRD records the completed defence and keeps technical limitations", async () => {
@@ -866,13 +936,6 @@ test("interface dictionaries have matching nonempty keys and localized controls"
   assert.equal(home("[data-copy-email]").attr("data-success"), ru.copied);
   assert.equal(home(".contact h2").text(), "Давайте работать вместе!");
   assert.equal(home(".contact h2 + p").text().trim(), ru.contactIntro);
-  const cv = await page("/ru/cv/");
-  assert.equal(cv(".cv-download-control").text().trim(), "Скачать PDF (EN)");
-  const cvFile = "files/sergey-galichenko-resume.pdf";
-  assert.deepEqual(
-    await readFile("dist/" + cvFile),
-    await readFile("public/" + cvFile),
-  );
   for (const file of await readdir("public/publications/pdfs")) {
     assert.deepEqual(
       await readFile("dist/publications/pdfs/" + file),
@@ -961,7 +1024,6 @@ test("the web CV names its author and City Farm uses the approved role wording",
     const home = await page(prefix + "/");
     const projects = await page(prefix + "/projects/");
     const detail = await page(prefix + "/projects/city-farm/");
-    const about = await page(prefix + "/about/");
     for (const roleText of [
       home(
         `.project-card[href="${prefix}/projects/city-farm"] .metadata`,
@@ -970,12 +1032,12 @@ test("the web CV names its author and City Farm uses the approved role wording",
         `.project-archive-entry[href="${prefix}/projects/city-farm"] .metadata`,
       ).text(),
       detail(".project-quick-facts dd").first().text(),
-      about(
-        "section[aria-labelledby=about-project-leadership-heading] h3",
-      ).text(),
-      cv(".cv-project").eq(1).find(".cv-entry-context").text(),
     ])
       assert.ok(roleText.includes(role), JSON.stringify(roleText));
+    const cvRole = prefix ? "Инженер, затем руководитель проекта" : role;
+    assert.ok(
+      cv(".cv-project").eq(1).find(".cv-entry-context").text().includes(cvRole),
+    );
   }
 });
 

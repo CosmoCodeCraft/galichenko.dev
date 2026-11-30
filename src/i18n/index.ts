@@ -15,10 +15,20 @@ function russianDateTypography(date: string) {
   return date.replace(/\s*г\.$/u, "").replace(/\s+/gu, "\u00a0");
 }
 
-export function formatDate(value: string, locale: Locale) {
+export function formatDate(
+  value: string,
+  locale: Locale,
+  {
+    month = "short",
+    includeYear = true,
+  }: {
+    month?: "short" | "long";
+    includeYear?: boolean;
+  } = {},
+) {
   const formatted = new Intl.DateTimeFormat(locale, {
-    year: "numeric",
-    ...(value.length > 4 ? { month: "short" as const } : {}),
+    ...(includeYear || value.length === 4 ? { year: "numeric" as const } : {}),
+    ...(value.length > 4 ? { month } : {}),
     timeZone: "UTC",
   }).format(
     new Date(

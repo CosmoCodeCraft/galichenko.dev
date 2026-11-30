@@ -1,7 +1,8 @@
 ---
 import { displayName, site } from "../../config/site";
-import { cvContent, type CvPeriod } from "../../content/cv";
-import { formatDate, route, t, type Locale } from "../../i18n";
+import { cvContent, resumeFiles } from "../../content/cv";
+import { route, t, type Locale } from "../../i18n";
+import CvDateRange from "./CvDateRange.astro";
 
 interface Props {
   locale: Locale;
@@ -12,53 +13,34 @@ const d = t(locale);
 const content = cvContent[locale];
 if (!content) throw new Error(`CV content is missing for locale: ${locale}`);
 
-function periodParts(period: CvPeriod) {
-  return {
-    start: formatDate(period.start, locale),
-    end: period.end ? formatDate(period.end, locale) : undefined,
-    present: period.present ? d.present : undefined,
-  };
-}
-
-function linkHref(link: { path?: string; url?: string }) {
-  return link.path ? route(locale, link.path) : link.url;
-}
+const downloadOrder = [locale, locale === "en" ? "ru" : "en"] as const;
 ---
 
 <article class="cv-page">
   <header class="cv-header">
-    <div class="cv-heading">
+    <div>
       <p class="cv-kicker">{d.cvKicker}</p>
       <h1>{displayName[locale]}</h1>
       <p class="cv-professional-title">{content.professionalTitle}</p>
+      <p class="cv-location">{content.location}</p>
     </div>
 
     <div class="cv-download">
       {
-        content.pdfPath ? (
+        downloadOrder.map((language) => (
           <a
-            class="cv-download-control"
-            href={content.pdfPath}
-            hreflang="en"
+            class:list={[
+              "cv-download-control",
+              { "cv-download-secondary": language !== locale },
+            ]}
+            href={resumeFiles[language]}
+            hreflang={language}
+            type="application/pdf"
             download
           >
-            {content.pdfLabel}
+            {content.pdfLabels[language]}
           </a>
-        ) : (
-          <button
-            class="cv-download-control"
-            type="button"
-            disabled
-            aria-disabled="true"
-          >
-            {content.pdfLabel}
-          </button>
-        )
-      }
-      {
-        !content.pdfPath && (
-          <span class="cv-download-status">{content.pdfUnavailableLabel}</span>
-        )
+        ))
       }
     </div>
 
@@ -73,7 +55,7 @@ function linkHref(link: { path?: string; url?: string }) {
 
   <section class="cv-section cv-summary" aria-labelledby="cv-summary-heading">
     <h2 id="cv-summary-heading">{content.summaryHeading}</h2>
-    <p>{content.summary}</p>
+    {content.summary.map((paragraph) => <p>{paragraph}</p>)}
   </section>
 
   <section class="cv-section" aria-labelledby="cv-skills-heading">
@@ -88,48 +70,53 @@ function linkHref(link: { path?: string; url?: string }) {
         ))
       }
     </dl>
+    <div class="cv-additional-skills">
+      <h3>{content.additionalSkillsHeading}</h3>
+      <dl class="cv-skills">
+        {
+          content.additionalSkills.map((skill) => (
+            <div>
+              <dt>{skill.label}</dt>
+              <dd>{skill.items.join(" · ")}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
   </section>
 
   <section class="cv-section" aria-labelledby="cv-projects-heading">
     <h2 id="cv-projects-heading">{content.projectsHeading}</h2>
     <div class="cv-entry-list">
       {
-        content.projects.map((project) => {
-          const period = periodParts(project.period);
-          return (
-            <article class="cv-entry cv-project">
-              <header class="cv-entry-header">
-                <div>
-                  <h3>{project.title}</h3>
-                  <p class="cv-entry-context">{project.context}</p>
-                </div>
-                <p class="cv-period">
-                  <time datetime={project.period.start}>{period.start}</time>
-                  {" — "}
-                  {project.period.present ? (
-                    period.present
-                  ) : (
-                    <time datetime={project.period.end}>{period.end}</time>
-                  )}
-                </p>
-              </header>
-              <ul class="cv-bullets">
-                {project.bullets.map((bullet) => (
-                  <li>{bullet}</li>
-                ))}
-              </ul>
-              <p class="cv-technologies">{project.technologies.join(" · ")}</p>
-              <nav
-                class="cv-entry-links"
-                aria-label={d.cvProjectLinks.replace("{title}", project.title)}
-              >
-                {project.links.map((link) => (
-                  <a href={linkHref(link)}>{link.label}</a>
-                ))}
-              </nav>
-            </article>
-          );
-        })
+        content.projects.map((project) => (
+          <article class="cv-entry cv-project">
+            <header class="cv-entry-header">
+              <div>
+                <h3>{project.title}</h3>
+                <p class="cv-entry-context">{project.context}</p>
+              </div>
+              <CvDateRange period={project.period} locale={locale} />
+            </header>
+            <ul class="cv-bullets">
+              {project.bullets.map((bullet) => (
+                <li>{bullet}</li>
+              ))}
+            </ul>
+            {project.result && <p class="cv-entry-detail">{project.result}</p>}
+            <p class="cv-technologies">{project.technologies.join(" · ")}</p>
+            <nav
+              class="cv-entry-links"
+              aria-label={d.cvProjectLinks.replace("{title}", project.title)}
+            >
+              {project.links.map((link) => (
+                <a href={link.path ? route(locale, link.path) : link.url}>
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+          </article>
+        ))
       }
     </div>
   </section>
@@ -138,29 +125,26 @@ function linkHref(link: { path?: string; url?: string }) {
     <h2 id="cv-experience-heading">{content.experienceHeading}</h2>
     <div class="cv-entry-list">
       {
-        content.experience.map((experience) => {
-          const period = periodParts(experience.period);
-          return (
-            <article class="cv-entry">
-              <header class="cv-entry-header">
-                <div>
-                  <h3>{experience.role}</h3>
-                  <p class="cv-entry-context">{experience.organization}</p>
-                </div>
-                <p class="cv-period">
-                  <time datetime={experience.period.start}>{period.start}</time>
-                  {" — "}
-                  <time datetime={experience.period.end}>{period.end}</time>
-                </p>
-              </header>
+        content.experience.map((experience) => (
+          <article class="cv-entry">
+            <header class="cv-entry-header">
+              <div>
+                <h3>{experience.organization}</h3>
+                <p class="cv-entry-context">{experience.role}</p>
+              </div>
+              <CvDateRange period={experience.period} locale={locale} />
+            </header>
+            {experience.bullets.length === 1 ? (
+              <p class="cv-entry-detail">{experience.bullets[0]}</p>
+            ) : (
               <ul class="cv-bullets">
                 {experience.bullets.map((bullet) => (
                   <li>{bullet}</li>
                 ))}
               </ul>
-            </article>
-          );
-        })
+            )}
+          </article>
+        ))
       }
     </div>
   </section>
@@ -169,33 +153,36 @@ function linkHref(link: { path?: string; url?: string }) {
     <h2 id="cv-education-heading">{content.educationHeading}</h2>
     <div class="cv-entry-list">
       {
-        content.education.map((education) => {
-          const period = periodParts(education.period);
-          return (
-            <article class="cv-entry cv-education">
-              <header class="cv-entry-header">
-                <div>
-                  <h3>{education.institution}</h3>
+        content.education.map((education) => (
+          <article class="cv-entry cv-education">
+            <header class="cv-entry-header">
+              <div>
+                <h3>{education.heading ?? education.institution}</h3>
+                {(education.heading || education.faculty) && (
+                  <p class="cv-entry-context">
+                    {education.heading
+                      ? education.institution
+                      : education.faculty}
+                  </p>
+                )}
+                {education.programmeUrl ? (
                   <a class="cv-degree" href={education.programmeUrl}>
                     {education.degree}
                   </a>
-                </div>
-                <p class="cv-period">
-                  <time datetime={education.period.start}>{period.start}</time>
-                  {" — "}
-                  {education.period.present ? (
-                    period.present
-                  ) : (
-                    <time datetime={education.period.end}>{period.end}</time>
-                  )}
-                </p>
-              </header>
-              {education.distinction && (
-                <p class="cv-distinction">{education.distinction}</p>
-              )}
-            </article>
-          );
-        })
+                ) : (
+                  <p class="cv-distinction">{education.degree}</p>
+                )}
+              </div>
+              <CvDateRange period={education.period} locale={locale} />
+            </header>
+            {education.distinction && (
+              <p class="cv-distinction">{education.distinction}</p>
+            )}
+            {education.details && (
+              <p class="cv-entry-detail">{education.details}</p>
+            )}
+          </article>
+        ))
       }
     </div>
   </section>

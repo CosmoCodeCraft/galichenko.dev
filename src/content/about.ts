@@ -5,24 +5,18 @@ interface AboutLink {
   url: string;
 }
 
-interface AboutInternalLink {
-  label: string;
-  path: string;
-}
+export type AboutParagraph =
+  | string
+  | {
+      before: string;
+      label: string;
+      path: string;
+      after: string;
+    };
 
 interface AboutFocusArea {
   title: string;
-  paragraphs: string[];
-  scope?: string[];
-  link?: AboutInternalLink;
-}
-
-interface AboutExperience {
-  period: string;
-  role: string;
-  organization: string;
-  paragraphs: string[];
-  link?: AboutInternalLink;
+  text: string;
 }
 
 interface AboutEducation {
@@ -32,12 +26,6 @@ interface AboutEducation {
   programmeUrl: string;
   details: string[];
   note?: string;
-}
-
-interface AboutCommunity {
-  role: string;
-  organization: string;
-  paragraphs: string[];
 }
 
 interface AboutRecognition {
@@ -69,113 +57,123 @@ export interface AboutContent {
   portraitLabel: string;
   focusHeading: string;
   focus: AboutFocusArea[];
-  professionalExperienceHeading: string;
-  professionalExperience: AboutExperience[];
-  projectLeadershipHeading: string;
-  projectLeadership: AboutExperience[];
   trajectoryHeading: string;
-  trajectory: string[];
+  trajectory: AboutParagraph[];
+  teamHeading: string;
+  team: string[];
   educationHeading: string;
   education: AboutEducation[];
   researchHeading: string;
-  researchIntroduction: string[];
+  researchIntroduction: AboutParagraph[];
   researchLinkLabel: string;
-  community: AboutCommunity;
   recognitionHeading: string;
   recognition: AboutRecognition[];
   mentionsHeading: string;
   mentions: AboutMention[];
   principlesHeading: string;
   principles: AboutPrinciple[];
+  principlesConclusion: string;
 }
 
 export const aboutContent: Partial<Record<Locale, AboutContent>> = {
   en: {
     title: "About",
     metaDescription:
-      "About Sergey Galichenko: DevOps and systems integration with a foundation in control, embedded systems, Linux infrastructure and applied research.",
+      "About Sergey Galichenko, an HSE MSc student working in DevOps, systems integration and software observability. Engineering approach, teamwork and research.",
     introduction: [
-      "I'm a System and Software Engineering MSc student at HSE University focused on DevOps and systems integration.",
-      "My background spans control and embedded systems, Linux infrastructure and applied research. I now apply that experience to distributed software systems, working with service integration, deployment, infrastructure automation and observability.",
+      "I am pursuing an MSc in System and Software Engineering at HSE University. My main areas of work and professional development are DevOps, systems integration and software observability.",
+      "I started with equipment control systems and gradually moved towards component integration, Linux administration and infrastructure for distributed applications. I am interested not only in how individual components work, but also in how they interact, what constraints shape system behaviour, and how to verify that a system operates as intended.",
     ],
     portraitLabel: "Sergey Galichenko",
-    focusHeading: "Current focus",
+    trajectoryHeading: "From Control Systems to Infrastructure",
+    trajectory: [
+      "At Moscow Polytechnic University, I worked with control systems in which software interacts with sensors, actuators and physical processes.",
+      {
+        before: "The ",
+        label: "City Farm",
+        path: "projects/city-farm",
+        after:
+          " project extended this experience into Linux server administration, secure access configuration, equipment integration and experimental data processing automation.",
+      },
+      {
+        before: "In my bachelor's thesis, I applied ",
+        label: "computer vision to aeroponic irrigation monitoring",
+        path: "projects/vision",
+        after:
+          ". The architecture separated equipment control, image processing and diagnostics. Experimental evaluation helped assess the suitability of the selected methods for detecting abnormal irrigation conditions.",
+      },
+      {
+        before: "During my master's studies, ",
+        label: "SIRD",
+        path: "projects/sird",
+        after:
+          " became the next step in this progression. The main engineering tasks involved distributed service integration, infrastructure configuration, data persistence, monitoring and troubleshooting.",
+      },
+    ],
+    focusHeading: "Current Focus",
     focus: [
       {
-        title: "Infrastructure & systems integration",
-        paragraphs: [
-          "In the SIRD university project, I worked with Kubernetes, Helm, CI pipelines, databases, messaging, object storage and identity management. My contribution focused on integrating distributed services, diagnosing configuration and runtime issues, and verifying end-to-end application behaviour.",
-        ],
-        link: {
-          label: "View SIRD project",
-          path: "projects/sird/",
-        },
+        title: "Infrastructure & Systems Integration",
+        text: "Distributed application deployment and integration, CI automation, configuration and infrastructure dependency management. I am particularly interested in service interactions and diagnosing problems at component boundaries.",
       },
       {
-        title: "Observability & reliability",
+        title: "Reliability & Observability",
+        text: "Understanding software system behaviour through telemetry, identifying the causes of failures and verifying recovery.",
+      },
+      {
+        title: "Software Architecture",
+        text: "I study architectural approaches, component responsibilities and the effects of design decisions on system maintainability, reliability and evolution.",
+      },
+    ],
+    principlesHeading: "Engineering Approach",
+    principles: [
+      {
+        title: "Choose solutions based on requirements and constraints",
         paragraphs: [
-          "My interests include understanding system behaviour through telemetry, diagnosing failures and verifying recovery. I have applied these approaches to infrastructure monitoring and service integration.",
+          "When designing a system, it is important to understand what problem each component solves and what additional dependencies it introduces. A new technology should address a specific engineering need.",
         ],
       },
       {
-        title: "Engineering foundation",
+        title: "Investigate the causes of failures",
         paragraphs: [
-          "Earlier work with microcontrollers, Raspberry Pi, Linux and control systems gave me experience tracing problems across software and physical layers.",
+          "While working on SIRD, one service communication issue was traced to a mismatch between a network policy and actual pod labels. Resolving it required comparing deployment configuration with the Kubernetes resources running in the cluster.",
         ],
-        scope: [
-          "Microcontrollers",
-          "Raspberry Pi",
-          "Linux",
-          "Sensors & actuators",
-          "Control systems",
+      },
+      {
+        title: "Verify results at the system level",
+        paragraphs: [
+          "Running services do not necessarily mean that an application works correctly. Following infrastructure recovery in SIRD, the complete document processing workflow was tested, and the returned results were compared against test data.",
+        ],
+      },
+      {
+        title: "Recognise the limits of verified results",
+        paragraphs: [
+          "A successful test establishes a specific system property under particular conditions. Creating backups, for example, does not demonstrate that full recovery is possible, and the performance of an individual algorithm does not establish overall system performance.",
         ],
       },
     ],
-    professionalExperienceHeading: "Professional experience",
-    professionalExperience: [
-      {
-        period: "December 2025 — August 2026",
-        role: "Programming Teacher",
-        organization: "PIXEL Programming & Robotics School",
-        paragraphs: [
-          "I taught programming and robotics to children and teenagers in small groups, prepared development environments, and diagnosed software, dependency and network-related problems during classes.",
-          "The role strengthened two practical skills that transfer directly to engineering work: troubleshooting under time constraints and explaining technical systems clearly enough for another person to work with them.",
-        ],
-      },
-      {
-        period: "September 2023 — November 2024",
-        role: "Engineering & Technical Staff · Core R&D Project Team",
-        organization: "Moscow Polytechnic University",
-        paragraphs: [
-          "I worked within the engineering and technical staff as a member of the core team delivering a university R&D project.",
-          "As part of that experience, I used Python to automate recurring data-processing and document workflows.",
-          "This was one of my first experiences of using software to remove routine work from a real organisational process rather than only solving an academic programming task.",
-        ],
-      },
+    principlesConclusion:
+      "In my project write-ups, I therefore distinguish implemented capabilities, verified results and remaining limitations.",
+    teamHeading: "Teamwork & Knowledge Sharing",
+    team: [
+      "In City Farm, I progressed from engineering work to leading a multidisciplinary student team that grew to 12 members. My responsibilities included task allocation, reviewing results, coordinating development and onboarding new participants.",
+      "I introduced Jira and Yandex Boards for work planning and task tracking. Before completing the project, the team prepared documentation and instructions for future equipment maintenance.",
+      "Teaching programming and robotics at PIXEL gave me experience in explaining technical concepts, preparing development environments and troubleshooting issues during classes.",
+      "I also served as Deputy Chair of the Student Scientific Society at Moscow Polytechnic University, represented the university at research events and contributed to activities aimed at involving students in research.",
     ],
-    projectLeadershipHeading: "Project leadership",
-    projectLeadership: [
+    researchHeading: "Research",
+    researchIntroduction: [
+      "Research complements my engineering practice by providing a way to evaluate solutions experimentally, analyse data and establish the limits of the results.",
       {
-        period: "February 2023 — June 2025",
-        role: "Engineer, later Project Lead",
-        organization:
-          "City Farm · Moscow Polytechnic University · Student engineering project",
-        paragraphs: [
-          "Within a project-based learning programme, I progressed from hands-on engineering work to leading a multidisciplinary student team that grew to 12 people.",
-          "My work covered control systems, Linux-based infrastructure, experiments, task planning, project delivery, onboarding and coordination across several cultivation installations.",
-        ],
-        link: {
-          label: "View City Farm project",
-          path: "projects/city-farm/",
-        },
+        before:
+          "During my bachelor's studies, I worked on automated plant cultivation systems and the application of computer vision to aeroponic irrigation monitoring. This work resulted in research publications, including a paper published in the proceedings of ",
+        label: "IEEE UralCon 2026",
+        path: "research/uralcon-aeroponic-nozzle-monitoring",
+        after: ".",
       },
+      "My current research at HSE University focuses on observability in multi-agent AI systems. My coursework project examines methods for collecting, integrating and representing execution data on individual agent actions and interactions.",
     ],
-    trajectoryHeading: "From control systems to infrastructure",
-    trajectory: [
-      "I started in control systems, where software had to coordinate sensors, actuators, timing and physical processes. City Farm expanded that work into Linux administration, secure server access, integration and project leadership.",
-      "My bachelor's thesis research used computer vision as a diagnostic channel for an aeroponic system. The part most relevant to my current direction was the system architecture: separating deterministic control, edge processing and operator-level analysis, then validating the complete workflow experimentally.",
-      "During my master's studies, the SIRD project extended this experience to distributed software systems, where service boundaries, deployment configuration, persistence and operational visibility became central engineering concerns.",
-    ],
+    researchLinkLabel: "View research archive",
     educationHeading: "Education",
     education: [
       {
@@ -195,22 +193,15 @@ export const aboutContent: Partial<Record<Locale, AboutContent>> = {
         note: "Graduated with honours",
       },
     ],
-    researchHeading: "Research & scientific community",
-    researchIntroduction: [
-      "Research is part of my engineering background and a way to document methods, experiments and limitations. My recent work includes two 2026 papers on aeroponic irrigation monitoring; earlier work spans automated cultivation systems, sustainable technologies and interdisciplinary topics.",
-      "My current research focuses on observability in multi-agent AI systems, particularly the collection, integration and representation of execution data describing individual agent actions and interactions.",
-    ],
-    researchLinkLabel: "View research archive",
-    community: {
-      role: "Deputy Chair",
-      organization:
-        "Student Scientific Society · Moscow Polytechnic University",
-      paragraphs: [
-        "I served as Deputy Chair of the Student Scientific Society, represented the university at student-research events and worked on activities intended to involve more students in research.",
-      ],
-    },
-    recognitionHeading: "Selected recognition",
+    recognitionHeading: "Awards & Recognition",
     recognition: [
+      {
+        year: "2026",
+        title: "Finatlon",
+        distinction: "Laureate, 2nd degree",
+        context:
+          "International scientific and practical conference for young researchers and specialists in sustainable development, investment and financial risks.",
+      },
       {
         year: "2025",
         title: "Alfa-Future Scholarships",
@@ -239,15 +230,8 @@ export const aboutContent: Partial<Record<Locale, AboutContent>> = {
           url: "https://mospolytech.ru/news/student-sergey-galichenko-interes-k-nauke-voznik-kogda-ya-stolknulsya-s-yavleniem-tribolyuminestsents/",
         },
       },
-      {
-        year: "2026",
-        title: "Finatlon",
-        distinction: "Laureate, 2nd degree",
-        context:
-          "International scientific and practical conference for young researchers and specialists in sustainable development, investment and financial risks.",
-      },
     ],
-    mentionsHeading: "Selected mentions",
+    mentionsHeading: "Media & University Coverage",
     mentions: [
       {
         date: "14 February 2025",
@@ -256,9 +240,9 @@ export const aboutContent: Partial<Record<Locale, AboutContent>> = {
           "Студент Сергей Галиченко: «Интерес к науке возник, когда я столкнулся с явлением триболюминесценции»",
         titleLanguage: "ru",
         context:
-          "A profile interview about my path into research, City Farm, technical mentorship, student scientific activity and the projects I was working on at Moscow Polytechnic.",
+          "An interview covering my path into research, City Farm and technical mentoring.",
         link: {
-          label: "Read the interview",
+          label: "Read the interview (in Russian)",
           url: "https://mospolytech.ru/news/student-sergey-galichenko-interes-k-nauke-voznik-kogda-ya-stolknulsya-s-yavleniem-tribolyuminestsents/",
         },
       },
@@ -269,9 +253,9 @@ export const aboutContent: Partial<Record<Locale, AboutContent>> = {
           "В РГГУ прошел круглый стол по теме «Студенческая наука в РГГУ: традиции и новации исследовательских школ» в рамках Гуманитарных чтений РГГУ «Корни и крона»",
         titleLanguage: "ru",
         context:
-          "Official coverage of a student-research round table where I presented an approach to involving students in research through meetings with young scientists. The talk was «Вовлечение студентов в науку через встречи с молодыми учёными».",
+          "Coverage of a roundtable where I presented an approach to involving students in research through meetings with young scientists.",
         link: {
-          label: "View the event coverage",
+          label: "View the event coverage (in Russian)",
           url: "https://www.rsuh.ru/news/sovet-molodykh-uchenykh-rggu/v-rggu-proshel-kruglyy-stol-po-teme-studencheskaya-nauka-v-rggu-traditsii-i-novatsii-issledovatelskikh-shkol-v-ramkakh-gumanitarnykh-chteniy-rggu-korni-i-krona/",
         },
       },
@@ -282,119 +266,116 @@ export const aboutContent: Partial<Record<Locale, AboutContent>> = {
           "Молодые ученые Московского Политеха презентовали разработку на научной конференции",
         titleLanguage: "ru",
         context:
-          "Coverage of an early engineering research project presented at the Gagarin Readings conference at Moscow Aviation Institute.",
+          "University coverage of one of my early engineering research projects, presented at the Gagarin Readings conference at Moscow Aviation Institute.",
         link: {
-          label: "Read the conference story",
+          label: "Read the conference story (in Russian)",
           url: "https://mospolytech.ru/news/molodye-uchenye-moskovskogo-politekha-prezentovali-razrabotku-na-nauchnoy-konferentsii/",
         },
-      },
-    ],
-    principlesHeading: "Engineering approach",
-    principles: [
-      {
-        title: "Define boundaries before adding infrastructure",
-        paragraphs: [
-          "A new service or infrastructure tool should solve a demonstrated problem in ownership, deployment, isolation, scaling or observability.",
-        ],
-      },
-      {
-        title: "Verify the end-to-end path",
-        paragraphs: [
-          "A healthy component is not enough; I verify the request path, networking, persistence and logs across the system.",
-        ],
       },
     ],
   },
   ru: {
     title: "Обо мне",
     metaDescription:
-      "Сергей Галиченко: DevOps и системная интеграция, опыт работы с системами управления, встраиваемыми системами, Linux-инфраструктурой и прикладными исследованиями.",
+      "О Сергее Галиченко, магистранте НИУ ВШЭ. DevOps, системная интеграция и наблюдаемость программных систем, инженерный подход, работа с командой и исследования.",
     introduction: [
-      "Я магистрант программы «Системная и программная инженерия» НИУ ВШЭ. Основные направления моей работы — DevOps и системная интеграция.",
-      "Мой инженерный опыт охватывает системы управления, встраиваемые системы, Linux-инфраструктуру и прикладные исследования. Сейчас я применяю этот опыт в работе с распределёнными программными системами: занимаюсь интеграцией сервисов, развёртыванием, автоматизацией инфраструктуры и наблюдаемостью.",
+      "Я магистрант программы «Системная и программная инженерия» НИУ ВШЭ. Основные направления моей работы и профессионального развития — DevOps, системная интеграция и наблюдаемость программных систем.",
+      "Начинал с разработки систем управления оборудованием и постепенно перешёл к интеграции компонентов, администрированию Linux и работе с инфраструктурой распределённых приложений. Меня интересует не только разработка отдельных компонентов, но и то, как они взаимодействуют, какие ограничения определяют поведение системы и как проверять её работоспособность.",
     ],
     portraitLabel: "Сергей Галиченко",
+    trajectoryHeading: "От систем управления к инфраструктуре",
+    trajectory: [
+      "В Московском Политехе я занимался системами управления, в которых программное обеспечение взаимодействует с датчиками, исполнительными устройствами и физическими процессами.",
+      {
+        before: "В проекте ",
+        label: "«Сити-ферма»",
+        path: "projects/city-farm",
+        after:
+          " этот опыт дополнился администрированием Linux-сервера, настройкой защищённого доступа, интеграцией оборудования и автоматизацией обработки экспериментальных данных.",
+      },
+      {
+        before: "В выпускной работе бакалавриата использовал ",
+        label: "компьютерное зрение для мониторинга аэропонного орошения",
+        path: "projects/vision",
+        after:
+          ". Разработанная архитектура разделяла управление оборудованием, обработку изображений и диагностику. Экспериментальная проверка позволила оценить применимость выбранных методов для выявления нарушений в работе установки.",
+      },
+      {
+        before: "В магистратуре проект ",
+        label: "SIRD",
+        path: "projects/sird",
+        after:
+          " стал следующим этапом: основными задачами стали интеграция распределённых сервисов, настройка инфраструктуры, сохранение данных, мониторинг и диагностика сбоев.",
+      },
+    ],
     focusHeading: "Текущие направления",
     focus: [
       {
         title: "Инфраструктура и системная интеграция",
-        paragraphs: [
-          "В рамках университетского проекта SIRD я работал с Kubernetes, Helm, CI-пайплайнами, базами данных, системами обмена сообщениями, объектными хранилищами и средствами управления идентификацией и доступом. Основная часть моей работы была связана с интеграцией распределённых сервисов, диагностикой ошибок конфигурации и сбоев при выполнении, а также сквозной проверкой поведения приложения.",
-        ],
-        link: {
-          label: "Подробнее о проекте SIRD",
-          path: "projects/sird/",
-        },
+        text: "Развёртывание и интеграция распределённых приложений, автоматизация CI, управление конфигурациями и инфраструктурными зависимостями. Особый интерес представляют взаимодействие сервисов и диагностика проблем на границах между ними.",
       },
       {
-        title: "Наблюдаемость и надёжность",
+        title: "Надёжность и наблюдаемость",
+        text: "Анализ поведения программных систем на основе телеметрии, выявление причин неисправностей и проверка восстановления работоспособности.",
+      },
+      {
+        title: "Архитектура программных систем",
+        text: "Изучаю архитектурные подходы, распределение ответственности между компонентами и влияние проектных решений на сопровождаемость, надёжность и развитие системы.",
+      },
+    ],
+    principlesHeading: "Инженерный подход",
+    principles: [
+      {
+        title: "Выбирать решения исходя из требований и ограничений",
         paragraphs: [
-          "Меня интересуют анализ поведения систем на основе телеметрии, диагностика отказов и проверка восстановления работоспособности. Я применял эти подходы при мониторинге инфраструктуры и интеграции сервисов.",
+          "При проектировании системы важно понимать, какую задачу решает каждый компонент и какие дополнительные зависимости он создаёт. Использование новой технологии оправданно, когда она помогает решить конкретную проблему.",
         ],
       },
       {
-        title: "Инженерная база",
+        title: "Искать причины неисправностей",
         paragraphs: [
-          "Работа с микроконтроллерами, Raspberry Pi, Linux и системами управления дала мне опыт поиска причин неисправностей как на программном, так и на физическом уровне.",
+          "При работе над SIRD одна из проблем межсервисного взаимодействия оказалась связана с несоответствием сетевой политики фактическим меткам подов. Для её устранения потребовалось сопоставить конфигурацию развёртывания с реальными объектами Kubernetes.",
         ],
-        scope: [
-          "Микроконтроллеры",
-          "Raspberry Pi",
-          "Linux",
-          "Датчики и исполнительные устройства",
-          "Системы управления",
+      },
+      {
+        title: "Проверять результат на уровне всей системы",
+        paragraphs: [
+          "Запуск отдельных сервисов не гарантирует работоспособность приложения. После восстановления инфраструктуры SIRD проверялось прохождение запроса через всю цепочку обработки документов и соответствие полученного результата тестовым данным.",
+        ],
+      },
+      {
+        title: "Учитывать границы полученных результатов",
+        paragraphs: [
+          "Успешный тест подтверждает конкретное свойство системы в определённых условиях. Например, создание резервных копий не доказывает возможность полного восстановления, а производительность отдельного алгоритма не характеризует производительность всей системы.",
         ],
       },
     ],
-    professionalExperienceHeading: "Профессиональный опыт",
-    professionalExperience: [
-      {
-        period: "Декабрь\u00a02025 — август\u00a02026",
-        role: "Преподаватель программирования",
-        organization: "Школа программирования и робототехники PIXEL",
-        paragraphs: [
-          "Преподавал программирование и робототехнику детям и подросткам в небольших группах, настраивал среды разработки и диагностировал проблемы с программным обеспечением, зависимостями и сетевым подключением во время занятий.",
-          "Эта работа помогла мне развить два важных для инженера навыка: устранять неисправности в условиях ограниченного времени и объяснять устройство технических систем так, чтобы другие могли самостоятельно с ними работать.",
-        ],
-      },
-      {
-        period: "Сентябрь\u00a02023 — ноябрь\u00a02024",
-        role: "Инженерно-технический персонал · Основная команда проекта НИОКР",
-        organization: "Московский Политех",
-        paragraphs: [
-          "Работал в составе инженерно-технического персонала, в основной команде университетского проекта НИОКР.",
-          "Использовал Python для автоматизации повторяющихся задач по обработке данных и работе с документами.",
-          "Это был один из моих первых опытов применения программирования для сокращения ручной работы в реальных процессах организации, а не только для решения учебных задач.",
-        ],
-      },
+    principlesConclusion:
+      "Поэтому в описаниях своих проектов я разграничиваю реализованные возможности, результаты проверок и оставшиеся ограничения.",
+    teamHeading: "Работа с командой и передача знаний",
+    team: [
+      "В проекте «Сити-ферма» прошёл путь от инженера до руководителя междисциплинарной студенческой команды, численность которой достигла 12 человек. Занимался распределением задач, проверкой результатов, координацией разработки и адаптацией новых участников.",
+      "Для планирования работ и отслеживания задач внедрил Jira и Yandex Boards. Перед завершением проекта команда подготовила документацию и инструкции по дальнейшему обслуживанию оборудования.",
+      "Работа преподавателем программирования и робототехники в PIXEL дала мне опыт объяснения технических концепций, подготовки сред разработки и диагностики возникающих во время занятий проблем.",
+      "Также занимал должность заместителя председателя студенческого научного общества Московского Политеха, представлял университет на научных мероприятиях и участвовал в работе по вовлечению студентов в исследования.",
     ],
-    projectLeadershipHeading: "Руководство проектами",
-    projectLeadership: [
+    researchHeading: "Исследования",
+    researchIntroduction: [
+      "Исследовательская деятельность дополняет мою инженерную практику: позволяет экспериментально оценивать решения, анализировать данные и определять границы применимости полученных результатов.",
       {
-        period: "Февраль\u00a02023 — июнь\u00a02025",
-        role: "Инженер, впоследствии руководитель проекта",
-        organization:
-          "«Сити-ферма» · Московский Политех · Студенческий инженерный проект",
-        paragraphs: [
-          "В рамках проектного обучения прошёл путь от инженера до руководителя междисциплинарной студенческой команды, численность которой достигла 12 человек.",
-          "Занимался системами управления, Linux-инфраструктурой, проведением экспериментов, планированием задач, реализацией проекта, адаптацией новых участников и координацией работ над несколькими установками для выращивания.",
-        ],
-        link: {
-          label: "Подробнее о проекте «Сити-ферма»",
-          path: "projects/city-farm/",
-        },
+        before:
+          "В бакалавриате занимался автоматизированными системами выращивания растений и применением компьютерного зрения для мониторинга аэропонного орошения. Среди результатов этой работы — научная статья, опубликованная в трудах конференции ",
+        label: "IEEE UralCon 2026",
+        path: "research/uralcon-aeroponic-nozzle-monitoring",
+        after: ".",
       },
+      "Текущее исследование в НИУ ВШЭ посвящено наблюдаемости многоагентных ИИ-систем. В рамках курсового проекта рассматриваю методы сбора, объединения и представления данных о действиях агентов и их взаимодействиях в ходе выполнения системы.",
     ],
-    trajectoryHeading: "От систем управления к инфраструктуре",
-    trajectory: [
-      "Я начинал с систем управления, где программное обеспечение должно согласовывать работу датчиков и исполнительных устройств с ходом физических процессов и временными ограничениями. Проект «Сити-ферма» расширил этот опыт: я занимался администрированием Linux, настройкой защищённого доступа к серверу, интеграцией компонентов и руководством проектом.",
-      "В выпускной работе бакалавриата я использовал компьютерное зрение для диагностики аэропонной установки. Наиболее значимой для моей текущей специализации стала архитектура системы: разделение детерминированного управления, обработки данных на периферийном устройстве и анализа на диспетчерском уровне с последующей экспериментальной проверкой работы всей системы.",
-      "В магистратуре проект SIRD позволил перенести этот опыт на распределённые программные системы, где основными инженерными задачами стали определение границ сервисов, настройка развёртывания, сохранение данных и наблюдаемость.",
-    ],
+    researchLinkLabel: "Архив исследований",
     educationHeading: "Образование",
     education: [
       {
-        period: "2026 — настоящее\u00a0время",
+        period: "2026 — настоящее время",
         institution: "НИУ ВШЭ",
         programme: "Магистратура · Системная и программная инженерия",
         programmeUrl: "https://www.hse.ru/ma/se",
@@ -410,21 +391,15 @@ export const aboutContent: Partial<Record<Locale, AboutContent>> = {
         note: "Диплом с отличием",
       },
     ],
-    researchHeading: "Исследования и научное сообщество",
-    researchIntroduction: [
-      "Научная деятельность — часть моего инженерного опыта и способ документировать методы, эксперименты и ограничения решений. Среди моих последних работ — две статьи 2026 года, посвящённые мониторингу аэропонного орошения. Более ранние исследования охватывают автоматизированные системы выращивания, устойчивые технологии и междисциплинарные задачи.",
-      "Моё текущее исследование посвящено наблюдаемости многоагентных ИИ-систем, в частности сбору, объединению и представлению данных о действиях отдельных агентов и их взаимодействиях в ходе работы системы.",
-    ],
-    researchLinkLabel: "Архив исследований",
-    community: {
-      role: "Заместитель председателя",
-      organization: "Студенческое научное общество · Московский Политех",
-      paragraphs: [
-        "Занимал должность заместителя председателя студенческого научного общества, представлял университет на мероприятиях студенческой науки и участвовал в работе по вовлечению студентов в исследования.",
-      ],
-    },
     recognitionHeading: "Награды и достижения",
     recognition: [
+      {
+        year: "2026",
+        title: "«Финатлон»",
+        distinction: "Лауреат II степени",
+        context:
+          "Международная научно-практическая конференция для молодых исследователей и специалистов в области устойчивого развития, инвестиций и финансовых рисков.",
+      },
       {
         year: "2025",
         title: "Стипендиальная программа «Альфа-Будущее»",
@@ -453,69 +428,47 @@ export const aboutContent: Partial<Record<Locale, AboutContent>> = {
           url: "https://mospolytech.ru/news/student-sergey-galichenko-interes-k-nauke-voznik-kogda-ya-stolknulsya-s-yavleniem-tribolyuminestsents/",
         },
       },
-      {
-        year: "2026",
-        title: "«Финатлон»",
-        distinction: "Лауреат II степени",
-        context:
-          "Международная научно-практическая конференция для молодых исследователей и специалистов в области устойчивого развития, инвестиций и финансовых рисков.",
-      },
     ],
     mentionsHeading: "Публикации в СМИ и на сайтах университетов",
     mentions: [
       {
-        date: "14\u00a0февраля\u00a02025",
+        date: "14 февраля 2025",
         source: "Московский Политех",
         title:
           "Студент Сергей Галиченко: «Интерес к науке возник, когда я столкнулся с явлением триболюминесценции»",
         titleLanguage: "ru",
         context:
-          "Интервью о моём пути в науку, проекте «Сити-ферма», техническом наставничестве, студенческой научной деятельности и проектах, над которыми я работал в Московском Политехе.",
+          "Интервью о научной деятельности, проекте «Сити-ферма» и техническом наставничестве.",
         link: {
           label: "Читать интервью",
           url: "https://mospolytech.ru/news/student-sergey-galichenko-interes-k-nauke-voznik-kogda-ya-stolknulsya-s-yavleniem-tribolyuminestsents/",
         },
       },
       {
-        date: "4\u00a0апреля\u00a02024",
+        date: "4 апреля 2024",
         source: "Российский государственный гуманитарный университет",
         title:
           "В РГГУ прошел круглый стол по теме «Студенческая наука в РГГУ: традиции и новации исследовательских школ» в рамках Гуманитарных чтений РГГУ «Корни и крона»",
         titleLanguage: "ru",
         context:
-          "Официальный материал о круглом столе по вопросам студенческой науки, на котором я представил подход к вовлечению студентов в исследования через встречи с молодыми учёными. Тема доклада — «Вовлечение студентов в науку через встречи с молодыми учёными».",
+          "Материал о мероприятии, на котором я представил доклад о вовлечении студентов в науку через встречи с молодыми учёными.",
         link: {
           label: "Подробнее о мероприятии",
           url: "https://www.rsuh.ru/news/sovet-molodykh-uchenykh-rggu/v-rggu-proshel-kruglyy-stol-po-teme-studencheskaya-nauka-v-rggu-traditsii-i-novatsii-issledovatelskikh-shkol-v-ramkakh-gumanitarnykh-chteniy-rggu-korni-i-krona/",
         },
       },
       {
-        date: "21\u00a0апреля\u00a02023",
+        date: "21 апреля 2023",
         source: "Московский Политех",
         title:
           "Молодые ученые Московского Политеха презентовали разработку на научной конференции",
         titleLanguage: "ru",
         context:
-          "Материал об одном из моих первых инженерных исследований, представленном на научной конференции «Гагаринские чтения» в Московском авиационном институте.",
+          "Материал об одном из моих первых инженерных исследований, представленном на конференции «Гагаринские чтения» в Московском авиационном институте.",
         link: {
           label: "Читать материал о конференции",
           url: "https://mospolytech.ru/news/molodye-uchenye-moskovskogo-politekha-prezentovali-razrabotku-na-nauchnoy-konferentsii/",
         },
-      },
-    ],
-    principlesHeading: "Инженерный подход",
-    principles: [
-      {
-        title: "Определять границы системы до усложнения инфраструктуры",
-        paragraphs: [
-          "Новый сервис или инфраструктурный инструмент должен решать конкретную, выявленную на практике проблему, связанную с распределением ответственности, развёртыванием, изоляцией, масштабированием или наблюдаемостью.",
-        ],
-      },
-      {
-        title: "Проверять работу системы целиком",
-        paragraphs: [
-          "Работоспособности отдельных компонентов недостаточно. Я проверяю весь путь прохождения запроса, сетевое взаимодействие, сохранение данных и журналы событий на разных уровнях системы.",
-        ],
       },
     ],
   },

@@ -1,0 +1,34 @@
+---
+import type { CvPeriod } from "../../content/cv";
+import { formatDate, t, type Locale } from "../../i18n";
+
+interface Props {
+  period: CvPeriod;
+  locale: Locale;
+}
+
+const { period, locale } = Astro.props;
+const { start, end, present } = period;
+const sameYear = start.length > 4 && end?.slice(0, 4) === start.slice(0, 4);
+const startLabel = formatDate(start, locale, {
+  month: "long",
+  includeYear: !sameYear,
+});
+const endLabel = end && formatDate(end, locale, { month: "long" });
+const label =
+  startLabel.charAt(0).toLocaleUpperCase(locale) + startLabel.slice(1);
+const separator =
+  start.length === 4 && (end || locale === "en")
+    ? "–"
+    : locale === "ru"
+      ? " — "
+      : sameYear
+        ? "–"
+        : " – ";
+---
+
+<p class="cv-period">
+  <time datetime={start}>{label}</time>{(present || end) && separator}{
+    present ? t(locale).present : end && <time datetime={end}>{endLabel}</time>
+  }
+</p>

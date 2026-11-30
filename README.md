@@ -50,7 +50,7 @@ docs/deployment.md       GitHub Pages deployment guide
 
 ## Content boundaries
 
-English is the default at unprefixed URLs. Russian pages use `/ru/` with the same Latin slugs. The header links to the equivalent published page in the other language. The web CV is bilingual and links to the original English PDF.
+English is the default at unprefixed URLs. Russian pages use `/ru/` with the same Latin slugs. The header links to the equivalent published page in the other language. Both web CVs offer English and Russian PDFs, with the matching language first. When replacing the English PDF, update both `public/files/sergey-galichenko-resume-en.pdf` and the legacy `public/files/sergey-galichenko-resume.pdf` with the same file.
 
 Keep project and note translations in paired MDX files, and add each publication once. See [content authoring](docs/content-authoring.md) for drafts, shared facts and bilingual validation, and [citation conventions](src/citation/README.md) for the formats available in both languages.
 
