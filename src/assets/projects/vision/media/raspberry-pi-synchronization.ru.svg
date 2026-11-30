@@ -1,0 +1,134 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="4.0707in" height="6.60031in" viewBox="0 0 293.091 475.222" xml:space="preserve" color-interpolation-filters="sRGB" class="st7">
+
+
+	<style type="text/css">
+
+		.st1 {fill:#ffffff;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
+		.st2 {fill:#000000;font-family:Arial, Helvetica, sans-serif;font-size:1.00001em}
+		.st3 {font-size:1em}
+		.st4 {fill:none;stroke:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
+		.st5 {marker-end:url(#mrkr4-30);stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.237638}
+		.st6 {fill:#000000;fill-opacity:1;stroke:#000000;stroke-opacity:1;stroke-width:0.086174404659928}
+		.st7 {fill:none;fill-rule:evenodd;font-size:9.6px;overflow:visible;stroke-linecap:square;stroke-miterlimit:3}
+
+	</style>
+
+	<defs id="Markers">
+		<g id="lend4">
+			<path d="M 2 1 L 0 0 L 2 -1 L 2 1 " style="stroke:none"/>
+		</g>
+		<marker id="mrkr4-30" class="st6" refX="-23.208747514911" orient="auto" markerUnits="strokeWidth" overflow="visible">
+			<use xlink:href="#lend4" transform="scale(-11.604373757455,-11.604373757455) "/>
+		</marker>
+	</defs>
+	<g>
+
+
+
+		<g id="shape1-1" transform="translate(90.3702,-440.312)">
+			<desc>Начало</desc>
+
+
+
+
+			<path d="M8.27 475.22 L88.85 475.22 A8.26772 8.26772 -180 0 0 88.85 458.69 L8.27 458.69 A8.26772 8.26772 -180 1 0 8.27        475.22 Z" class="st1"/>
+			<text x="34.2" y="470.55" class="st2">Начало</text>		</g>
+		<g id="shape2-4" transform="translate(90.3702,-18.375)">
+			<desc>Конец</desc>
+
+
+
+
+			<path d="M8.27 475.22 L88.85 475.22 A8.26772 8.26772 -180 1 0 88.85 458.69 L8.27 458.69 A8.26772 8.26772 -180 1 0 8.27        475.22 Z" class="st1"/>
+			<text x="36.25" y="470.55" class="st2">Конец</text>		</g>
+		<g id="shape3-7" transform="translate(68.4017,-210.918)">
+			<desc>Получен предварительный триггер?</desc>
+
+
+
+
+			<path d="M0 448.48 L70.53 421.74 L141.05 448.48 L70.53 475.22 L0 448.48 Z" class="st1"/>
+			<text x="53.83" y="437.68" class="st2">Получен<tspan x="32.44" dy="1.2em" class="st3"> </tspan>предварительный <tspan x="50.75" dy="1.2em" class="st3">триггер?</tspan></text>		</g>
+		<g id="shape4-12" transform="translate(140.047,-189.54)">
+			<desc>Да</desc>
+
+
+			<rect x="0" y="455.222" width="24.9764" height="20" class="st4"/>
+			<text x="7.21" y="468.82" class="st2">Да</text>		</g>
+		<g id="shape5-15" transform="translate(201.842,-240.643)">
+			<desc>Нет</desc>
+
+
+			<rect x="0" y="455.222" width="30.3307" height="20" class="st4"/>
+			<text x="6.96" y="468.82" class="st2">Нет</text>		</g>
+		<g id="shape6-18" transform="translate(68.4017,-287.383)">
+			<desc>Получена команда завершения работы?</desc>
+
+
+
+
+			<path d="M0 448.48 L70.53 421.74 L141.05 448.48 L70.53 475.22 L0 448.48 Z" class="st1"/>
+			<text x="33.03" y="444.88" class="st2">Получена команда <tspan x="26.87" dy="1.2em" class="st3">завершения работы?</tspan></text>		</g>
+		<g id="shape7-22" transform="translate(68.4017,-363.847)">
+			<desc>Инициализация системы</desc>
+
+
+
+
+			<rect x="0" y="421.742" width="141.054" height="53.4804" class="st1"/>
+			<text x="19.7" y="452.08" class="st2">Инициализация системы</text>		</g>
+		<g id="shape8-25" transform="translate(131.842,-363.847)">
+			<path d="M7.09 475.22 L7.09 492.69" class="st5"/>
+		</g>
+		<g id="shape9-31" transform="translate(131.842,-287.383)">
+			<path d="M7.09 475.22 L7.09 492.69" class="st5"/>
+		</g>
+		<g id="shape10-36" transform="translate(131.842,-440.312)">
+			<path d="M7.09 475.22 L7.09 492.69" class="st5"/>
+		</g>
+		<g id="shape11-41" transform="translate(209.456,-314.123)">
+			<path d="M0 475.22 L35.63 475.22 L35.63 744.61 L-70.53 744.61 L-70.53 748.92" class="st5"/>
+		</g>
+		<g id="shape12-46" transform="translate(140.047,-265.777)">
+			<desc>Нет</desc>
+
+
+			<rect x="0" y="455.222" width="30.3307" height="20" class="st4"/>
+			<text x="6.96" y="468.82" class="st2">Нет</text>		</g>
+		<g id="shape13-49" transform="translate(207.197,-314.123)">
+			<desc>Да</desc>
+
+
+			<rect x="0" y="455.222" width="24.9764" height="20" class="st4"/>
+			<text x="7.21" y="468.82" class="st2">Да</text>		</g>
+		<g id="shape14-52" transform="translate(68.4017,-134.682)">
+			<desc>Построение медианного фонового изображения</desc>
+
+
+
+
+			<rect x="0" y="421.742" width="141.054" height="53.4804" class="st1"/>
+			<text x="20.43" y="444.88" class="st2">Построение медианного <tspan x="22.92" dy="1.2em" class="st3">фонового изображения</tspan></text>		</g>
+		<g id="shape15-56" transform="translate(131.842,-210.918)">
+			<path d="M7.09 475.22 L7.09 492.46" class="st5"/>
+		</g>
+		<g id="shape16-61" transform="translate(68.4017,-60.4222)">
+			<desc>Отправка сигнала готовности на МК</desc>
+
+
+
+
+			<rect x="0" y="421.742" width="141.054" height="53.4804" class="st1"/>
+			<text x="5.49" y="444.88" class="st2">Отправка сигнала готовности <tspan x="58.22" dy="1.2em" class="st3">на МК</tspan></text>		</g>
+		<g id="shape17-65" transform="translate(131.842,-134.682)">
+			<path d="M7.09 475.22 L7.09 490.49" class="st5"/>
+		</g>
+		<g id="shape18-70" transform="translate(146.016,-60.4222)">
+			<path d="M-7.09 475.22 L-7.09 484.86 L-108.02 484.86 L-108.02 186.09 L-12.6 186.09" class="st5"/>
+		</g>
+		<g id="shape19-75" transform="translate(209.456,-237.658)">
+			<path d="M0 475.22 L21.3 475.22 L21.3 662.1 L-65.03 662.1" class="st5"/>
+		</g>
+	</g>
+</svg>

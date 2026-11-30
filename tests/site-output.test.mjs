@@ -25,6 +25,50 @@ function jsonLd($) {
     .get();
 }
 
+test("vision pages use the supplied locale-specific diagrams and complete plots", async () => {
+  for (const [prefix, locale] of [
+    ["", "en"],
+    ["/ru", "ru"],
+  ]) {
+    const $ = await page(prefix + "/projects/vision/");
+    const main = $(".project-case-study");
+    assert.equal(main.find("h2").length, 8);
+    assert.equal(main.find("h3[id]").length, 3);
+    for (const name of [
+      "mcu-synchronization",
+      "raspberry-pi-synchronization",
+      "frame-values-all-cycles",
+      "modes-auc-all",
+      "cycle-index-all",
+    ]) {
+      const image = main.find("img").filter((_, element) =>
+        $(element)
+          .attr("src")
+          ?.includes(name + "." + locale),
+      );
+      assert.equal(image.length, 1, name + " " + locale);
+      const link = image.closest("a").attr("href");
+      assert.ok(link, name);
+      assert.ok((await readFile(join("dist", link))).length);
+    }
+    assert.equal(
+      main.find('a[href="' + prefix + '/projects/city-farm"]').length,
+      1,
+    );
+    assert.equal(
+      main.find(
+        'img[src*="image-processing"], img[src*="system-workflow"], img[src*="processing-pipeline"]',
+      ).length,
+      0,
+    );
+    assert.match(
+      main.text(),
+      locale === "ru" ? /43 были полными/ : /43 complete cycles/,
+    );
+    assert.match(main.text(), locale === "ru" ? /13,34 мс/ : /13\.34 ms/);
+  }
+});
+
 test("Home uses the requested project and research selections", async () => {
   const $ = await page("/");
   assert.equal(
@@ -38,7 +82,7 @@ test("Home uses the requested project and research selections", async () => {
     [
       "SIRD: Integrating a Distributed Document Recognition System",
       "City Farm",
-      "Computer Vision for Aeroponic Irrigation Monitoring",
+      "Machine Vision System for Irrigation Monitoring in Aeroponic Farms",
     ],
   );
   const cityFarmCard = $("#projects .project-card")

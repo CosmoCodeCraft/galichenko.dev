@@ -1,0 +1,228 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="6.92009in" height="7.63312in" viewBox="0 0 498.247 549.585" xml:space="preserve" color-interpolation-filters="sRGB" class="st10">
+
+
+	<style type="text/css">
+
+		.st1 {fill:#ffffff;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
+		.st2 {fill:#000000;font-family:Arial, Helvetica, sans-serif;font-size:1.00001em}
+		.st3 {font-size:1em}
+		.st4 {stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
+		.st5 {fill:none;stroke:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
+		.st6 {marker-end:url(#mrkr4-40);stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.237638}
+		.st7 {fill:#000000;fill-opacity:1;stroke:#000000;stroke-opacity:1;stroke-width:0.086174404659928}
+		.st8 {font-family:Arial, Helvetica, sans-serif;font-size:1em}
+		.st9 {fill:#000000;font-family:Arial, Helvetica, sans-serif;font-size:0.916672em}
+		.st10 {fill:none;fill-rule:evenodd;font-size:12px;overflow:visible;stroke-linecap:square;stroke-miterlimit:3}
+
+	</style>
+
+	<defs id="Markers">
+		<g id="lend4">
+			<path d="M 2 1 L 0 0 L 2 -1 L 2 1 " style="stroke:none"/>
+		</g>
+		<marker id="mrkr4-40" class="st7" refX="-23.208747514911" orient="auto" markerUnits="strokeWidth" overflow="visible">
+			<use xlink:href="#lend4" transform="scale(-11.604373757455,-11.604373757455) "/>
+		</marker>
+	</defs>
+	<g>
+
+
+
+		<g id="shape1-1" transform="translate(123.323,-514.674)">
+			<desc>Start</desc>
+
+
+
+
+			<path d="M8.27 549.58 L88.85 549.58 A8.26772 8.26772 -180 0 0 88.85 533.05 L8.27 533.05 A8.26772 8.26772 -180 1 0 8.27        549.58 Z" class="st1"/>
+			<text x="48.559" y="545.612" class="st2" text-anchor="middle" xml:space="default">Start</text>		</g>
+		<g id="shape2-4" transform="translate(101.354,-231.883)">
+			<desc>Send pre-trigger signal to Raspberry Pi</desc>
+
+
+
+
+			<rect x="0" y="507.065" width="141.054" height="42.5197" class="st1"/>
+			<text x="70.527" y="524.47" class="st2" text-anchor="middle" xml:space="default"><tspan x="70.527" y="524.47">Send pre-trigger</tspan><tspan x="70.527" y="538.39">signal to Raspberry Pi</tspan></text>		</g>
+		<g id="shape3-9" transform="translate(123.323,-18.375)">
+			<desc>End</desc>
+
+
+
+
+			<path d="M8.27 549.58 L88.85 549.58 A8.26772 8.26772 -180 1 0 88.85 533.05 L8.27 533.05 A8.26772 8.26772 -180 1 0 8.27        549.58 Z" class="st1"/>
+			<text x="48.559" y="545.542" class="st2" text-anchor="middle" xml:space="default">End</text>		</g>
+		<g id="shape4-12" transform="translate(242.569,-287.914)">
+
+			<path d="M24.98 549.58 L12.49 549.58 L12.49 528.32 L0 528.32 L12.49 528.32 L12.49 507.06 L24.98 507.06" class="st4"/>
+		</g>
+		<g id="shape5-15" transform="translate(101.354,-288.104)">
+			<desc>Start fail-safe timer</desc>
+
+
+
+
+			<rect x="0" y="507.065" width="141.054" height="42.5197" class="st1"/>
+			<text x="70.527" y="532.62" class="st2" text-anchor="middle" xml:space="default">Start fail-safe timer</text>		</g>
+		<g id="shape6-18" transform="translate(101.354,-175.663)">
+			<desc>Timer expired?</desc>
+
+
+
+
+			<path d="M0 528.32 L70.53 507.06 L141.05 528.32 L70.53 549.58 L0 528.32 Z" class="st1"/>
+			<text x="70.527" y="531.501" class="st2" text-anchor="middle" xml:space="default">Timer expired?</text>		</g>
+		<g id="shape7-21" transform="translate(101.354,-119.442)">
+			<desc>Ready signal received?</desc>
+
+
+
+
+			<path d="M0 528.32 L70.53 507.06 L141.05 528.32 L70.53 549.58 L0 528.32 Z" class="st1"/>
+			<text x="70.527" y="527.965" class="st2" text-anchor="middle" xml:space="default"><tspan x="70.527" y="527.965">Ready signal</tspan><tspan x="70.527" y="539.635">received?</tspan></text>		</g>
+		<g id="shape8-25" transform="translate(172.646,-158.938)">
+			<desc>No</desc>
+
+
+			<rect x="0" y="529.585" width="30.3307" height="20" class="st5"/>
+			<text x="15.165" y="543.81" class="st2" text-anchor="middle" xml:space="default">No</text>		</g>
+		<g id="shape9-28" transform="translate(242.569,-198.182)">
+			<desc>Yes</desc>
+
+
+			<rect x="0" y="529.585" width="24.9764" height="20" class="st5"/>
+			<text x="12.488" y="543.81" class="st2" text-anchor="middle" xml:space="default">Yes</text>		</g>
+		<g id="shape10-31" transform="translate(268.284,-119.442)">
+			<desc>Signal timeout</desc>
+
+
+
+
+			<rect x="0" y="507.065" width="141.054" height="42.5197" class="st1"/>
+			<text x="70.527" y="531.43" class="st2" text-anchor="middle" xml:space="default">Signal timeout</text>		</g>
+		<g id="shape11-35" transform="translate(164.795,-288.34)">
+			<path d="M7.09 549.82 L7.09 558.01" class="st6"/>
+		</g>
+		<g id="shape12-41" transform="translate(242.409,-196.922)">
+			<path d="M0 549.58 L96.4 549.58 L96.4 579.03" class="st6"/>
+		</g>
+		<g id="shape13-46" transform="translate(270.755,-288.104)">
+			<desc>If communication is lost, the pump is activated automatically when the timer expires.</desc>
+
+
+			<rect x="0" y="507.065" width="174.919" height="42.5197" class="st5"/>
+			<text x="4" y="518.201" class="st2" text-anchor="start" xml:space="default"><tspan x="4" y="518.201">If communication is lost, the</tspan><tspan x="4" y="531.501">pump is activated automatically</tspan><tspan x="4" y="544.801">when the timer expires.</tspan></text>		</g>
+		<g id="shape14-51" transform="translate(242.569,-231.788)">
+
+			<path d="M24.98 549.58 L12.49 549.58 L12.49 528.32 L0 528.32 L12.49 528.32 L12.49 507.06 L24.98 507.06" class="st4"/>
+		</g>
+		<g id="shape15-54" transform="translate(271.075,-231.788)">
+			<desc>Pre-trigger capture allows frames to be acquired before the main trigger event.</desc>
+
+
+			<rect x="0" y="507.065" width="174.919" height="42.5197" class="st5"/>
+			<text x="4" y="518.057" class="st2" text-anchor="start" xml:space="default"><tspan x="4" y="518.057">Pre-trigger capture allows</tspan><tspan x="4" y="531.357">frames to be acquired before</tspan><tspan x="4" y="544.657">the main trigger event.</tspan></text>		</g>
+		<g id="shape16-62" transform="translate(101.354,-344.324)">
+			<desc>Time to start the irrigation cycle?</desc>
+
+
+
+
+			<path d="M0 528.32 L70.53 507.06 L141.05 528.32 L70.53 549.58 L0 528.32 Z" class="st1"/>
+			<text x="70.527" y="521.873" class="st9" text-anchor="middle" style="font-size:10.5px" xml:space="default"><tspan x="70.527" y="521.873">Time to</tspan><tspan x="70.527" y="531.353">start the irrigation</tspan><tspan x="70.527" y="540.833">cycle?</tspan></text>		</g>
+		<g id="shape17-66" transform="translate(164.795,-344.56)">
+			<path d="M7.09 549.82 L7.09 558.01" class="st6"/>
+		</g>
+		<g id="shape18-71" transform="translate(164.795,-175.899)">
+			<path d="M7.09 549.82 L7.09 558.01" class="st6"/>
+		</g>
+		<g id="shape19-76" transform="translate(338.811,-122.767)">
+			<path d="M0 552.91 L0 560.43 L-161.41 560.43" class="st6"/>
+		</g>
+		<g id="shape20-81" transform="translate(173.465,-330.682)">
+			<desc>Yes</desc>
+
+
+			<rect x="0" y="529.585" width="24.9764" height="20" class="st5"/>
+			<text x="12.488" y="543.81" class="st2" text-anchor="middle" xml:space="default">Yes</text>		</g>
+		<g id="shape21-84" transform="translate(241.577,-366.844)">
+			<desc>No</desc>
+
+
+			<rect x="0" y="529.585" width="30.3307" height="20" class="st5"/>
+			<text x="15.165" y="543.81" class="st2" text-anchor="middle" xml:space="default">No</text>		</g>
+		<g id="shape22-87" transform="translate(76.6929,-140.107)">
+			<desc>No</desc>
+
+
+			<rect x="0" y="529.585" width="30.3307" height="20" class="st5"/>
+			<text x="15.165" y="543.81" class="st2" text-anchor="middle" xml:space="default">No</text>		</g>
+		<g id="shape23-90" transform="translate(144.567,-101.918)">
+			<desc>Yes</desc>
+
+
+			<rect x="0" y="529.585" width="24.9764" height="20" class="st5"/>
+			<text x="12.488" y="543.81" class="st2" text-anchor="middle" xml:space="default">Yes</text>		</g>
+		<g id="shape24-93" transform="translate(101.354,-399.139)">
+			<desc>Power supplied?</desc>
+
+
+
+
+			<path d="M0 528.32 L70.53 507.06 L141.05 528.32 L70.53 549.58 L0 528.32 Z" class="st1"/>
+			<text x="70.527" y="531.501" class="st2" text-anchor="middle" xml:space="default">Power supplied?</text>		</g>
+		<g id="shape25-96" transform="translate(101.354,-452.076)">
+			<desc>Initialize system</desc>
+
+
+
+
+			<rect x="0" y="507.065" width="141.054" height="42.5197" class="st1"/>
+			<text x="70.527" y="531.357" class="st2" text-anchor="middle" xml:space="default">Initialize system</text>		</g>
+		<g id="shape26-99" transform="translate(164.795,-453.954)">
+			<path d="M7.09 551.46 L7.09 556.36" class="st6"/>
+		</g>
+		<g id="shape27-104" transform="translate(164.795,-400.078)">
+			<path d="M7.09 550.52 L7.09 557.3" class="st6"/>
+		</g>
+		<g id="shape28-109" transform="translate(164.795,-514.674)">
+			<path d="M7.09 549.58 L7.09 564.15" class="st6"/>
+		</g>
+		<g id="shape29-114" transform="translate(242.409,-420.399)">
+			<path d="M0 549.58 L207.84 549.58 L207.84 926.56 L-70.53 926.56 L-70.53 929.56" class="st6"/>
+		</g>
+		<g id="shape30-119" transform="translate(175.197,-381.548)">
+			<desc>No</desc>
+
+
+			<rect x="0" y="529.585" width="30.3307" height="20" class="st5"/>
+			<text x="15.165" y="543.81" class="st2" text-anchor="middle" xml:space="default">No</text>		</g>
+		<g id="shape31-122" transform="translate(242.646,-421.659)">
+			<desc>Yes</desc>
+
+
+			<rect x="0" y="529.585" width="24.9764" height="20" class="st5"/>
+			<text x="12.488" y="543.81" class="st2" text-anchor="middle" xml:space="default">Yes</text>		</g>
+		<g id="shape32-125" transform="translate(101.354,-60.8947)">
+			<desc>Activate pump for the specified duration</desc>
+
+
+
+
+			<rect x="0" y="507.065" width="141.054" height="42.5197" class="st1"/>
+			<text x="70.527" y="524.541" class="st2" text-anchor="middle" xml:space="default"><tspan x="70.527" y="524.541">Activate pump for</tspan><tspan x="70.527" y="538.461">the specified duration</tspan></text>		</g>
+		<g id="shape33-129" transform="translate(164.795,-232.119)">
+			<path d="M7.09 549.82 L7.09 558.01" class="st6"/>
+		</g>
+		<g id="shape34-134" transform="translate(101.354,-140.702)">
+			<path d="M0 549.58 L-35.01 549.58 L-35.01 464.73 L65.01 464.73" class="st6"/>
+		</g>
+		<g id="shape35-139" transform="translate(164.795,-119.442)">
+			<path d="M7.09 549.58 L7.09 560.1" class="st6"/>
+		</g>
+		<g id="shape36-144" transform="translate(178.968,-60.8947)">
+			<path d="M-7.09 549.58 L-7.09 560.21 L-140.97 560.21 L-140.97 161.24 L-12.6 161.24" class="st6"/>
+		</g>
+	</g>
+</svg>

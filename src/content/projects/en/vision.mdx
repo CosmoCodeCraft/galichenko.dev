@@ -4,15 +4,24 @@
   "slug": "vision",
   "locale": "en",
   "translationKey": "vision",
-  "title": "Computer Vision for Aeroponic Irrigation Monitoring",
-  "summary": "Development of a new computer vision method for assessing irrigation quality in aeroponic farms, including experimental validation, statistical analysis and presentation of research findings.",
-  "detailSummary": "A hardware-software monitoring system that uses computer vision as an additional diagnostic channel for aeroponic irrigation, allowing the system to observe changes in the spatial spray pattern that pressure and flow measurements alone cannot describe.",
+  "title": "Machine Vision System for Irrigation Monitoring in Aeroponic Farms",
+  "summary": "Development of an irrigation monitoring system for aeroponic farms using machine vision, embedded control and experimental data analysis.",
+  "detailSummary": "A hardware and software system that uses machine vision as an additional diagnostic channel to identify irrigation abnormalities that may not be detected by conventional sensors.",
   "detailStatus": "Completed research phase",
   "detailRole": "Developer & Researcher",
   "roleDetails": "System architecture, computer vision, embedded control, experimental design and data analysis",
   "detailStack":
-    ["C++", "OpenCV", "Python", "Raspberry Pi 4", "ATmega328P", "Sony IMX219"],
-  "outcome": "Working research prototype and automated video-analysis pipeline, experimentally evaluated across 44 irrigation cycles.",
+    [
+      "C++",
+      "OpenCV",
+      "Python",
+      "PySide6",
+      "Raspberry Pi 4",
+      "ATmega328P",
+      "Sony IMX219",
+      "TCP",
+    ],
+  "outcome": "A research prototype and automated video analysis pipeline evaluated on a series of 44 irrigation cycles.",
   "outcomeLabel": "outcome",
   "status": "completed",
   "startDate": "2025-01",
@@ -20,16 +29,18 @@
   "featured": true,
   "featuredOrder": 3,
   "cardRole": "Developer & Researcher",
-  "role": "System architecture, computer vision, embedded control, experimental design and statistical analysis",
+  "role": "Developer & Researcher",
   "tags": ["C++ / OpenCV", "Embedded systems", "Applied research"],
   "technologies":
     [
       { "name": "C++", "state": "implemented" },
       { "name": "OpenCV", "state": "implemented" },
+      { "name": "Python", "state": "implemented" },
+      { "name": "PySide6", "state": "implemented" },
       { "name": "Raspberry Pi 4", "state": "implemented" },
       { "name": "ATmega328P", "state": "implemented" },
-      { "name": "Python", "state": "implemented" },
       { "name": "Sony IMX219", "state": "implemented" },
+      { "name": "TCP", "state": "implemented" },
     ],
   "cover":
     {
@@ -53,18 +64,16 @@
   "toc":
     [
       { "label": "Context", "id": "why-another-irrigation-monitoring-channel" },
-      {
-        "label": "System",
-        "id": "three-level-monitoring-and-control-architecture",
-      },
       { "label": "My contribution", "id": "my-contribution" },
       {
-        "label": "Engineering decisions",
-        "id": "synchronizing-vision-with-the-irrigation-cycle",
+        "label": "System architecture",
+        "id": "three-level-monitoring-and-control-architecture",
       },
-      { "label": "Validation", "id": "experimental-validation" },
-      { "label": "Limitations", "id": "limitations" },
-      { "label": "Outputs", "id": "outputs" },
+      { "label": "Engineering decisions", "id": "engineering-decisions" },
+      { "label": "Experimental validation", "id": "experimental-validation" },
+      { "label": "Results", "id": "results" },
+      { "label": "Limitations and future work", "id": "limitations" },
+      { "label": "Research publications", "id": "outputs" },
     ],
 }
 ---
@@ -72,144 +81,228 @@
 import ProjectMedia from "../../../components/project/ProjectMedia.astro";
 import ProjectPublicationLinks from "../../../components/project/ProjectPublicationLinks.astro";
 import verticalAeroponics from "../../../assets/projects/city-farm/media/vertical-aeroponics.webp";
-import cycleQualityIndex from "../../../assets/projects/vision/media/cycle-quality-index.png";
-import operatingModesQualityIndex from "../../../assets/projects/vision/media/operating-modes-quality-index.png";
-import processingPipeline from "../../../assets/projects/vision/media/processing-pipeline.svg";
 import systemArchitecture from "../../../assets/projects/vision/media/system-architecture.png";
+import mcu from "../../../assets/projects/vision/media/mcu-synchronization.en.svg";
+import pi from "../../../assets/projects/vision/media/raspberry-pi-synchronization.en.svg";
+import frameValues from "../../../assets/projects/vision/media/frame-values-all-cycles.en.webp";
+import modes from "../../../assets/projects/vision/media/modes-auc-all.en.svg";
+import cycleIndices from "../../../assets/projects/vision/media/cycle-index-all.en.svg";
 
-## Why another irrigation monitoring channel?
+<h2 id="why-another-irrigation-monitoring-channel">Context</h2>
 
-The project grew out of a recurring problem encountered during the earlier City Farm work: aeroponic nozzles could clog between laboratory visits, while the installations could typically be checked only once or twice a week.
+The project grew out of a practical problem encountered during the earlier [City Farm project](/projects/city-farm): nozzles could become clogged between laboratory visits, while the installations could typically be inspected only once or twice a week.
 
-A fully blocked nozzle can leave part of the root zone without adequate irrigation long enough to damage plants.
+Pressure and flow sensors provide information about the hydraulic circuit but do not directly show how the nutrient solution is distributed inside the root chamber. Individual nozzle failures may therefore remain undetected even when the pump is operating.
 
-Pressure and flow sensors remain useful, but they primarily describe the hydraulic circuit as a whole. They do not directly show how irrigation is distributed inside the root chamber or whether a local region has stopped receiving spray.
+This led to the idea of using machine vision as an additional diagnostic channel to observe the irrigation process itself and identify deviations from normal operating conditions.
 
-The project therefore investigated whether a conventional camera and computationally inexpensive image processing could provide an additional diagnostic channel without replacing traditional hydraulic measurements.
-
-Development started with a rough Python proof of concept in January 2025. An early version of the idea was presented at СНК-2025 as «Разработка системы управления аэропонной фермой с применением технического зрения».
-
-By June 2026, I had completed the experimental validation of the system and my bachelor's thesis.
+Development began in January 2025 with an experimental Python prototype. Initial results were presented in April 2025 at the Student Scientific Conference (СНК-2025). Further development and experimental evaluation of the system formed the basis of my bachelor's thesis, completed in June 2026.
 
 <ProjectMedia
   src={verticalAeroponics}
-  alt="Vertical aeroponic tower with lighting, camera hardware and a reservoir"
-  caption="Vertical aeroponic installation inherited from the earlier City Farm project."
+  alt="Vertical cultivation installation with lighting, camera and reservoir."
+  caption="Vertical aeroponic installation developed as part of the City Farm project."
   role="content"
   size="compact"
 />
 
-## Three-level monitoring and control architecture
+<h2 id="my-contribution">My contribution</h2>
 
-The system separates equipment control, image processing and operator-facing diagnostics into three levels.
+I designed the system architecture, developed synchronization algorithms for the microcontroller and computing module, implemented the C++/OpenCV image processing pipeline, and developed the Python-based operator interface.
 
-The microcontroller level handles sensors, actuators and execution of the irrigation cycle.
+I also developed tools for automated processing of experimental video recordings, contributed to experimental planning, and conducted a comparative analysis of diagnostic methods and their computational performance.
 
-The computing level uses a Raspberry Pi 4 and camera subsystem for video acquisition, image processing and calculation of diagnostic descriptors.
+My research supervisor was Evgeniy Pikalov, a senior lecturer at the Department of Automation and Control at Moscow Polytechnic University. He contributed to defining the research problem, reviewing the architecture, planning and supervising experiments, and proposed complementing image analysis with edge detection methods.
 
-The supervisory level stores experimental and diagnostic data and presents the results to the operator.
+<h2 id="three-level-monitoring-and-control-architecture">
+  System architecture
+</h2>
 
-This separation keeps deterministic equipment control independent from the more computationally demanding vision pipeline. A protective algorithm at the microcontroller level can maintain the irrigation cycle if the computing module does not respond.
+The system is divided into three levels:
 
-<ProjectMedia
-  src={systemArchitecture}
-  alt="Three-level architecture linking a supervisory computer, single-board computer, camera, microcontroller, sensors and actuators"
-  caption="System structure across the supervisory, Raspberry Pi computing and microcontroller equipment-control levels."
-  role="diagram"
-  wide
-/>
+- **Microcontroller level.** An ATmega328P handles sensor data acquisition, actuator control and the execution of irrigation cycles.
+- **Computing level.** A Raspberry Pi 4 with a Sony IMX219-based camera is intended for video acquisition, image processing and diagnostic feature extraction.
+- **Supervisory level.** A graphical interface built with Python and PySide6 provides visualization, parameter configuration, calibration and event logging.
 
-## My contribution
+Image processing is implemented in C++ using OpenCV. Images and numerical results are transmitted to the operator interface through separate TCP channels. Processing results are also stored in CSV files for further analysis.
 
-I developed the monitoring and control concept around an aeroponic installation inherited from the City Farm project.
+The software supports both camera input and recorded video files, allowing the same processing pipeline to be used for monitoring and experimental data analysis.
 
-My work covered system architecture, embedded control logic, the C++/OpenCV processing pipeline, supporting Python tooling, experimental design and statistical analysis.
+<a
+  href={systemArchitecture.src}
+  target="_blank"
+  rel="noopener"
+  style="color: inherit; text-decoration: none; --secondary: #526071"
+>
+  <ProjectMedia
+    src={systemArchitecture}
+    alt="Three-level architecture showing the operator computer, Raspberry Pi, camera, microcontroller, sensors and actuators."
+    caption="Separation of equipment control, image processing and diagnostics into three levels."
+    role="diagram"
+    wide
+  />
+</a>
 
-I also developed the workflow for automated processing of recorded experiments: the software can load a video, calculate diagnostic values, store results in tabular form, display processed imagery and update graphs during processing.
+<h2 id="engineering-decisions">Engineering decisions</h2>
 
-My research supervisor was Evgeniy Pikalov, a senior lecturer at the Department of Automation and Control at Moscow Polytechnic University. He helped refine the research objective and tasks, reviewed the software architecture, and participated in experimental planning and supervision. He also proposed complementing intensity-based image analysis methods with edge-based metrics and interpreting the results from the operator's perspective.
+<h3 id="synchronizing-vision-with-the-irrigation-cycle">
+  Keeping equipment control independent of machine vision
+</h3>
 
-## Synchronizing vision with the irrigation cycle
+One of the architectural requirements was to maintain irrigation even when the computing module was unavailable.
 
-Image processing was designed around the technological cycle rather than as an independent camera pipeline.
+Before activating the pump, the microcontroller sends a pre-trigger signal to the Raspberry Pi. The computing module constructs a background image and returns a ready signal, upon which irrigation begins.
 
-Reference/background acquisition and active irrigation analysis are synchronized with the OFF and ON phases of the cycle. This gives the vision algorithms a known reference state and lets the microcontroller, computing and supervisory levels operate around the same process.
+If no response is received within the specified time, a fail-safe timer allows the microcontroller to activate the pump independently. Irrigation therefore does not depend entirely on the availability of the machine vision module.
 
-This synchronization became one of the key architectural ideas of the project.
+<a
+  href={mcu.src}
+  target="_blank"
+  rel="noopener"
+  style="color: inherit; text-decoration: none; --secondary: #526071"
+>
+  <ProjectMedia
+    src={mcu}
+    alt="Microcontroller flowchart showing the pre-trigger, fail-safe timer, ready signal and pump activation."
+    caption="Microcontroller-side synchronization algorithm. A fail-safe timer enables pump activation if the computing module does not respond."
+    role="diagram"
+    wide
+  />
+</a>
 
-## Interpretable computer vision on CPU-only hardware
+<a
+  href={pi.src}
+  target="_blank"
+  rel="noopener"
+  style="color: inherit; text-decoration: none; --secondary: #526071"
+>
+  <ProjectMedia
+    src={pi}
+    alt="Raspberry Pi flowchart showing the pre-trigger, median background construction and ready signal."
+    caption="Background image construction and ready signal transmission on the Raspberry Pi."
+    role="diagram"
+    wide
+  />
+</a>
 
-The project deliberately evaluated lightweight classical computer-vision methods before considering more complex learning-based approaches.
+<h3 id="interpretable-computer-vision-on-cpu-only-hardware">
+  Adapting to changes in the observed scene
+</h3>
 
-The pipeline included background difference, reference-relative binary coverage and structural descriptors based on Sobel, Canny and Laplacian processing.
+Instead of relying on a fixed reference image, the system constructs a median background image before irrigation begins, using frames captured while the pump is off.
 
-The objective was not only classification performance, but also interpretability and the ability to run on inexpensive general-purpose hardware such as a Raspberry Pi 4 without a dedicated accelerator.
+Updating the background helps reduce the influence of gradual changes in illumination, installation components and plant root growth.
 
-<ProjectMedia
-  src={processingPipeline}
-  alt="Flowchart for active and idle frame processing using background difference, edge detection, sharpness and metric calculation"
-  caption="Processing pipeline for deriving interpretable image descriptors from active and idle irrigation states."
-  role="diagram"
-  wide
-/>
+The implemented image processing methods include background subtraction, difference-image thresholding, the Sobel operator, Canny edge detection, Laplacian of Gaussian and image sharpness estimation.
 
-## Camera integration
+Classical computer vision methods were selected for their deterministic operation, predictable behavior under fixed parameters, interpretable results and relatively low computational requirements. These properties are important when developing a system based on a single-board computer without dedicated accelerators.
 
-Camera integration was one of the practical implementation challenges.
+<h3 id="diagnostic-interpretation">
+  Separating image processing from diagnostic interpretation
+</h3>
 
-Several acquisition approaches had to be tested and configured before a stable camera workflow was achieved.
+The computing module produces processed images and numerical features, while the operator interface handles their presentation and diagnostic interpretation.
 
-For the final experimental data set, video was recorded under fixed geometry using a smartphone camera at Full HD / 30 FPS; the Raspberry Pi 4 was evaluated separately as the target embedded processing platform.
+Results are compared with a reference irrigation cycle. The interface displays current metrics, trends, diagnostic states and an event log, and supports recalibration.
 
-## Experimental validation
+A zonal analysis method based on a 3 × 4 image grid was also implemented to assess spatial variations in irrigation.
 
-The main data set contained 26,319 frames from 44 irrigation cycles: 22 cycles in the reference five-nozzle condition and 22 in a controlled three-nozzle condition.
+Processing parameters are stored in configuration files, allowing algorithm settings to be adjusted without recompiling the software.
 
-All six evaluated descriptors showed statistically significant separation between the two active operating conditions.
+<span id="camera-integration"></span>
 
-Background difference was selected as the primary descriptor because it combined straightforward interpretation with low computational cost.
+<h2 id="experimental-validation">Experimental validation</h2>
 
-Reference-relative binary coverage provided complementary information about the spatial extent of image changes, while edge-based descriptors added structural information.
+Three conditions were evaluated: no irrigation, three operating nozzles and normal operation with five nozzles.
 
-<ProjectMedia
-  src={operatingModesQualityIndex}
-  alt="Six box plots comparing normalized quality indices for off, three-nozzle and five-nozzle operating conditions"
-  caption="Cycle-level quality indices distinguish the off, three-nozzle and five-nozzle operating conditions across all six descriptors."
-  role="result"
-  wide
-/>
+The main experimental series comprised 26,319 frames and 44 irrigation cycles, including 43 complete cycles. All five nozzles operated during the first 22 cycles, followed by three nozzles in the subsequent cycles. Disabling 40% of the nozzles simulated reduced irrigation intensity.
 
-<ProjectMedia
-  src={cycleQualityIndex}
-  alt="Six line plots showing quality indices across five-nozzle and three-nozzle irrigation cycles"
-  caption="The cycle sequence shows the descriptor shift after the experiment changed from five active nozzles to three."
-  role="result"
-  wide
-/>
+Experimental videos were recorded using a smartphone camera under fixed camera geometry and illumination at Full HD resolution and 30 frames per second. The Raspberry Pi 4 was evaluated separately as the target computing platform.
 
-## Embedded feasibility
+An automated pipeline was developed to extract diagnostic features from the recordings, perform statistical analysis and generate charts.
 
-A separate benchmark on Raspberry Pi 4 showed that each evaluated processing branch was individually compatible with a 30 FPS processing target for recorded Full HD frames.
+<a
+  href={frameValues.src}
+  target="_blank"
+  rel="noopener"
+  style="color: inherit; text-decoration: none"
+>
+  <ProjectMedia
+    src={frameValues}
+    alt="Six frame-level diagnostic feature plots across 44 cycles, marking the change from five operating nozzles to three."
+    caption="Dynamics of six diagnostic features throughout the main experimental series, shown using a 30-frame moving average. The vertical line marks the transition from five operating nozzles to three."
+    role="result"
+    wide
+  />
+</a>
 
-The benchmark measured algorithm processing time only; end-to-end camera-to-decision latency was not evaluated.
+<h2 id="results">Results</h2>
 
-## Limitations
+All six evaluated diagnostic features distinguished the irrigation conditions within the recorded experiments.
 
-The current results represent controlled experimental validation, not production deployment.
+Thresholding the background difference image produced the strongest separation. The average proportion of the frame in which changes relative to the background exceeded the specified threshold was:
 
-The camera geometry and illumination were fixed.
+- 5.4% with the pump switched off;
+- 31.9% with three operating nozzles;
+- 85.6% with five operating nozzles.
 
-The same two nozzles were closed in every reduced-condition cycle, so the experiment does not cover every possible fault location.
+<a
+  href={modes.src}
+  target="_blank"
+  rel="noopener"
+  style="color: inherit; text-decoration: none"
+>
+  <ProjectMedia
+    src={modes}
+    alt="Six distributions of diagnostic features for pump-off, three-nozzle and five-nozzle conditions."
+    caption="Distributions of aggregated diagnostic feature values for the pump-off, three-nozzle and five-nozzle conditions."
+    role="result"
+    wide
+  />
+</a>
 
-The main experimental series was recorded in consecutive condition blocks rather than a fully randomized sequence.
+Background subtraction was selected as the primary diagnostic method based on computational performance, interpretability and experimental results. Thresholding provides complementary information about the area of detected changes, while the Sobel operator captures structural features of the image.
 
-Partial clogging, gradual degradation and changing optical conditions require additional validation.
+A normalized diagnostic index was calculated to compare results across different methods. Zero represents the pump-off reference condition, while one represents reference irrigation with five operating nozzles.
 
-The vision channel observes the visible spray pattern but does not directly measure nutrient-solution deposition on individual roots. It is therefore intended to complement, not replace, hydraulic instrumentation.
+<a
+  href={cycleIndices.src}
+  target="_blank"
+  rel="noopener"
+  style="color: inherit; text-decoration: none"
+>
+  <ProjectMedia
+    src={cycleIndices}
+    alt="Six plots of normalized diagnostic indices by cycle before and after two nozzles were disabled."
+    caption="Cycle-level diagnostic indices before and after two nozzles were disabled. A value of one represents the reference level of the corresponding feature."
+    role="result"
+    wide
+  />
+</a>
 
-## Outputs
+<span id="embedded-feasibility"></span>
 
-The related research publications are listed below.
+Benchmarks on a Raspberry Pi 4 showed a mean processing time of 13.34 ms per Full HD frame for background subtraction with thresholding. The mean execution time of each evaluated method, when measured individually, was within the per-frame processing budget for 30 FPS.
+
+The benchmark measured algorithm execution time only, excluding image acquisition, network transmission, logging and visualization.
+
+<h2 id="limitations">Limitations and future work</h2>
+
+The results demonstrate that the evaluated irrigation conditions can be distinguished under controlled experimental conditions. The system remains a research prototype.
+
+Experiments were conducted under fixed illumination and camera geometry. The same two nozzles were disabled in each reduced-irrigation condition. The main experimental series was recorded in consecutive blocks for the two operating conditions.
+
+The diagnostic features characterize observable changes in the image but do not directly measure the amount of nutrient solution reaching plant roots.
+
+The original research plan included a quantitative comparison of machine vision methods with conventional pressure and flow sensors. The sensors were purchased and installed, and the corresponding microcontroller software for data acquisition was partially developed.
+
+The research plan also included evaluating neural network-based image processing methods and comparing them with classical algorithms.
+
+Due to the limited project timeframe, these directions were not included in the completed experimental evaluation and remain subjects for future research.
+
+<h2 id="outputs">Research publications</h2>
+
+The system architecture and findings from the evaluation of machine vision methods are presented in the research publications associated with this project.
 
 <ProjectPublicationLinks
   ids={[
