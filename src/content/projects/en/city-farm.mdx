@@ -5,13 +5,12 @@
   "locale": "en",
   "translationKey": "city-farm",
   "title": "City Farm",
-  "summary": "A multidisciplinary engineering project combining automated cultivation systems, embedded control, Linux infrastructure and team leadership.",
-  "detailSummary": "A multidisciplinary engineering project that developed and operated several controlled-environment cultivation systems, combining embedded control, local infrastructure, experimental work and team coordination.",
+  "summary": "A multidisciplinary engineering project focused on developing automated urban farming systems.",
   "detailStatus": "Completed",
   "detailRole": "Engineer, later Project Lead",
   "detailStack":
     ["ATmega328P", "Raspberry Pi", "ESP32", "Linux", "Python", "UART", "Nginx"],
-  "outcome": "Multiple working aeroponic, hydroponic and mushroom-growing installations, delivered by a multidisciplinary student team that grew to 12 people; my role progressed from engineering work to project leadership.",
+  "outcome": "A multidisciplinary student team of up to 12 members delivered operational aeroponic and hydroponic systems, a mushroom-growing installation, and technical documentation supporting continued equipment maintenance. My role progressed from engineering work to project leadership.",
   "outcomeLabel": "outcome",
   "status": "completed",
   "startDate": "2023-02",
@@ -60,14 +59,17 @@
   "relatedProjects": ["vision"],
   "toc":
     [
-      { "label": "Context", "id": "a-project-larger-than-one-installation" },
+      {
+        "label": "Project context",
+        "id": "a-project-larger-than-one-installation",
+      },
       {
         "label": "Role progression",
         "id": "from-engineering-work-to-project-leadership",
       },
       { "label": "System", "id": "control-and-local-integration" },
       {
-        "label": "Infrastructure",
+        "label": "Web-based control and server security",
         "id": "rebuilding-the-raspberry-pi-server-securely",
       },
       {
@@ -83,23 +85,26 @@ import ProjectMedia from "../../../components/project/ProjectMedia.astro";
 import ProjectMediaGroup from "../../../components/project/ProjectMediaGroup.astro";
 import controllerElectronics from "../../../assets/projects/city-farm/media/controller-electronics.webp";
 import horizontalAeroponics from "../../../assets/projects/city-farm/media/horizontal-aeroponics.webp";
+import planningBoard from "../../../assets/projects/city-farm/media/early-project-planning-board.webp";
 import potatoFlowers from "../../../assets/projects/city-farm/media/potato-flowers.webp";
 import verticalAeroponics from "../../../assets/projects/city-farm/media/vertical-aeroponics.webp";
 
-## A project larger than one installation
+<h2 id="a-project-larger-than-one-installation">Project context</h2>
 
 City Farm was developed at Moscow Polytechnic University for ООО «НИЦЭР «ЭКЗОБИО» as part of project-based learning.
 
-The work covered several cultivation systems rather than a single prototype:
+The project began with a three-level modular installation combining hydroponics, aquaponics with koi carp, and a rabbit farm. Its scope evolved over time, with the team working on several cultivation systems during different stages:
 
-- a horizontal aeroponic installation;
-- a vertical aeroponic installation;
-- a hydroponic installation;
-- a mushroom-growing installation.
+- horizontal aeroponics;
+- vertical aeroponics;
+- hydroponics;
+- mushroom cultivation.
 
-The horizontal aeroponic system was used for potato cultivation, while the hydroponic and vertical aeroponic systems were used for leafy greens and lettuce.
+The project also included a snail farm that existed before I became the project leader.
 
-The project combined mechanical construction, electronics, control systems, software, experimentation and day-to-day maintenance.
+The horizontal aeroponic system was used to grow potatoes, while the hydroponic and vertical aeroponic systems were used to grow leafy greens and lettuce.
+
+The project brought together mechanical structures, electronics, control systems, software, experimental work and equipment maintenance.
 
 <ProjectMediaGroup
   variant="landscape-portrait"
@@ -132,17 +137,11 @@ I started with technical research and literature analysis, then moved into hands
 
 I later worked on the automated control system and became lead of the horizontal aeroponic subproject, where I was responsible for developing, assembling and experimentally testing the installation.
 
-I eventually became lead of the wider project team.
-
-At that stage my responsibilities included coordination of the vertical aeroponic installation, keeping the hydroponic system operational, development and improvement of the control system, scientific work, project presentations, task assignment, evaluation of completed work and coordination of the team.
+I later took responsibility for the entire project. My work included developing the vertical aeroponic installation, maintaining the hydroponic system and improving the control system. I organized the team's work, assigned tasks, reviewed results and represented the project at events.
 
 ## Control and local integration
 
 The control system used an ATmega328P-based embedded layer connected to a Raspberry Pi over UART.
-
-The Raspberry Pi acted as a local server and higher-level computing node.
-
-A web interface running on the Raspberry Pi was developed as a higher-level control interface.
 
 For local control, an ESP32 was also used as a web server: an operator could connect directly to its Wi-Fi network, open the hosted interface and control the installation without requiring an external server connection.
 
@@ -157,15 +156,15 @@ Ethernet integration with the organisation's internal network was planned but wa
   role="hardware"
 />
 
-## Rebuilding the Raspberry Pi server securely
+<h2 id="rebuilding-the-raspberry-pi-server-securely">
+  Web-based control interface and server security
+</h2>
 
-The first Raspberry Pi server configuration exposed an important gap in the initial infrastructure design: security had not been treated as a first-class requirement.
+The Raspberry Pi served as a higher-level control server. The intended system would allow an operator to adjust cultivation parameters remotely and monitor equipment status through a web interface. Cloudflare Tunnel was intended to support remote access and communication with the ESP32.
 
-After identifying the problem, I rebuilt the server from a clean OS installation and hardened the environment.
+The web interface included sliders for adjusting parameters, animations illustrating equipment operation, and status indicators. However, the university was unable to provide the ESP32 with the necessary internet access, preventing the intended remote control system from being brought into operation. The server was repurposed to host an interactive demonstration website that retained the developed control and visualization features.
 
-The rebuilt setup included firewall rules, SSH access using keys, brute-force protection, Nginx configuration and Cloudflare-side security rules and event analytics.
-
-Cloudflare Tunnel was evaluated as a way to expose the Raspberry Pi and ESP32 services without direct inbound access, but it was not successfully brought into operation.
+While working with the initial server configuration, I also identified insufficient attention to security. I reinstalled the operating system and configured firewall rules, SSH key authentication, brute-force protection, Nginx and Cloudflare security features.
 
 ## Automating experiment analysis
 
@@ -181,19 +180,27 @@ As project lead, I became responsible not only for technical components but for 
 
 I assigned tasks, reviewed completed work, coordinated project meetings and organised additional sessions when major problems were discovered.
 
-I introduced Jira and Yandex Boards to make work and ownership more visible.
+I introduced Jira and Yandex Boards to plan work, assign responsibilities and track task completion.
 
 I also worked on continuity inside the team: experienced members were expected to help onboard and train incoming junior students rather than allowing knowledge to remain concentrated in a few participants.
 
 The multidisciplinary student team grew to 12 people.
 
+<ProjectMedia
+  src={planningBoard}
+  alt="Project planning board with task columns, a vertical farm concept, team structure and SWOT analysis areas."
+  caption="An early City Farm planning board used while establishing the team's planning and work-management processes."
+  role="content"
+  wide
+/>
+
 ## Outcome
 
-By the end of the project, the installations remained assembled and operational.
+By the end of our work, the team had left operational aeroponic and hydroponic systems, as well as a mushroom-growing installation.
 
-The result was not only project documentation: the team left behind working aeroponic, hydroponic and mushroom-growing systems.
+Before leaving the project, we prepared technical documentation for future team members. It included instructions for recommissioning the installations after summer storage, guidance on diagnosing and resolving potential problems, and a collection of useful resources and tools that could support further project development.
 
-A separate vertical aeroponic demonstrator using an ultrasonic humidifier also remained operational and continues to be used at Moscow Polytechnic open days.
+A separate demonstration vertical aeroponic installation based on an ultrasonic humidifier also remained operational and was used at Moscow Polytechnic University's open days.
 
 The City Farm infrastructure and practical experience with repeated nozzle clogging later became the starting point for the independent Computer Vision for Aeroponic Irrigation Monitoring project.
 

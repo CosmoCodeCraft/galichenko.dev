@@ -53,6 +53,8 @@ test("Home uses the requested project and research selections", async () => {
     "Student engineering project · Moscow Polytechnic University",
   );
   assert.equal($("#projects .project-card-context").length, 1);
+  assert.equal($(".contact h2").text(), "Let’s work together!");
+  assert.equal($(".contact h2 + p").text().trim(), en.contactIntro);
   assert.deepEqual(
     $("#research .publication-row h3")
       .map((_, element) => $(element).text().trim())
@@ -158,6 +160,45 @@ test("City Farm links to its controller and experimental research", async () => 
   );
 });
 
+test("both City Farm case studies share the full-resolution planning board", async () => {
+  const english = await page("/projects/city-farm/");
+  const russian = await page("/ru/projects/city-farm/");
+  const board = ($) =>
+    $(".project-case-study img").filter((_, image) =>
+      $(image).attr("src")?.includes("/early-project-planning-board."),
+    );
+  const englishBoard = board(english);
+  const russianBoard = board(russian);
+  assert.equal(englishBoard.length, 1);
+  assert.equal(russianBoard.length, 1);
+  const imagePath = englishBoard.attr("src");
+  assert.equal(russianBoard.attr("src"), imagePath);
+  assert.equal(englishBoard.attr("width"), "2634");
+  assert.equal(englishBoard.attr("height"), "1431");
+  assert.match(imagePath, /\.webp$/);
+  assert.ok((await readFile(join("dist", imagePath))).length > 0);
+  assert.match(englishBoard.attr("alt"), /Project planning board/);
+  assert.match(russianBoard.attr("alt"), /Рабочая доска проекта/);
+  assert.match(
+    englishBoard.closest("figure").find("figcaption").text(),
+    /An early City Farm planning board/,
+  );
+  assert.match(
+    russianBoard.closest("figure").find("figcaption").text(),
+    /на этапе формирования процессов/,
+  );
+
+  for (const [$, prefix] of [
+    [english, ""],
+    [russian, "/ru"],
+  ]) {
+    assert.equal(
+      $(`.project-related a[href="${prefix}/projects/vision"]`).length,
+      1,
+    );
+  }
+});
+
 test("the portfolio case study stays in the archive and the web CV lists the approved projects", async () => {
   const archive = await page("/projects/");
   assert.equal(
@@ -176,6 +217,40 @@ test("the portfolio case study stays in the archive and the web CV lists the app
     russianProject("main").text(),
     /В версии 1\.1 была добавлена полноценная поддержка русского языка/,
   );
+  assert.deepEqual(
+    [project, russianProject].map(($) =>
+      $(".project-quick-facts dd").first().text().trim(),
+    ),
+    [
+      "Product Owner · Software Engineering",
+      "Product Owner · Программная инженерия",
+    ],
+  );
+  const expectedSections = [
+    "context-and-requirements",
+    "content-architecture",
+    "static-system-architecture",
+    "research-and-publication-tooling",
+    "development-coordination-and-quality-control",
+    "validation-and-delivery",
+    "a-small-resilient-system-model",
+    "outcome",
+  ];
+  for (const $ of [project, russianProject]) {
+    assert.deepEqual(
+      $(".project-case-study h2")
+        .map((_, h) => $(h).attr("id"))
+        .get(),
+      expectedSections,
+    );
+    assert.deepEqual(
+      $(".project-toc a")
+        .map((_, link) => $(link).attr("href"))
+        .get(),
+      expectedSections.map((id) => "#" + id),
+    );
+    assert.equal($('.project-related a[href$="/projects/sird"]').length, 0);
+  }
   assert.match(projectText, /Sep 2026\s*[—–-]\s*Oct 2026/);
   assert.doesNotMatch(projectText, /Project and research detail interface/);
   assert.equal(
@@ -267,8 +342,15 @@ test("SIRD records the completed defence and keeps technical limitations", async
   );
   assert.match(
     $(".project-case-study").text(),
-    /received a grade of 9\/10 at the final project defence/,
+    /successfully presented the completed project at the final defence/,
   );
+  assert.doesNotMatch($(".project-case-study").text(), /grade of 9\/10/);
+  const russian = await page("/ru/projects/sird/");
+  assert.match(
+    russian(".project-case-study").text(),
+    /успешно представила завершённый проект на итоговой защите/,
+  );
+  assert.doesNotMatch(russian(".project-case-study").text(), /оценку 9 из 10/);
   assert.match(
     $(".project-case-study").text(),
     /did not establish the full 5,000-document workload target/,
@@ -730,11 +812,8 @@ test("interface dictionaries have matching nonempty keys and localized controls"
   assert.equal(home("[data-hero-system]").attr("aria-label"), ru.heroTopology);
   assert.equal(home("#hero-system-description").text(), ru.heroDescription);
   assert.equal(home("[data-copy-email]").attr("data-success"), ru.copied);
-  assert.equal(home(".contact h2").text(), "Обсудим проект?");
-  assert.match(
-    home(".contact").text(),
-    /Напишите мне, если ищете инженера в команду или хотите предложить совместное исследование\./,
-  );
+  assert.equal(home(".contact h2").text(), "Давайте работать вместе!");
+  assert.equal(home(".contact h2 + p").text().trim(), ru.contactIntro);
   const cv = await page("/ru/cv/");
   assert.equal(cv(".cv-download-control").text().trim(), "Скачать PDF (EN)");
   const cvFile = "files/sergey-galichenko-resume.pdf";

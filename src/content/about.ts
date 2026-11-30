@@ -172,7 +172,7 @@ export const aboutContent: Partial<Record<Locale, AboutContent>> = {
     ],
     trajectoryHeading: "From control systems to infrastructure",
     trajectory: [
-      "I started in control systems, where software had to coordinate sensors, actuators, timing and physical processes. City Farm expanded that work into Linux administration, remote access, integration and project leadership.",
+      "I started in control systems, where software had to coordinate sensors, actuators, timing and physical processes. City Farm expanded that work into Linux administration, secure server access, integration and project leadership.",
       "My bachelor research used computer vision as a diagnostic channel for an aeroponic system. The part most relevant to my current direction was the system architecture: separating deterministic control, edge processing and operator-level analysis, then validating the complete workflow experimentally.",
       "During my master's studies, the SIRD project extended this experience to distributed software systems, where service boundaries, deployment configuration, persistence and operational visibility became central engineering concerns.",
     ],
@@ -387,7 +387,7 @@ export const aboutContent: Partial<Record<Locale, AboutContent>> = {
     ],
     trajectoryHeading: "От систем управления к инфраструктуре",
     trajectory: [
-      "Я начинал с систем управления, где программное обеспечение должно согласовывать работу датчиков и исполнительных устройств с ходом физических процессов и временными ограничениями. Проект «Сити-ферма» расширил этот опыт: я занимался администрированием Linux, удалённым доступом, интеграцией компонентов и руководством проектом.",
+      "Я начинал с систем управления, где программное обеспечение должно согласовывать работу датчиков и исполнительных устройств с ходом физических процессов и временными ограничениями. Проект «Сити-ферма» расширил этот опыт: я занимался администрированием Linux, настройкой защищённого доступа к серверу, интеграцией компонентов и руководством проектом.",
       "В выпускной работе бакалавриата я использовал компьютерное зрение для диагностики аэропонной установки. Наиболее значимой для моей текущей специализации стала архитектура системы: разделение детерминированного управления, обработки данных на периферийном устройстве и анализа на диспетчерском уровне с последующей экспериментальной проверкой работы всей системы.",
       "В магистратуре проект SIRD позволил перенести этот опыт на распределённые программные системы, где основными инженерными задачами стали определение границ сервисов, настройка развёртывания, сохранение данных и наблюдаемость.",
     ],

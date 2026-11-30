@@ -35,6 +35,8 @@ A Project is one MDX record plus a required cover. The scaffolder copies the sel
 
 Technologies require an explicit state: `planned`, `implemented`, or `verified`. Planned technologies are retained as metadata but are not displayed as used. Use a cover when available and share the source asset between languages.
 
+For photographs, screenshots and other shared evidence, import the same asset in both project MDX records and localize the alt text and caption. For a diagram with localized labels, import the appropriate asset in each record and pass it to the same media component. Cover and detail hero paths can also differ by locale. Keep the matching heading IDs and shared factual metadata.
+
 ## Publication
 
 A publication is one record in `src/content/publications/en/`. The site builds both page languages from that record. Set `languageOriginal` independently of its collection locale, and preserve the original title, author order, abstract, keywords and venue. Use `titleEnglish` and `abstractEnglish` for English equivalents, distinguishing original and editorial text in the display. Use `authorsEnglish` only for verified Latin-script names in the original order. A publication originally in English can expose its Russian equivalent through the optional `russian` display fields. Keep missing abstracts absent. `publicationType` distinguishes a conference paper, conference abstract or journal article.

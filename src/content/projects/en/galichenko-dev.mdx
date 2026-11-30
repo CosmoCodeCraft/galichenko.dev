@@ -6,10 +6,10 @@
   "translationKey": "galichenko-dev",
   "title": "Personal Portfolio & Research Archive",
   "shortTitle": "Personal Portfolio & Research Archive",
-  "summary": "A static engineering portfolio and research archive built around structured evidence, maintainable content and fast static delivery.",
+  "summary": "Design and development of a personal engineering portfolio and research archive, encompassing requirements analysis, research into best practices, architecture design, coordination of AI-assisted development and independent review.",
   "detailSummary": "A static engineering portfolio and research archive designed around distinct reader needs, typed content, reproducible delivery and progressively enhanced interaction.",
   "detailStatus": "Completed",
-  "detailRole": "Product & Software Engineering",
+  "detailRole": "Product Owner · Software Engineering",
   "detailStack":
     [
       "Astro",
@@ -25,8 +25,8 @@
   "endDate": "2026-10",
   "featured": false,
   "archiveOrder": 2,
-  "cardRole": "Software Engineering",
-  "role": "Product & Software Engineering",
+  "cardRole": "Product Owner",
+  "role": "Product Owner · Software Engineering",
   "tags": ["Astro / TypeScript", "Content architecture", "Static deployment"],
   "technologies":
     [
@@ -55,15 +55,21 @@
         "url": "https://github.com/CosmoCodeCraft/galichenko.dev",
       },
     ],
-  "relatedProjects": ["sird"],
   "toc":
     [
       { "label": "Context", "id": "context-and-requirements" },
       { "label": "Content architecture", "id": "content-architecture" },
       { "label": "Technical architecture", "id": "static-system-architecture" },
-      { "label": "Interactive system", "id": "a-small-resilient-system-model" },
       { "label": "Research tooling", "id": "research-and-publication-tooling" },
+      {
+        "label": "Development and quality control",
+        "id": "development-coordination-and-quality-control",
+      },
       { "label": "Validation", "id": "validation-and-delivery" },
+      {
+        "label": "Interactive distributed system model",
+        "id": "a-small-resilient-system-model",
+      },
       { "label": "Outcome", "id": "outcome" },
     ],
 }
@@ -79,6 +85,8 @@ The project started with a broader question than how to build a personal website
 I treated hiring managers, technical leads, researchers, faculty and engineering colleagues as distinct readers. That led to an identity-first Home page, selected work as the primary evidence, separate Projects, Research and Notes archives, and detailed pages for engineering and scholarly material.
 
 This requirements-first approach shaped the information architecture before implementation rather than allowing the framework or visual design to determine the structure.
+
+The project also provided an opportunity to apply knowledge from my master's studies in software systems architecture and software engineering methodology. I used the website as an independent software product through which to practise requirements analysis, architecture design, development coordination and validation.
 
 ## Content architecture
 
@@ -104,14 +112,6 @@ The architecture deliberately avoids a runtime application backend, database, CM
 
 Client-side code is reserved for progressive enhancements such as navigation behavior, theme handling, citation interaction and the interactive system topology on the Home page.
 
-## A small resilient system model
-
-The Home-page topology began as a visual counterweight to the identity block and developed into a bounded client-side system model.
-
-Normal traffic is routed across processing paths; repeated interaction introduces bounded concurrency, admission control and backpressure. Sustained deliberate load can isolate one processing path, trigger a single failover, and later return the path only after a health probe. Observability activity is aggregated separately and can expose the trace of the latest completed transaction.
-
-The model is intentionally local and finite: it performs no network requests, keeps queues and transient SVG work bounded, and cannot produce a total simulated outage. It is an interaction detail rather than a claim that the portfolio itself requires distributed infrastructure.
-
 ## Research and publication tooling
 
 Research content has requirements that ordinary portfolio cards do not. Publication records distinguish bibliographic metadata, local files, publisher resources and scholarly records instead of treating them as interchangeable links.
@@ -120,13 +120,29 @@ The citation tool generates GOST R 7.0.5–2008, IEEE, APA 7 and BibTeX represen
 
 The same structured records also drive archive pages, detail routes, relationships between projects and publications, metadata and sitemap output.
 
+## Development coordination and quality control
+
+I organized development as a structured engineering process, starting with research into existing solutions and best practices, analysis of reader needs and requirements definition, followed by architecture design, implementation and acceptance.
+
+I used AI agents in distinct roles, including developer, architect, editor and independent auditor. Separating implementation from review helped obtain independent assessments of engineering decisions, identify defects and refine requirements.
+
+I defined task boundaries, coordinated the agents' work, made architectural and product decisions, and verified that the results met the requirements. Codex assisted with implementation.
+
 ## Validation and delivery
 
 The repository keeps application code, content and deployment configuration together. GitHub Actions validates and builds the static output before deployment to GitHub Pages.
 
 The development workflow uses linting, strict TypeScript checks, production builds and focused output tests. Separate audit tooling can generate reproducible review bundles containing rendered output, metadata and selected screenshots without changing the production site.
 
-Codex was used extensively as an implementation assistant. I defined the requirements, architecture, interaction behavior and acceptance criteria, reviewed the resulting changes and decided what entered the production branch.
+<h2 id="a-small-resilient-system-model">
+  Interactive distributed system model
+</h2>
+
+When designing the website, I considered not only the core portfolio requirements but also additional features that could make interacting with the product more engaging. One such feature was the interactive distributed system model on the homepage. It complements the author's professional profile and gives visitors an interactive experience related to the website's engineering focus.
+
+Normal traffic is routed across processing paths; repeated interaction introduces bounded concurrency, admission control and backpressure. Sustained deliberate load can isolate one processing path, trigger a single failover, and later return the path only after a health probe. Observability activity is aggregated separately and can expose the trace of the latest completed transaction.
+
+The model is intentionally local and finite: it performs no network requests, keeps queues and transient SVG work bounded, and cannot produce a total simulated outage. It is an interaction detail rather than a claim that the portfolio itself requires distributed infrastructure.
 
 ## Outcome
 

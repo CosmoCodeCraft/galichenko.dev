@@ -38,9 +38,9 @@ export const en = {
   englishSummary: "English summary",
   allResearch: "View all research",
   contact: "Contact",
-  contactHeading: "Let’s work together.",
+  contactHeading: "Let’s work together!",
   contactIntro:
-    "For engineering projects, research, or technical collaboration — feel free to get in touch.",
+    "Get in touch if you’d like to discuss my work, invite me to join your team, or propose a collaborative applied or research project.",
   copy: "Copy email",
   copied: "Email copied",
   copyFailed: "Select and copy the email above.",
