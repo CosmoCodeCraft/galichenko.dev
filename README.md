@@ -4,6 +4,19 @@ galichenko.dev is a static Astro + strict TypeScript engineering portfolio and r
 
 Live: https://sergeygalichenko.dev
 
+## Copyright and reuse
+
+This repository has no blanket open-source or Creative Commons license for its original code or content. Public access does not grant general permission to reuse the code, text, photographs, diagrams, videos, CVs or research materials. Rights remain with their respective authors and other rights holders; obtain the relevant permission unless a specific license or applicable law permits the intended use. GitHub's terms still allow viewing and forking the public repository. The `private` field in `package.json` prevents npm publication; it is not a license.
+
+Third-party materials retain their own terms:
+
+- The self-hosted IBM Plex font files use the SIL Open Font License 1.1; the copyright notice and full license are in [public/fonts/ibm-plex/LICENSE.txt](public/fonts/ibm-plex/LICENSE.txt).
+- Bundled CSL styles and locales use [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Their attribution and license metadata remain in the files; [citation documentation](src/citation/README.md) identifies their upstream sources and local adaptations. Those terms apply to the CSL files, not the website as a whole.
+- Installed software dependencies retain their upstream licenses. In particular, the build-time `citeproc` processor's [LICENSE](https://github.com/Juris-M/citeproc-js/blob/master/LICENSE) offers CPAL 1.0 or AGPL 3.0-or-later; its npm license expression differs from that license text. The processor is not shipped in the site's browser JavaScript.
+- Scientific papers, accepted manuscripts, media coverage and other external source materials remain subject to their individual author, publisher and source terms. A downloadable file, bibliographic reference or external link is not a grant of redistribution rights. Publisher versions and accepted author manuscripts remain distinct resources.
+
+No repository-wide license is applied to these separate works. Preserve their notices and check the terms of the particular material before reusing it. Any future license for the site's original code needs an explicit scope and must not silently include photographs, publications, third-party files or other content.
+
 ## Local development
 
 Tested with Node.js 24.19 and pnpm 11.25 (version recorded in package.json).

@@ -4,7 +4,7 @@ The bundled GOST R 7.0.5–2008, IEEE and APA 7 CSL files come from the [officia
 
 CSL styles and locales are distributed under CC BY-SA 3.0. Their embedded author and contributor metadata is preserved. They are processed locally at build time; publication pages make no runtime citation request.
 
-The bundled GOST and IEEE styles have local adaptations for accepted conference papers. The GOST style also renders DOIs.
+The bundled GOST, IEEE and APA styles have local adaptations for accepted conference papers. The GOST style also renders DOIs. These adaptations remain under CC BY-SA 3.0 alongside their upstream styles.
 
 Both site languages emit the same text citation for each format.
 
