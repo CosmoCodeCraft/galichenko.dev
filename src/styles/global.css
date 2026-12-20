@@ -2687,6 +2687,10 @@ footer a {
 }
 .note-detail-body > p {
   margin-bottom: 22px;
+}
+.note-detail-body > p,
+.note-detail-body > ul,
+.note-detail-body > ol {
   color: var(--secondary);
 }
 .note-detail-body a {
