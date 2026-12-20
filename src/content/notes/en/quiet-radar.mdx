@@ -1,0 +1,36 @@
+---
+{
+  "id": "quiet-radar",
+  "slug": "quiet-radar",
+  "locale": "en",
+  "translationKey": "quiet-radar",
+  "draft": false,
+  "title": "Quiet Radar: Personal Information Monitoring",
+  "summary": "Building an autonomous information monitoring system that combines personalized LLM-based content filtering with batch and event-driven processing.",
+  "date": "2026-12-20",
+  "tags": ["Software Architecture", "Serverless", "Personalization", "Automation"],
+  "cover":
+    {
+      "src": "../../../assets/notes/quiet-radar-en.webp",
+      "alt": "Quiet Radar diagram showing semantic filtering, a daily digest, and a feedback loop",
+      "cropAllowed": false,
+    },
+  "featured": false,
+}
+---
+
+I developed a personal information monitoring system to eliminate the need to browse numerous sources every day. Instead, I receive a personalized digest of publications selected according to my interests.
+
+I designed the system around a hybrid serverless architecture combining batch and event-driven processing:
+
+- **Google Apps Script** — data collection, preprocessing, and scheduled workflow orchestration.
+- **Google Sheets** — data storage and communication between components.
+- **ChatGPT** — semantic analysis, content ranking, and personalized digest generation.
+- **Cloudflare Workers** — webhook-based communication with the bot, request authentication, and routing.
+- **Telegram bot** — digest delivery, user feedback, and system management.
+
+The architecture is designed to accommodate various information sources. The system operates autonomously without dedicated server infrastructure or additional LLM API costs.
+
+The project has been deployed and is currently undergoing operational validation.
+
+For security reasons and to mitigate potential copyright risks, I do not make the project publicly available. However, the source materials and deployment instructions are available upon request.
