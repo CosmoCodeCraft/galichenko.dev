@@ -1,3 +1,4 @@
+import { isPreviewPath } from "../src/config/indexing.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
@@ -893,7 +894,10 @@ test("bilingual production routes have reciprocal alternates, working internal l
       .map((_, loc) => xml(loc).text())
       .get()
       .sort(),
-    paths.map((path) => siteUrl + path).sort(),
+    paths
+      .filter((path) => !isPreviewPath(path))
+      .map((path) => siteUrl + path)
+      .sort(),
   );
   const rendered = new Map(
     await Promise.all(paths.map(async (path) => [path, await page(path)])),
@@ -904,7 +908,15 @@ test("bilingual production routes have reciprocal alternates, working internal l
     const alternate = (language) =>
       $(`link[rel=alternate][hreflang="${language}"]`).attr("href");
     assert.equal($("html").attr("lang"), locale, path);
-    assert.equal($('meta[name="robots"]').length, 0, path);
+    if (isPreviewPath(path)) {
+      assert.equal(
+        $('meta[name="robots"]').attr("content"),
+        "noindex,follow",
+        path,
+      );
+    } else {
+      assert.equal($('meta[name="robots"]').length, 0, path);
+    }
     assert.equal($('link[rel="canonical"]').attr("href"), siteUrl + path);
     assert.equal($('meta[property="og:url"]').attr("content"), siteUrl + path);
     assert.equal(

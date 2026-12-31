@@ -1,4 +1,5 @@
 ---
+import { isPreviewPath } from "../config/indexing.mjs";
 import type { GetStaticPaths } from "astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Home from "../components/Home.astro";
@@ -151,13 +152,14 @@ const publicationPageData =
   home={isHome}
   description={description}
   socialCover={socialCover}
-  noindex={!isHome &&
-    !isCollectionIndex &&
-    !isPublication &&
-    !isProject &&
-    !isNote &&
-    !isAbout &&
-    !isCv}
+  noindex={isPreviewPath(Astro.url.pathname) ||
+    (!isHome &&
+      !isCollectionIndex &&
+      !isPublication &&
+      !isProject &&
+      !isNote &&
+      !isAbout &&
+      !isCv)}
   alternates={alternates}
   structuredData={structuredData}
   publicationPageData={publicationPageData}
